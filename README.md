@@ -24,7 +24,7 @@
 > Temporary. Until 16 December the town is being checked against real people: published usability experiments, where one version of a design was measurably worse for people, are rebuilt as two pages, and the locals go through both. Where they do not stumble where people did, the town gets fixed. This section goes on 16 December. The full plan is [PLAN.md](PLAN.md).
 
 ### Week 1 · Sat 5 to Sun 6 Dec
-- [ ] Choose eight published experiments and write down what people did and what the town should do, before any run
+- [x] Choose eight published experiments and write down what people did and what the town should do, before any run ([the eight](study/replications.md))
 - [ ] Build each as two small pages, A and B, with only the one thing changed
 
 ### Week 2 · Mon 7 to Sun 13 Dec

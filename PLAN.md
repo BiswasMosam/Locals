@@ -63,7 +63,7 @@ Locals already says how close it is in a few places (78% completion, 15% on Andr
 | Ablation | Limits barely matter on easy screens; on a hard one they cost in the right direction (two stages) |
 | Android in the Wild | 15% first moves matched (22% where possible); no limits 15%, no person 15%: the model is the ceiling |
 | Homogeneity | Two thirds of locals give the same answer on an average screen |
-| Known weak spots | Small numbers (6 to 12 locals, one seed); graders in rooms are kind; slip model ignores target size |
+| Known weak spots | Small numbers (6 to 12 locals, one seed); graders in rooms are kind; slips grow on small touch targets but only up to three times (people: about ten times, see `study/replications.md` 3.3); typos never touch digits |
 
 ---
 
@@ -71,7 +71,7 @@ Locals already says how close it is in a few places (78% completion, 15% on Andr
 
 ### Week 1 · Sat 5 to Sun 6 Dec
 
-**Day 1 · Sat 5 Dec · Choose the experiments** [ ]
+**Day 1 · Sat 5 Dec · Choose the experiments** [x] (done 4 Dec)
 - Pick **8** from the candidates below. One qualifies when: the source is public, it measured real people on two versions, the result is a number (success, errors, time or steps), and the difference is something a local can perceive (words, layout, size, contrast, steps). Nothing that needs eye tracking.
 - Write for each in `study/replications.md`: source, the human numbers, the A and B pages to build, the measure, the predicted direction. Split into 4 build and 4 held out (by coin, written down). How a pair is scored: the difference between A and B with a 95% interval, and whether it goes the human way.
 - Commit before anything is built.
@@ -157,4 +157,6 @@ New ideas go here with a day, or after the 16th.
 
 **4 Dec.** Plan written. Tests 133 green. The README gains a temporary "weeks ahead" section, which goes on 16 Dec.
 
-**First thing next session:** Day 1, choose the experiments. Nothing is built before `study/replications.md` is committed.
+**4 Dec, later (day 1, a day early).** `study/replications.md` committed before anything was built: eight experiments from six sources (NN/g hidden navigation on laptop and phone; Parhi target size; Bargas-Avila date fields: drop-downs, calendar, vanishing hint; Seckler format rules first; Seckler error place). Dropped with reasons: inline validation (published answers disagree), contrast (only ratings moved), banner blindness and icons (numbers only second hand), accordions and "read more" (no measured study). Split by a recorded random draw: build `tap-size`, `rules-first`, `nav-phone`, `hint-inside`; held out `error-place`, `nav-laptop`, `date-calendar`, `date-format`. Predicted: the people's way on 7 of 8, about as much on 1 or 2; `date-format` predicted wrong (typos never touch digits). Found on the way: section 3 said the slip model ignores target size; it has scaled with size on touch since 368b888, corrected above. Tests 133 green.
+
+**First thing next session:** Day 2, the bench pages and task cards, built to the A and B descriptions in `study/replications.md` section 3.
