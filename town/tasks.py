@@ -36,7 +36,7 @@ class Task:
 
 
 def _path(app_id):
-    if not re.fullmatch(r"(mine/)?[a-z0-9][a-z0-9_-]*", app_id):
+    if not re.fullmatch(r"(mine/|bench/)?[a-z0-9][a-z0-9_-]*", app_id):
         raise SystemExit(f"Not a task name: {app_id!r}")
     return TASKS / f"{app_id}.toml"
 

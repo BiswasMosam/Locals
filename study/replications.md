@@ -184,6 +184,19 @@ Counted honestly, the town is predicted to go the people's way on 7 of 8, about 
 
 ---
 
+## 6. How the built pages differ from section 3
+
+Sections 1 to 5 are frozen. These are the places where building the pages (day 2, 4 December, before any bench run) departed from the descriptions above, and why. None changes a measure or a prediction.
+
+- **Fewer trials per run.** A local's patience is counted in steps (median 9.5, from 5 to 16). Ten tap trials or five dates through three drop-downs are twenty steps, and most runs would end halfway, more often on the version that takes more steps. So a run does 6 tap trials or 2 dates, and the runner rotates through all ten positions and all five dates across runs (`?from=`). The measures are per tap and per date, as before.
+- **`tap-size` has no Start button.** In the study, Start fixed how far the thumb travelled before each tap. A local's slip does not depend on travel (it lands on the nearest control), so Start measured nothing here. On the first real runs it confused the locals: two tried hiding the squares until Start, then showing them greyed out as the study did, and both stalled ("x is greyed out"). The study's people had 45 practice trials; a local has none. Each trial is now just "tap the square marked x".
+- **Drop-down labels are two digits** (01 to 31, 01 to 12), where the study's showed 1 to 31. The dates to copy are written with two digits, and the browser driver chooses an option by its exact words.
+- **The calendar's text box is labelled "Date"**, so the box has a name for a local as it had a place on the study's page.
+- **The `error-place` form has help lines under its fields and a footer**, so it is longer than a laptop screen, as the study's newspaper forms were. The first build was 849 px tall, and the message at the top stayed in view after Create account; now it is out of view in B and the message beside the field is in view in A (tested).
+- **`hint-inside` removes the hint when the box is clicked**, as the study's version 5 did. Section 3.6 says the engine shows a placeholder as a hint even after typing; on this page the hint is gone once the box has focus. The prediction does not rest on that: a local types the whole date in one step, after reading the hint.
+
+---
+
 ## Sources
 
 1. Pernice, K. and Budiu, R. *Hamburger Menus and Hidden Navigation Hurt UX Metrics.* Nielsen Norman Group, 2016. [nngroup.com/articles/hamburger-menus](https://www.nngroup.com/articles/hamburger-menus/), methodology at [nngroup.com/articles/hidden-navigation-methodology](https://www.nngroup.com/articles/hidden-navigation-methodology/)

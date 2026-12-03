@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap the x</title>
+<link rel="stylesheet" href="/bench.css">
+<style>
+  #say { padding: 16px; margin: 0; }
+  #block { position: absolute; display: grid; grid-template-columns: repeat(3, 57px); gap: 0; }
+  #block[hidden] { display: none; }
+  .sq { padding: 0; border: 1px solid #555; border-radius: 0; background: #f8d7e3; color: #000; line-height: 1; }
+</style>
+<script src="/bench.js"></script>
+<script src="/tap-size/tap.js"></script>
+</head>
+<body>
+<p id="say"></p>
+<div id="block"></div>
+<script>tapSize('tap-size', 'a', 57);</script>
+</body>
+</html>

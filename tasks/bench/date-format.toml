@@ -1,0 +1,26 @@
+app = "Bench: drop-downs against one text box with the format beside it"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.4.
+# A: Day, Month and Year drop-downs. B: one text box with dd.mm.yyyy to its left.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "date-format"
+half = "held out"
+
+[[task]]
+id = "a"
+url = "date-format/a.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }
+
+[[task]]
+id = "b"
+url = "date-format/b.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }

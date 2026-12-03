@@ -1,0 +1,26 @@
+app = "Bench: small against large tap targets, on a phone"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.3.
+# A: squares of 57 CSS px (9.6 mm). B: squares of 23 CSS px (3.8 mm).
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "phone"
+serve = "bench"
+experiment = "tap-size"
+half = "build"
+
+[[task]]
+id = "a"
+url = "tap-size/a.html"
+story = """
+A screen asks you to do a few short trials. Each time, tap the square marked x.
+Do them all.
+"""
+done = { page_text = "All the trials are done" }
+
+[[task]]
+id = "b"
+url = "tap-size/b.html"
+story = """
+A screen asks you to do a few short trials. Each time, tap the square marked x.
+Do them all.
+"""
+done = { page_text = "All the trials are done" }

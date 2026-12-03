@@ -1,0 +1,26 @@
+app = "Bench: pop-up calendar against drop-downs"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.5.
+# A: Day, Month and Year drop-downs. B: a text box with a calendar button beside it.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "date-calendar"
+half = "held out"
+
+[[task]]
+id = "a"
+url = "date-calendar/a.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }
+
+[[task]]
+id = "b"
+url = "date-calendar/b.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }

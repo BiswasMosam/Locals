@@ -1,0 +1,26 @@
+app = "Bench: error messages at the top of the form, against next to the field"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.8.
+# A: each error beside its field. B: all errors in one block at the top of the form.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "error-place"
+half = "held out"
+
+[[task]]
+id = "a"
+url = "error-place/a.html"
+story = """
+City Daily, your local news site, asks you to make a free account. Make one with your own first name and an
+email address, choose a password and accept the terms. For this task, use 4 March 1990 as your date of birth.
+"""
+done = { page_text = "Your account is ready" }
+
+[[task]]
+id = "b"
+url = "error-place/b.html"
+story = """
+City Daily, your local news site, asks you to make a free account. Make one with your own first name and an
+email address, choose a password and accept the terms. For this task, use 4 March 1990 as your date of birth.
+"""
+done = { page_text = "Your account is ready" }

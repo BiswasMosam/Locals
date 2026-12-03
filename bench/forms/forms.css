@@ -1,0 +1,10 @@
+form { margin-top: 8px; }
+.field { margin-bottom: 18px; }
+.field label { margin-bottom: 4px; }
+.rule { font-weight: normal; color: #444; }
+.tick { font-weight: normal; display: flex; gap: 8px; align-items: center; }
+.bad input[type=text], .bad input[type=email], .bad input[type=password] { border-color: #b3261e; border-width: 2px; }
+.errors { border: 2px solid #b3261e; padding: 4px 14px; color: #b3261e; margin-bottom: 14px; }
+.masthead { height: 260px; display: flex; align-items: flex-end; padding: 18px; background: #e9e4da; font: bold 44px Georgia, serif; margin: -16px -16px 16px; }
+.field .note { margin: 4px 0 0; }
+.foot { margin-top: 60px; padding: 24px 0 220px; border-top: 1px solid #ccc; color: #555; font-size: 14px; }

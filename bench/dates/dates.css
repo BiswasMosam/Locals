@@ -1,0 +1,15 @@
+.given { font-size: 20px; margin: 4px 0 18px; }
+.row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.row .pick label { margin: 0 0 4px; font-weight: normal; }
+.row input[type=text] { width: 180px; }
+.row .beside { margin: 0 0 9px; font-weight: normal; }
+.next { display: block; margin-top: 22px; }
+.cal { background: #fff; color: #1d1d1f; border: 1px solid #8a8a8a; padding: 7px 8px; }
+.cal svg { display: block; fill: currentColor; }
+.calendar { margin-top: 8px; border: 1px solid #8a8a8a; width: 252px; padding: 6px; background: #fff; }
+.calendar[hidden] { display: none; }
+.calendar .head { display: flex; gap: 6px; margin-bottom: 6px; }
+.calendar .head select { padding: 3px 4px; }
+.calendar .days { display: grid; grid-template-columns: repeat(7, 34px); gap: 0; }
+.calendar .days span { font-size: 12px; text-align: center; color: #555; }
+.calendar .days button { padding: 0; height: 26px; border: 1px solid #ddd; border-radius: 0; background: #fff; color: #1d1d1f; font-size: 13px; }

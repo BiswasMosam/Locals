@@ -1,0 +1,26 @@
+app = "Bench: format hint inside the box that vanishes, against beside the box"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.6.
+# A: dd.mm.yyyy to the left of the box. B: dd.mm.yyyy inside the box, gone once it is clicked.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "hint-inside"
+half = "build"
+
+[[task]]
+id = "a"
+url = "hint-inside/a.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }
+
+[[task]]
+id = "b"
+url = "hint-inside/b.html"
+story = """
+A form asks you to copy dates, one at a time, exactly as you see them.
+Copy each date and press Next.
+"""
+done = { page_text = "All the dates are done" }

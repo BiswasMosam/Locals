@@ -192,7 +192,14 @@ class Web:
             vitals = self.page.evaluate(VITALS_READ)
         except Exception:
             vitals = {}
-        return {"platform": "web", **self.seen, **vitals}
+        out = {"platform": "web", **self.seen, **vitals}
+        if getattr(self.task, "ref", "").startswith("bench/"):
+            try:  # a bench page's own record of what was tapped, typed and sent (bench/bench.js), never on the screen
+                out["bench"] = self.page.evaluate(
+                    "() => { try { return JSON.parse(sessionStorage.getItem('bench')) || [] } catch (e) { return [] } }")
+            except Exception:
+                out["bench"] = []
+        return out
 
     def __exit__(self, *exc):
         (self._browser or self._ctx).close()

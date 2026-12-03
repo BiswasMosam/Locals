@@ -1,0 +1,26 @@
+app = "Bench: hidden menu against visible navigation, on a laptop"
+# One of the eight published usability experiments rebuilt for the bench: study/replications.md section 3.1.
+# A: the six section links shown in the top bar. B: the same six behind an icon button named Menu.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "nav-laptop"
+half = "held out"
+
+[[task]]
+id = "a"
+url = "nav-laptop/a.html"
+story = """
+City Daily, the local news site, has this week's news about the farmers' market.
+You want to know what time its gates open on Saturday. Find it on the site.
+"""
+done = { page_text = "Gates open at 6:30 am" }
+
+[[task]]
+id = "b"
+url = "nav-laptop/b.html"
+story = """
+City Daily, the local news site, has this week's news about the farmers' market.
+You want to know what time its gates open on Saturday. Find it on the site.
+"""
+done = { page_text = "Gates open at 6:30 am" }

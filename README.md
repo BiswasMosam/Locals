@@ -25,7 +25,7 @@
 
 ### Week 1 · Sat 5 to Sun 6 Dec
 - [x] Choose eight published experiments and write down what people did and what the town should do, before any run ([the eight](study/replications.md))
-- [ ] Build each as two small pages, A and B, with only the one thing changed
+- [x] Build each as two small pages, A and B, with only the one thing changed ([the bench](bench/README.md))
 
 ### Week 2 · Mon 7 to Sun 13 Dec
 - [ ] A bench that sends the locals through every pair and scores it
