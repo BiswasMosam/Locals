@@ -34,6 +34,11 @@
 - [ ] The result in the window: how often the town goes the way people do
 - [ ] Fix what the bench found, starting with missed taps on small targets
 
+### Beside it: a hiring panel
+- [x] Write down what employers really check in a candidate's work, from published studies, and how we will know the panel can be trusted ([the study](study/panel.md))
+- [ ] Read a candidate's site, résumé and code by code, and judge the work criterion by criterion
+- [ ] Compare it with twenty other junior portfolios, and show a verdict only if the panel passes its own tests
+
 ### Week 3 · Mon 14 to Wed 16 Dec
 - [ ] Locals less alike, the way people differ
 - [ ] Rerun, and say plainly what moved

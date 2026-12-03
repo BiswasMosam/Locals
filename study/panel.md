@@ -1,0 +1,104 @@
+# The hiring panel
+
+The town answers "can people find their way through this?". It cannot answer "does this candidate's work hold up?": a local is a small model that skims a few screens with five to sixteen steps of patience, and on a portfolio that gave verdicts like "no real projects" about a site with twelve (4 December 2026, `runs/2026-12-04_035259`).
+
+The hiring panel is a second mode for a candidate's site. It reads everything first, by code, then judges the work the way published studies say employers judge it, and says where the candidate stands among other junior developers. It does not replace the town: the town still says whether a recruiter finds the résumé.
+
+Written on 4 December 2026, before anything is built. Sections 1 to 5 are frozen once committed; changes made while building go in section 6, as in `replications.md`.
+
+---
+
+## 1. What employers trust: the published basis
+
+**Marlow and Dabbish, 2013** [1]. Seven employers who used GitHub to hire (companies from under 50 to over 500 people, United States) thought aloud while reading the profiles of people they had hired or were thinking of hiring; six job seekers were interviewed too. All seven employers believed a profile showed ability "in a more reliable way than resumes or code samples taken out of context". Their Table 1, read through signalling theory (a signal that is costly to fake is trusted; a cheap one is not):
+
+| Signal | What employers read into it | Reliable? | Easy to check? |
+|---|---|---|---|
+| Active open source involvement | shared values | reliable | easy |
+| Contributions accepted to a well-known project | the quality of the work, vouched for by others | reliable | hard |
+| Owning projects (started, not forked) | initiative, design, managing a project | reliable | easy |
+| Side projects | love of the work, initiative | reliable | hard |
+| Watchers and forks | popularity | **unreliable** | easy |
+
+Two more findings shape the panel. Employers "described looking at the project where the applicant had made the most commits ... and then assessing the actual code that was written there". And a fork alone meant nothing: "a lot of people will just fork a lot of projects kind of to collect them" (E4); recent and frequent commits showed real engagement.
+
+**Oliveira, Souza and Figueiredo, 2024** [2]. Fifteen recruiters (Brazil, Canada, United States; fourteen from large companies) compared GitHub with a summary mined from a developer's own commits. What they found useful, of 15: the languages the developer really wrote in (13), how often they commit (12), how long they have been at it (11), the frameworks and APIs they use (8), the number of repositories (7); a cluttered profile got in the way (3). For a junior, knowing many technologies is "optional", and a thin GitHub sends recruiters to look elsewhere (P6).
+
+**Where the two disagree: stars.** Marlow and Dabbish's employers distrusted popularity ("it kind of depends on how good a marketer that person was", E7); 11 of Oliveira's 15 recruiters wanted star counts. The panel shows stars and forks as measured facts and never scores them, because they are the one signal the earlier study found cheap to produce.
+
+**What neither study covers**: tests, continuous integration and live demos. They are added below as evidence that a claim is true (the town's existing rule: a claim is judged next to what can be measured), and marked as our addition.
+
+---
+
+## 2. The criteria
+
+Each is judged only from evidence (section 3), and each mark must name the evidence it rests on, as a local's take already must (`town/expertise.py`).
+
+| # | Criterion | From | Evidence |
+|---|---|---|---|
+| C1 | **What was built, and how hard** | [1]: employers read the code of the project with the most commits | README text, the code of the candidate's busiest repositories, what the site says each project does |
+| C2 | **Evidence it works** | our addition | test files and counts, the last CI run, a live demo that answers, figures in the README that a repository backs |
+| C3 | **Sustained work** | [1] recent and frequent commits; [2] 12 and 11 of 15 | the candidate's own commits per month, first and last commit, months active |
+| C4 | **Owned, not collected** | [1] owning projects, forks mean nothing | own repositories against forks, commits in each, who else committed |
+| C5 | **Beyond coursework** | [1] side projects | what each project says it was for (a course, a client, their own) |
+| C6 | **Others accepted the work** | [1] the most reliable signal of quality | pull requests merged into other people's repositories |
+| C7 | **What they really use** | [2] 13 and 8 of 15 | languages by the candidate's own lines, frameworks imported |
+
+Shown but not scored: stars, forks, followers (section 1). Not judged at all, because both studies leave it to the interview: culture fit, values, how they talk to people.
+
+For a junior, C6 is often empty. An empty criterion is reported as "nothing to judge", never as a low mark.
+
+---
+
+## 3. How it works
+
+1. **Collect, by code, no model.** From the site: every page on the same host linked from the home page, the résumé, and every repository it links to. From the GitHub API, for each repository: owner or fork, the candidate's commits and their dates, other contributors, languages, test files, the last CI run and its result, stars and forks, the README. Merged pull requests the candidate made to repositories they do not own. Every live demo link fetched once. All of it saved as `evidence.json`, and every fact gets an id, as a local's evidence does.
+2. **Judge, criterion by criterion.** `qwen3:8b` (already on this machine, fits the 8 GB card) reads one criterion's evidence at a time and gives a mark from 1 to 5 with the ids it rests on. A mark with no evidence, evidence that does not exist, or a guess about what is not shown is dropped, by the same checks the takes use.
+3. **Compare, in pairs, both ways round.** "Impressive" only means something next to others. For each criterion the candidate is compared with each portfolio in the reference set (section 4): "whose work is stronger on C1, and why?", asked twice with the order swapped. A pair counts only when both orders agree; otherwise it is "unsure". LLM judges are more consistent comparing two things than scoring one, and they favour a position; swapping is how that bias is measured and removed [3].
+4. **Say it plainly.** Per criterion: "ahead of 14 of 20, behind 3, unsure on 3", with the evidence that decided it, plus the measured facts. No overall score.
+
+The panel is a terminal command first (`python -m town panel <site>`); the window comes after the checks in section 5 pass. Its runs go to `runs/panel/`, never into the town's report.
+
+---
+
+## 4. The reference set
+
+Twenty public portfolios of junior developers, drawn by a rule written here before the draw:
+
+- a GitHub user located in India (the market the candidate is applying in), with a personal site repository (`<login>.github.io`) or a repository named or described as a portfolio;
+- who describes themselves as a student, a recent graduate or looking for a first role;
+- with at least three repositories of their own (not forks) and a commit in 2025 or 2026.
+
+The search results that meet the rule are shuffled with a seed drawn by `secrets.randbits(32)`, recorded in section 6 with the date, and the first twenty taken. Nobody is picked by hand.
+
+They are read only, through the same collector, and kept on this machine (`runs/panel/reference/`, ignored by git). No name, login or link from the set appears in the repository, the site or any report: results are given as counts ("ahead of 14 of 20").
+
+---
+
+## 5. Will we trust it? Tests, with predictions
+
+The panel shows a verdict only if it passes tests 1 to 3. These predictions do not change after the first run.
+
+| # | Test | Passes when | Prediction |
+|---|---|---|---|
+| 1 | **Strip test.** The candidate's evidence against a copy with the tests, the figures and all but the last month of commits removed. | the full copy wins on C2 and C3 in at least 9 of 10 comparisons, both orders | passes |
+| 2 | **Swap test.** How often both orders agree, over all pairs. | at least 80% agree on pairs the strip test made clearly different | passes on clear pairs; far lower on close ones, as [3] found that agreement rises with the gap |
+| 3 | **Kind grader test.** Across the reference set, per criterion. | at least 3 different marks used, and no one mark given to more than 60% | **fails at first on C1**: the graders in the rooms are already known to be kind, and C1 is the one judged on words alone |
+| 4 | **Seal of approval test.** Two copies of one portfolio, one with a merged pull request to a well-known project. | the copy with it wins on C6, both orders, every time | passes |
+| 5 | **Model test.** Tests 1 to 3 with `qwen3:4b-instruct` against `qwen3:8b`. | (a comparison, not a pass) | 8b passes more; if neither passes test 1, the panel shows only the measured facts and no verdict |
+
+What it can never say: whether the candidate would get the job. It says how their work compares on what published studies show employers check, and it shows its evidence so a person can disagree.
+
+---
+
+## 6. Changes while building
+
+Nothing yet.
+
+---
+
+## Sources
+
+1. Marlow, J. and Dabbish, L. *Activity traces and signals in software developer recruitment and hiring.* CSCW 2013, pages 145 to 156. [doi.org/10.1145/2441776.2441794](https://doi.org/10.1145/2441776.2441794), full text at [cs.cmu.edu](https://www.cs.cmu.edu/~xia/resources/Documents/Marlow-cscw13.pdf)
+2. Oliveira, J., Souza, M. and Figueiredo, E. *Evaluating a Method to Select Software Developers from Source Code Analysis.* International Journal of Software Engineering and Knowledge Engineering, 2024. [labsoft-ufmg.github.io](https://labsoft-ufmg.github.io/publications/2024/ijseke-johnatan-2024.pdf)
+3. Shi, L. et al. *Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge.* [arxiv.org/abs/2406.07791](https://arxiv.org/abs/2406.07791)

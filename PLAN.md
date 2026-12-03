@@ -47,7 +47,7 @@ Locals already says how close it is in a few places (78% completion, 15% on Andr
 3. **Half the experiments are held out.** Four are for building and fixing the bench, four are run once, on day 7, and never fixed against. A fix comes from a rule (a trap in a driver, a page bug, a limit the studies support), never from wanting a number.
 4. **Every number traces to a run folder** in `runs/bench/`.
 5. **Report failures as plainly as successes.** An experiment the town gets wrong is a result.
-6. **One model, one machine:** `qwen3:4b-instruct`, two stages, the RTX 4060. Another model only as a named comparison.
+6. **One model, one machine:** `qwen3:4b-instruct`, two stages, the RTX 4060. Another model only as a named comparison. The hiring panel's judge is the one named exception: `qwen3:8b`, compared with 4b in its own test 5.
 7. **Bench runs stay out of the town's report** (`runs/bench/`, like `runs/ablation/`).
 8. **The README stays short.** The weeks ahead section is the only temporary addition, and it goes on 16 December.
 
@@ -136,6 +136,30 @@ Candidates (verify each on the day, drop any that fail the test above):
 **Day 12 · Wed 16 Dec · Clean up** [ ]
 - Remove the README's "weeks ahead" section and delete this file. Write one line in `study/validity.md` saying where this plan is in git (the commit before the delete). Commit and push.
 
+### Beside the bench: the hiring panel
+
+Added 4 Dec at his call ("start now, beside the bench"), after the portfolio run gave verdicts like "no real projects": the town can say whether a recruiter finds the résumé, not whether the work holds up. The panel reads everything by code, judges the work on what published studies say employers check, and compares the candidate with twenty other junior portfolios. Everything is in `study/panel.md`; its sections 1 to 5 are frozen once committed, like `replications.md`. It may push the bench's last days back a little (his call, 4 Dec). If it is not done by the 16th, this part moves to `study/panel.md` section 6 before the plan is deleted.
+
+**P1 · Fri 4 Dec · The study** [x] (done 4 Dec)
+- `study/panel.md`: the two employer studies (Marlow and Dabbish 2013; Oliveira, Souza and Figueiredo 2024), seven criteria each with its source, how the panel works, the rule for the reference set, and five tests with predictions. Committed before anything is built.
+
+**P2 · Sat 5 Dec · The collector** [ ]
+- `town/panel.py` collects, by code, no model: the site's pages on the same host, the résumé, every linked repository through the GitHub API (owner or fork, the candidate's commits and dates, contributors, languages, test files, last CI run, stars, README), merged pull requests to other people's repositories, live demos fetched once. Saved as `runs/panel/<date>/<site>/evidence.json`, every fact with an id.
+- Tests on a saved fixture (no network): ids are stable, a fork is never counted as owned, an empty criterion stays empty.
+
+**P3 · Sun 6 Dec · The judge** [ ]
+- One criterion at a time with `qwen3:8b`: a mark from 1 to 5 with the evidence ids, dropped by the takes' checks when it has none. Pairwise comparison, both orders, a pair counts only when both agree.
+- `python -m town panel https://www.mosambiswas.com/` runs it on his site. Unload the model after.
+
+**P4 · beside week 2 · The reference set** [ ]
+- Draw the twenty by the rule in `study/panel.md` section 4, seed recorded in its section 6. Collect them into `runs/panel/reference/` (git ignores it; no names anywhere public).
+
+**P5 · beside week 2 · The tests** [ ]
+- Run tests 1 to 5 of `study/panel.md` section 5. Report each against its prediction, failures as plainly as passes. The panel shows a verdict only if tests 1 to 3 pass.
+
+**P6 · after P5 · The answer** [ ]
+- His site through the panel against the twenty: per criterion "ahead of N, behind N, unsure on N", with the evidence. Then, if it passed, a Panel page in the window.
+
 ---
 
 ## 5. Owed by Mosam
@@ -161,4 +185,6 @@ New ideas go here with a day, or after the 16th.
 
 **4 Dec, later still (day 2, two days early).** `bench/`: eight page pairs on three shared parts (a news site, a date page, sign-up forms), plain HTML/CSS/JS; each page records what happened in the tab's session storage, and `Web.observe()` now saves it as `bench` in the run's `observed.json`, so every measure comes from the page, not the model's word. Cards in `tasks/bench/` (`bench/<exp>:a|b`, kept out of the catalogue, with `experiment` and `half`). `tests/test_bench.py`: cards, stories, halves (4 tests, always) and scripted runs through the real driver (3 tests, about 105 s, `LOCALS_BROWSER=1`). Tests **140 green**, 3 skipped by default; the browser tests pass too. Real runs (Rekha, Kavita, into `runs/bench/smoke-*`) found two page problems, fixed and written in `study/replications.md` section 6: patience is counted in steps, so runs do 6 tap trials or 2 dates (`?trials=`, `?dates=`, rotated with `?from=`); and tap-size lost its Start button, which stalled both locals. The error-place form was made taller so its top error really is off screen. Timing: 35 to 60 s per phone run of one local. Seen once, for day 6: a local with a 3-word reading budget missed the x on a screen in the notice stage.
 
-**First thing next session:** Day 3, the bench runner. It writes to `runs/bench/<date>/`, reads each run's `observed.json` `bench` record, rotates `?from=` across runs (6 tap trials, 2 dates per run), and scores as `study/replications.md` section 2 says. Pilot the four build experiments.
+**4 Dec, evening (the hiring panel, P1).** The portfolio run with CEOs and HR (`runs/2026-12-04_035259`) gave verdicts like "no real projects": most tapped Résumé on the first screen, which ended the task, and their take went through the business lens (prices, consumer law). Fixed f18bf0a (a card can name the lens; `portfolio:interview` has no early stop) and on the site 4f53829 (project descriptions shown on phones). The rerun (`runs/2026-12-04_041246`) browsed for real but all four gave up after 6 to 10 steps, mostly inside GitHub's own menus. He wants Locals to judge whether the work is impressive, beside the bench: `study/panel.md` written and committed before any code (Marlow and Dabbish 2013, read in full; Oliveira, Souza and Figueiredo 2024, read in full; the two disagree on stars, so stars are shown and never scored). Tests 143 green.
+
+**First thing next session:** Day 3, the bench runner. It writes to `runs/bench/<date>/`, reads each run's `observed.json` `bench` record, rotates `?from=` across runs (6 tap trials, 2 dates per run), and scores as `study/replications.md` section 2 says. Pilot the four build experiments. Beside it, P2: the panel's collector (`study/panel.md` section 3, step 1).
