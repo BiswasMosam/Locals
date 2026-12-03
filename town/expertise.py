@@ -43,7 +43,13 @@ def data():
     return tomllib.loads(LENSES.read_text(encoding="utf-8"))
 
 
-def lens_for(local):
+def lens_for(local, task=None):
+    """The lens their job gives them, or the one the task card names: on a portfolio everyone is the person hiring."""
+    if task is not None and getattr(task, "lens", ""):
+        named = next((l for l in data()["lens"] if l["field"] == task.lens), None)
+        if named is None:
+            raise SystemExit(f"{task.ref}: no lens called {task.lens!r} in expertise/lenses.toml")
+        return named
     group = Path(local.profile).stem
     return next((l for l in data()["lens"] if group in l["who"]), None)
 
@@ -149,6 +155,7 @@ DATE = re.compile(r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b")
 MONEY = re.compile(r"(\$|USD|US\$|₹|\bRs\.?|\bINR)\s?\d")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 DATA_CLAIM = re.compile(r"leave|upload|device|browser|private|privacy|store|keep|share", re.I)
+FIGURE = re.compile(r"(?<![\w.])(?!0\d)\d[\d,.]*\s*(?:%|\+|[A-Za-z][A-Za-z-]{2,})")
 LONG_SENTENCE = 20  # a line drawn for the reading measure, not a standard (study/expertise.md)
 GENERIC = {"small", "large", "select", "review", "preview", "form", "message", "edit", "edits", "changes", "file", "files",
            "task", "update", "order", "item", "user", "document", "payment", "plan", "group", "notes", "system", "website",
@@ -235,6 +242,11 @@ def measure(instruments, seen, observed, downloads, inputs, task, steps):
             out.append(f"Currency shown as: {', '.join(money)}.")
         if not (west or indian or dates or money):
             out.append("No amounts, currency or dates on any screen they saw.")
+    if "proof" in instruments:
+        # Figures that back a claim (2,399 tests, 15%, 220 commands); a list number like "01" is not one.
+        figures = [t if len(t) <= 70 else t[:67] + "..." for t in text if FIGURE.search(t)]
+        out.append("Figures on screens they saw: " + ", ".join(f'"{t}"' for t in figures[:5]) + "." if figures
+                   else "No figures (counts, percentages, results) on any screen they saw.")
     if "reading" in instruments:
         # Sentences are words; a line of formats joined by dots is a list, not a sentence.
         sentences = [s.strip() for t in text for s in re.split(r"(?<=[.!?])\s+", t)
@@ -284,19 +296,21 @@ ENDINGS = {"DONE": "you got it done", "SAYS DONE": "you believe you got it done 
 
 def prompt(local, task, lens, ev, refs, today, ending):
     s = local.situation
-    system = f"""You are {local.name}, {local.age}, {local.job}. You just tried a task in an app, and now someone asks what you made of it.
+    thing = lens.get("thing", "app")  # what they looked at: an app, or a candidate's site
+    on = f"on a {thing}" if thing == "site" else f"in an {thing}"
+    system = f"""You are {local.name}, {local.age}, {local.job}. You just tried a task {on}, and now someone asks what you made of it.
 Where you were: {s['place']}. {today or ''}
 The task was: {' '.join(task.story.split())}
 How it ended: {ENDINGS.get(ending, 'it was cut short')}. Your take must match this.
 
 Your work as {lens['field']} makes you notice: {lens['notices']}
-How you talk: {lens['voice']} Plain voice, no accent, no acting, and no comparisons to your work: talk about the app as it is.
+How you talk: {lens['voice']} Plain voice, no accent, no acting, and no comparisons to your work: talk about the {thing} as it is.
 
 Rules:
 - "take" is one or two short sentences, under 35 words, in your own voice about how it went for you.
-- "remarks" are at most three things someone in your field would notice in this app. Each one names the evidence it is about, by id, in "about" (for example ["M2"] or ["S4", "R1"]), and says in plain words what that evidence shows; do not write the ids in the remark itself.
-- Only talk about what the evidence shows. Measurements (M) are checked facts: never contradict them, and never guess what the app does out of sight.
-- You may state a law, rule or standard only if it is one of the facts under "What you know for sure", and then put its id in "cites". Say what the rule asks and what the evidence shows; never conclude that the app breaks a law, because a run cannot show that.
+- "remarks" are at most three things someone in your field would notice in this {thing}. Each one names the evidence it is about, by id, in "about" (for example ["M2"] or ["S4", "R1"]), and says in plain words what that evidence shows; do not write the ids in the remark itself.
+- Only talk about what the evidence shows. Measurements (M) are checked facts: never contradict them, and never guess what the {thing} does out of sight.
+- You may state a law, rule or standard only if it is one of the facts under "What you know for sure", and then put its id in "cites". Say what the rule asks and what the evidence shows; never conclude that the {thing} breaks a law, because a run cannot show that.
 - No wishlists: do not ask for features nobody needed in this task.
 - If nothing in your field stands out, give no remarks. That is a fine answer."""
     lines = ["Evidence:"] + [f"[{e['id']}] {e['text']}" for e in ev]
@@ -369,7 +383,7 @@ def short(take):
 
 def take(local, task, out, say, observed, downloads, inputs, seed, today=""):
     """Asks the local for their take, checks it, says it (to the feed) and saves it as take.json."""
-    lens = lens_for(local)
+    lens = lens_for(local, task)
     if lens is None:
         return None
     refs = references(lens)

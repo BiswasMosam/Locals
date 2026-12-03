@@ -137,6 +137,13 @@ class RunTests(unittest.TestCase):
         self.assertEqual([r["about"] for r in t["remarks"]], [["S1"]])
         self.assertEqual(t["dropped"][0]["why"], "concludes a law is broken")
 
+    def test_a_card_can_name_the_lens_their_take_is_read_through(self):
+        reply = {"take": "Saved in one tap; I would call him.", "remarks": []}
+        with mock.patch.object(expertise.mind, "chat", return_value=reply) as chat,                 mock.patch(f"{__name__}.TASK", replace(TASK, lens="hiring")):
+            self.run_with([says("tap", "B")], take=True)
+        t = json.loads((self.out / "take.json").read_text(encoding="utf-8"))
+        self.assertEqual(t["field"], "hiring")
+        self.assertIn("a task on a site", chat.call_args[0][0])
 
 if __name__ == "__main__":
     unittest.main()

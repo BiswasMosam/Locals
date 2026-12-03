@@ -130,6 +130,28 @@ class Takes(unittest.TestCase):
         Image.new("RGB", (64, 64), "white").save(buf, "JPEG", quality=50)
         self.assertEqual(expertise.jpeg_quality(Image.open(buf)), 50)
 
+    def test_a_portfolio_is_read_as_the_person_hiring(self):
+        from town import tasks
+        card = tasks.load("portfolio:interview")
+        for who in ("lakshmi", "anjali", "ganesh"):
+            self.assertEqual(expertise.lens_for(people.load(who), card)["field"], "hiring", who)
+        self.assertEqual(expertise.lens_for(people.load("lakshmi"))["field"], "business")  # their own lens elsewhere
+        hiring = expertise.lens_for(people.load("lakshmi"), card)
+        self.assertEqual(expertise.references(hiring), [])  # no consumer law on a candidate's site
+        system, _ = expertise.prompt(people.load("lakshmi"), card, hiring, [], [], "", "SAYS DONE")
+        self.assertIn("a task on a site", system)
+        self.assertNotIn("app", system.replace("applied", ""))
+        with self.assertRaises(SystemExit):
+            expertise.lens_for(people.load("lakshmi"), tasks.Task(ref="x:y", app="", url="", id="y", story="", files=[],
+                                                                  done={}, lens="no-such-lens"))
+
+    def test_figures_are_counted_but_a_list_number_is_not(self):
+        seen = ["2,399 tests on every push", "01 AMINAL", "2022 / 2026", "Recall 15% higher", "IEEE-published research"]
+        got = expertise.measure(["proof"], seen, {}, [], [], None, [])
+        self.assertEqual(got, ['Figures on screens they saw: "2,399 tests on every push", "Recall 15% higher".'])
+        self.assertEqual(expertise.measure(["proof"], ["01 AMINAL"], {}, [], [], None, []),
+                         ["No figures (counts, percentages, results) on any screen they saw."])
+
     def test_glossary_comes_from_the_profile(self):
         self.assertIn(("Breakdown", "Incident"), expertise.glossary(people.load("ganesh")))
 

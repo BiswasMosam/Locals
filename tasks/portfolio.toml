@@ -1,5 +1,6 @@
 app = "Mosam Biswas, portfolio"
 url = "https://www.mosambiswas.com/"
+lens = "hiring"  # their take is read as the person hiring, not through their job's usual lens (prices, consumer law)
 # Ring one: the people a portfolio is for are the ones hiring. The town's recruiter, HR partner, engineering manager
 # and founders play them (study/profiles/recruiter.md). Read only: nothing on the site is sent or submitted.
 
@@ -18,3 +19,12 @@ You are reading a candidate's portfolio before his interview. You want to see co
 not just a description of it. Open the source code of one of his projects.
 """
 done = { url_contains = "github.com/BiswasMosam/" }
+
+[[task]]
+id = "interview"
+story = """
+A candidate applied for a junior AI and full stack role, and his site is open in front of you.
+Look through it the way you would before deciding on an interview call: what he has built, and whether it holds up.
+When you have seen enough, decide whether you would call him.
+"""
+done = {}

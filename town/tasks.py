@@ -33,6 +33,7 @@ class Task:
     toolbar: str = ""              # the extension's toolbar button, named as a person who installed it knows it
     toolbar_call: str = ""         # the function in the extension that its toolbar button runs
     serve: Path | None = None      # a folder of pages served on this machine for the task; url is then a path in it
+    lens: str = ""                 # read every local's take through this lens (expertise/lenses.toml), not their job's
 
 
 def _path(app_id):
@@ -61,7 +62,7 @@ def load(ref):
                         files=t.get("files", []), done=t.get("done", {}), platform=data.get("platform", "web"),
                         package=data.get("package", ""), apk=apk, device=data.get("device", ""), extension=near("extension"),
                         seed=near("seed", t), toolbar=data.get("toolbar", ""), toolbar_call=data.get("toolbar_call", ""),
-                        serve=near("serve"))
+                        serve=near("serve"), lens=data.get("lens", ""))
     raise SystemExit(f"No task {task_id!r} in tasks/{app_id}.toml")
 
 

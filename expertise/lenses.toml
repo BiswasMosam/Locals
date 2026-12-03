@@ -1,9 +1,10 @@
 # What each job lets a local notice after a run. Read by town/expertise.py; the reasons are in study/expertise.md.
 #
-# who          profile names from study/profiles
+# who          profile names from study/profiles (empty: only a task card's lens = "..." picks it)
 # notices      what their work makes them look at, in their terms (goes into the prompt)
 # voice        the words they reach for; never an accent or an act
-# instruments  measurements code takes for them: claims, file, web, units, numbers, reading
+# instruments  measurements code takes for them: claims, file, web, units, numbers, reading, proof
+# thing        what they looked at, in the take's prompt: app (default) or site
 # evidence     which kinds of evidence their remarks may point at (S seen, R their run, W their words, M measured); default all
 # cites        the only facts about laws, rules and standards they may state, by id from [[reference]]
 #              (a reference with needs = "data-sent" is dropped when the run shows no data left the device)
@@ -82,6 +83,15 @@ notices = "What the app claims about itself, how amounts and numbers are shown, 
 voice = "Brief and decision first: what it claims, what it costs in time, whether they would use it again."
 instruments = ["claims", "numbers"]
 cites = ["cpa-misleading", "indian-numbers"]
+
+[[lens]]
+field = "hiring"
+who = []  # nobody by job: a task card picks it (lens = "hiring"), because on a candidate's site every reader is the one hiring
+thing = "site"
+notices = "What the candidate has really built and what each project does, figures or links that back up a claim, and how quickly the résumé and a way to reach the candidate can be found."
+voice = "Brief and decision first, the way a hiring note reads: what they saw, what it proves, and whether they would call the candidate."
+instruments = ["proof"]
+cites = []
 
 [[lens]]
 field = "studying"
