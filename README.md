@@ -18,6 +18,27 @@
 
 <br>
 
+## The weeks ahead
+
+> [!NOTE]
+> Temporary. Until 16 December the town is being checked against real people: published usability experiments, where one version of a design was measurably worse for people, are rebuilt as two pages, and the locals go through both. Where they do not stumble where people did, the town gets fixed. This section goes on 16 December. The full plan is [PLAN.md](PLAN.md).
+
+### Week 1 · Sat 5 to Sun 6 Dec
+- [ ] Choose eight published experiments and write down what people did and what the town should do, before any run
+- [ ] Build each as two small pages, A and B, with only the one thing changed
+
+### Week 2 · Mon 7 to Sun 13 Dec
+- [ ] A bench that sends the locals through every pair and scores it
+- [ ] Full runs: as themselves, with no human limits, and with no person at all
+- [ ] Four experiments kept back and run once at the end, never tuned against
+- [ ] The result in the window: how often the town goes the way people do
+- [ ] Fix what the bench found, starting with missed taps on small targets
+
+### Week 3 · Mon 14 to Wed 16 Dec
+- [ ] Locals less alike, the way people differ
+- [ ] Rerun, and say plainly what moved
+- [ ] Clear this section away
+
 ## The town
 
 <p align="center">

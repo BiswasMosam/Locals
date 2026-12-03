@@ -1,0 +1,160 @@
+# Locals: the plan to 16 December 2026
+
+Written 4 December 2026, at Mosam's asking: make Locals good enough that a research paper about it would be worth writing. These twelve days are about the tool itself. Writing the paper is a task for another day. Twelve working days, Saturday 5 to Wednesday 16 December. **On 16 December this file and the README's "weeks ahead" section are cleaned away** (day 12); the history stays in git.
+
+---
+
+## 0. Starting a session
+
+### For Claude (every session, in this order)
+
+1. Read **the log (section 7)** first, then **today's day in section 4**.
+2. Read `D:\Garage\docs\projects\Locals.md` (the traps and the "do not break" list) and `study/validity.md` (what is already measured).
+3. Check the real state: `git log --oneline -5`, `git status`, then `.venv\Scripts\python.exe -m unittest discover -s tests -t .`. The count must match the last log entry (**133** on 4 Dec).
+4. Build, test, then **run it for real** on the machine. A unit test of a module is not a test of the bench.
+5. After a run: unload the model (`keep_alive: 0`, see the project doc) and stop anything you started. AMINAL shares Ollama.
+6. Commit and push to `master` once green (his standing instruction). No AI attribution in any commit.
+7. Update this file: tick the day in section 4, the README's weeks ahead, the log, and **"First thing next session"** at the bottom.
+
+### For Mosam
+
+- Start a session with **"Locals, continue PLAN.md"**.
+- A new idea: just say it. It goes into section 6 with a day, or after the 16th.
+- What only you can do is in section 5. It is short on purpose.
+
+---
+
+## 1. The goal
+
+**The question:** do the locals stumble where real people stumble?
+
+Locals already says how close it is in a few places (78% completion, 15% on Android in the Wild), but none of those asks what someone testing an app cares about: **if a design is worse for people, is it worse for the locals too, and by about as much?** That is the gap between a demo and a tool.
+
+**How, without live interviews** (his rule, 3 Nov): usability research has many published experiments where people used two versions of a design and one was measurably worse. Hidden menus against visible ones, placeholder text against real labels, small tap targets against big ones. Each one is a known answer, measured on real people. We rebuild a set of them as two-version pages we control, send the locals through both, and compare. Nobody's time is needed, and the human side is already published.
+
+**What Locals gains:**
+
+1. **A bench that checks the town against people.** `python -m town bench` reruns it after any change to the model or the engine.
+2. **A trust score in the window:** the Report shows "goes the way people do on N of 8".
+3. **A better town:** where the bench shows the locals going wrong, the engine is fixed from rules, and the bench says whether the fix helped.
+
+---
+
+## 2. The rules
+
+1. **No live interviews.** The human side comes from published studies only (his call, 3 Nov).
+2. **Predictions before runs.** Day 1 writes each experiment's human result and the town's predicted direction into `study/replications.md` and commits it. The predictions do not change after the first full run.
+3. **Half the experiments are held out.** Four are for building and fixing the bench, four are run once, on day 7, and never fixed against. A fix comes from a rule (a trap in a driver, a page bug, a limit the studies support), never from wanting a number.
+4. **Every number traces to a run folder** in `runs/bench/`.
+5. **Report failures as plainly as successes.** An experiment the town gets wrong is a result.
+6. **One model, one machine:** `qwen3:4b-instruct`, two stages, the RTX 4060. Another model only as a named comparison.
+7. **Bench runs stay out of the town's report** (`runs/bench/`, like `runs/ablation/`).
+8. **The README stays short.** The weeks ahead section is the only temporary addition, and it goes on 16 December.
+
+---
+
+## 3. Where Locals stands on 4 December 2026
+
+| Thing | Value |
+| --- | --- |
+| Tests | **133 green**, about 9 s |
+| Town | 114 locals, 9 job families, limits from published data |
+| Completion | 83% across 12 runs as themselves (two stages) against 78% for people across 1,189 tasks |
+| Ablation | Limits barely matter on easy screens; on a hard one they cost in the right direction (two stages) |
+| Android in the Wild | 15% first moves matched (22% where possible); no limits 15%, no person 15%: the model is the ceiling |
+| Homogeneity | Two thirds of locals give the same answer on an average screen |
+| Known weak spots | Small numbers (6 to 12 locals, one seed); graders in rooms are kind; slip model ignores target size |
+
+---
+
+## 4. The days
+
+### Week 1 · Sat 5 to Sun 6 Dec
+
+**Day 1 · Sat 5 Dec · Choose the experiments** [ ]
+- Pick **8** from the candidates below. One qualifies when: the source is public, it measured real people on two versions, the result is a number (success, errors, time or steps), and the difference is something a local can perceive (words, layout, size, contrast, steps). Nothing that needs eye tracking.
+- Write for each in `study/replications.md`: source, the human numbers, the A and B pages to build, the measure, the predicted direction. Split into 4 build and 4 held out (by coin, written down). How a pair is scored: the difference between A and B with a 95% interval, and whether it goes the human way.
+- Commit before anything is built.
+
+Candidates (verify each on the day, drop any that fail the test above):
+1. Hidden menu against visible navigation (Pernice and Budiu, NN/g, 2016)
+2. Errors shown as you type against only after Submit (Wroblewski, 2009)
+3. Placeholder text as the only label against a label above the box (NN/g, 2014)
+4. Small against large tap targets (Parhi, Karlson and Bederson, 2006; Henze et al., 2011)
+5. Low against good text contrast (Hall and Hanna, 2004)
+6. Something important styled like an advert (Benway and Lane, 1998, banner blindness)
+7. Icons alone against icons with words (NN/g icon usability)
+8. Content folded into tabs or accordions against shown on the page
+9. Password rules shown up front against only after a failed try
+10. "Read more" links against links that say where they go
+
+**Day 2 · Sun 6 Dec · The bench pages** [ ]
+- `bench/`: a small static site, one folder per experiment, `a.html` and `b.html`, plain HTML and CSS, the same content and goal in both, only the one thing changed.
+- A task card per experiment in `tasks/bench/*.toml`, served locally through the card's `serve` field, with a check that knows when the goal is done.
+- A test that every card loads, both versions have the same goal text, and the check fires on a scripted perfect run.
+
+### Week 2 · Mon 7 to Sun 13 Dec
+
+**Day 3 · Mon 7 Dec · The bench runner, and a pilot** [ ]
+- `python -m town bench`: every experiment, both versions, the chosen locals and seeds, in a shuffled order, into `runs/bench/<date>/`. Resumable after a stop. `--arm themselves|no-limits|no-person`.
+- `python -m town bench --score`: the table, read from the run folders.
+- Tests with the fake app and the scripted model.
+- Pilot: the 4 build experiments, 4 locals, 1 seed. Measure the time per run and size the full run so all three arms fit in about 24 hours of machine time.
+
+**Day 4 · Tue 8 Dec · Full run, as themselves** [ ]
+- The 4 build experiments, locals from all nine families, the seeds the pilot allows. Overnight. Fix only real bugs (drivers, pages), each written in the log.
+
+**Day 5 · Wed 9 Dec · With no limits, and with no person** [ ]
+- The same two more times: no human limits, and the plain model with no person. Overnight.
+
+**Day 6 · Thu 10 Dec · Read the build half** [ ]
+- Per experiment: did the town go the human way, how big, where it failed, and whether the failure was the model or the person. Count the model's own mistakes apart, as `report` does.
+- What each part is worth: limits, person, two stages.
+- Write it into `study/validity.md`, section 6.
+
+**Day 7 · Fri 11 Dec · The held-out half, once** [ ]
+- Run the 4 held-out experiments, as themselves, once. Score it. Never fix against it.
+- How alike the locals are: per experiment, how much their outcomes differ.
+
+**Day 8 · Sat 12 Dec · The trust score in the window** [ ]
+- The Report page shows the bench result ("goes the way people do on N of 8"), read from the latest bench run.
+- One line in the README's "Why trust it", linking `study/replications.md`.
+- `docs/make_data.py` rerun if the site's Report changes.
+
+**Day 9 · Sun 13 Dec · Fix what the bench found** [ ]
+- Take the build experiments the town got wrong. For each, find the cause in the engine and fix it from a rule the published studies support. The likely first one: slips that ignore target size (the tap target experiment will show it).
+
+### Week 3 · Mon 14 to Wed 16 Dec
+
+**Day 10 · Mon 14 Dec · Locals less alike** [ ]
+- Two thirds of locals give the same answer on an average screen. Try one change that makes them differ the way people do (how each local notices, from their limits and habits), and measure it on the build half. Keep it only if the bench does not get worse.
+
+**Day 11 · Tue 15 Dec · Rerun and check** [ ]
+- Rerun the build half with days 9 and 10 in. Say plainly what moved.
+- Every number in `study/validity.md` and the window traced to a run. The project doc brought up to date. Tests green.
+
+**Day 12 · Wed 16 Dec · Clean up** [ ]
+- Remove the README's "weeks ahead" section and delete this file. Write one line in `study/validity.md` saying where this plan is in git (the commit before the delete). Commit and push.
+
+---
+
+## 5. Owed by Mosam
+
+- **Any day, optional:** if a candidate experiment is something you have seen in your own apps, say so.
+
+---
+
+## 6. Ideas that join later
+
+New ideas go here with a day, or after the 16th.
+
+- Writing the paper (another day, his call, 4 Dec).
+- A vision model on the screenshot for Android in the Wild, if one fits beside everything in 8 GB.
+
+---
+
+## 7. Log
+
+**4 Dec.** Plan written. Tests 133 green. The README gains a temporary "weeks ahead" section, which goes on 16 Dec.
+
+**First thing next session:** Day 1, choose the experiments. Nothing is built before `study/replications.md` is committed.
