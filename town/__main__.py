@@ -1,5 +1,5 @@
 """python -m town | people | run <app:task> <local ...|all> | watch <app:task> --golden|--for <local> | calibrate <local>
-| rooms [--check] | room <room> <files> | grade <room> <files> | aitw <local ...> | guesses"""
+| rooms [--check] | room <room> <files> | grade <room> <files> | aitw <local ...> | guesses | bench [--score] | panel <site>"""
 import argparse
 import re
 import sys
@@ -67,6 +67,18 @@ def main():
     wild.add_argument("--every-step", action="store_true", help="every step of each episode, not only the first move")
     wild.add_argument("--seed", type=int, default=7)
     wild.add_argument("--show", help="print the summary of a past score, by its folder in runs/aitw/")
+    bn = sub.add_parser("bench", help="send locals through published usability experiments, both versions, and score the town against people")
+    bn.add_argument("experiments", nargs="*", help="experiment names (default: the half chosen with --half)")
+    bn.add_argument("--half", choices=["build", "held-out"], default="build", help="which half of study/replications.md (default build)")
+    bn.add_argument("--locals", nargs="+", help="local ids (default: --per-family drawn from every job family)")
+    bn.add_argument("--per-family", type=int, default=1, help="locals drawn from each job family (default 1)")
+    bn.add_argument("--seeds", type=int, default=1, help="seeds per local (default 1)")
+    bn.add_argument("--arm", choices=["themselves", "no-limits", "no-person"], default="themselves")
+    bn.add_argument("--name", help="the folder in runs/bench/ (default today's date); the same name resumes it")
+    bn.add_argument("--order-seed", type=int, default=0, help="seed for the shuffled order and the draw of locals")
+    bn.add_argument("--score", action="store_true", help="only print the tables, one per arm in the folder, read from the run folders")
+    pn = sub.add_parser("panel", help="read a candidate's site and repositories by code, for the hiring panel (study/panel.md)")
+    pn.add_argument("site", help="the candidate's site, like https://www.mosambiswas.com/")
     cal = sub.add_parser("calibrate", help="turn watched runs into a local's limits")
     cal.add_argument("local", help="local id, for example prakash")
     cal.add_argument("--apply", action="store_true", help="write the measured numbers into the local's file")
@@ -200,6 +212,38 @@ def main():
         who = people.everyone() if args.locals == ["all"] else [people.load(i) for i in args.locals]
         out = aitw.run(who, count=args.screens, seed=args.seed, first_only=not args.every_step)
         print("\n" + aitw.summary(out) + f"\n\nSaved in {out.relative_to(ROOT)}")
+        return
+
+    if args.cmd == "bench":
+        from . import bench
+        name = args.name or f"{date.today():%Y-%m-%d}"
+        if args.score:
+            folders = [f for f in sorted((bench.BENCH / name).glob("*")) if (f / "plan.json").exists()]
+            if not folders:
+                raise SystemExit(f"Nothing in runs/bench/{name}/ yet")
+            for f in folders:
+                print(bench.table(bench.score(f), f.name) + "\n")
+            return
+        halves = bench.cards()
+        half = args.half.replace("-", " ")
+        chosen = args.experiments or [e for e, h in halves.items() if h == half]
+        if unknown := [e for e in chosen if e not in halves]:
+            raise SystemExit(f"No bench experiment called {', '.join(unknown)}. There are: {', '.join(halves)}")
+        if any(halves[e] == "held out" for e in chosen) and args.half != "held-out":
+            raise SystemExit("Held-out experiments are run once, on day 7 (PLAN.md). Ask for them with --half held-out.")
+        who = [people.load(i) for i in args.locals] if args.locals else bench.draw(args.per_family, args.order_seed)
+        print(f"{len(chosen)} experiments × 2 versions × {len(who)} locals × {args.seeds} seed(s): {', '.join(l.id for l in who)}")
+        try:
+            folder = bench.run(name, args.arm, chosen, who, list(range(7, 7 + args.seeds)), args.order_seed)
+        finally:
+            mind.unload()  # AMINAL shares the GPU
+        print("\n" + bench.table(bench.score(folder), args.arm) + f"\nSaved in {folder.relative_to(ROOT)}")
+        return
+
+    if args.cmd == "panel":
+        from . import panel
+        path = panel.collect(args.site)
+        print(f"Saved in {path.relative_to(ROOT)}")
         return
 
     if args.cmd == "calibrate":

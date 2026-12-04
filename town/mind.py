@@ -19,8 +19,21 @@ DECISION = {
         "text": {"type": "string"},
         "feeling": {"type": "string", "enum": ["fine", "unsure", "annoyed"]},
     },
-    "required": ["thought", "action", "target", "feeling"],
+    "required": ["thought", "action", "target", "text", "feeling"],  # text too: left optional, the model typed nothing (pilot, 4 Dec)
 }
+
+
+RULES = """Rules:
+- You only know what is on the screen described to you. You have never used this app before.
+- Text ending in … is where they stopped reading. They did not see the rest.
+- Choose exactly one action per turn:
+  tap (target = letter), type (target = letter, text = the exact words they type, never empty), set (target = letter, text = the new value, such as 40 for a slider or an option's words for a dropdown; never empty),
+  scroll, back, wait (when the screen says something is still happening, like Converting… or Loading…),
+  done (the goal is reached), stuck (they cannot see any way forward).
+- "target" is the letter in square brackets of the thing they use, like D for [D]. Use an empty string for scroll, back, wait, done and stuck.
+- Only things under "What they can tap or use" can be tapped. Lines under "What they can read" are just text on the screen.
+- "thought" is one short sentence in their own plain voice about what they are looking for or noticing. No accent, no acting.
+- If they finished, say done. If nothing on screen helps, say stuck and say what they were looking for."""
 
 
 def system_prompt(local, story, files=(), today=""):
@@ -29,6 +42,13 @@ def system_prompt(local, story, files=(), today=""):
     gallery = ", ".join(f"{p.name} ({p.stat().st_size / 1_048_576:.1f} MB)" for p in files)
     if gallery:
         story += f"\n\nFiles already on their {local.limits.device}, ready to pick when an app asks for one: {gallery}"
+    if not s:  # no person at all (town/bench.py's no-person arm): the same task and rules, nobody playing it
+        return f"""You use an app on a {local.limits.device}.{today}
+
+What you need to get done:
+{story}
+
+{RULES}"""
     return f"""You act out one real person using an app on their {local.limits.device}. Stay inside their situation.
 
 {local.name}, {local.age}, works as: {local.job}.
@@ -43,17 +63,7 @@ Words they use at work: {', '.join(h['words'])}
 What they need to get done:
 {story}
 
-Rules:
-- You only know what is on the screen described to you. You have never used this app before.
-- Text ending in … is where they stopped reading. They did not see the rest.
-- Choose exactly one action per turn:
-  tap (target = letter), type (target = letter, text = the exact words they type, never empty), set (target = letter, text = the new value, such as 40 for a slider or an option's words for a dropdown; never empty),
-  scroll, back, wait (when the screen says something is still happening, like Converting… or Loading…),
-  done (the goal is reached), stuck (they cannot see any way forward).
-- "target" is the letter in square brackets of the thing they use, like D for [D]. Use an empty string for scroll, back, wait, done and stuck.
-- Only things under "What they can tap or use" can be tapped. Lines under "What they can read" are just text on the screen.
-- "thought" is one short sentence in their own plain voice about what they are looking for or noticing. No accent, no acting.
-- If they finished, say done. If nothing on screen helps, say stuck and say what they were looking for."""
+{RULES}"""
 
 
 NOTICE = {

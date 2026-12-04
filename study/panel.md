@@ -93,7 +93,15 @@ What it can never say: whether the candidate would get the job. It says how thei
 
 ## 6. Changes while building
 
-Nothing yet.
+**The collector (P2, 4 December 2026), `town/panel.py`.** Built and run once on the candidate's site (`runs/panel/2026-12-04/mosambiswas.com/`): 9 pages, 14 linked repositories, 101 facts, 126 API requests with a token (`GITHUB_TOKEN`; without one GitHub allows 60 an hour). Reading that first collection against section 3 changed five things, each by a rule:
+
+- **A live demo is defined, not every link.** Section 3 says "every live demo link fetched once". Fetching every link out caught a college's page, two API key pages, a download page and a certificate check. A demo is now a repository's own homepage, or a link the site words as one (demo, live, try it, launch), never a homepage that points back at GitHub or at the site's front page. On this site: two, both apps the candidate built.
+- **A fork's original is read too.** Forks still count for nothing, as [1] says. But a team project is often linked as the candidate's fork, and their work, if any, is in the original. The original is now read as someone else's repository, with the candidate's commits in it counted. On this site five links were forks; in all five originals GitHub credits the candidate with no commits (checked with anonymous contributors included for two), so the panel can see nothing of that work. That is a finding about the evidence, not about the work.
+- **Languages are counted only where the candidate made at least 80% of the commits.** C7 asks for "languages by the candidate's own lines"; GitHub counts a repository's bytes, whoever wrote them.
+- **The last CI run is the last one a push, a pull request, a schedule or a person started.** On one repository the last run was an AI agent's session, which says nothing about whether the code works.
+- **The résumé is found by its name or title**, not by being a PDF (the first pass took a research paper for it).
+
+Limits, said now: pages are read as served, without a browser, so a page drawn by script shows almost nothing (one project page gave six characters); the site is read one level deep from the home page, as section 3 says; and stars and followers are kept as shown facts with no criterion, so nothing can score them.
 
 ---
 

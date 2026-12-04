@@ -25,9 +25,20 @@ Every page writes what happened into the tab's session storage through `bench.js
 
 A local's patience is counted in steps, so a run does a few trials, not the study's whole session: `tap-size` does 6 trials (`?trials=`), the date pages copy 2 dates (`?dates=`), and both start where `?from=` says, so the runner can rotate through all ten positions and all five dates across runs.
 
+## Running it
+
+```
+.venv\Scripts\python.exe -m town bench                       # the build half, one local from each of the nine families
+.venv\Scripts\python.exe -m town bench --locals simran dinesh --seeds 2 --name pilot
+.venv\Scripts\python.exe -m town bench --arm no-limits       # or no-person: the plain model, one stage, nobody playing it
+.venv\Scripts\python.exe -m town bench --score               # the table for every arm under today's folder
+```
+
+`town/bench.py` writes the plan first (`runs/bench/<name>/<arm>/plan.json`: every local and seed through both versions, shuffled by `--order-seed`), then one folder per run, `<experiment>-<version>/<local>-s<seed>/`. Running the same command again carries on: a finished run is kept, a stopped or half-done one is run again. A and B for the same local and seed start at the same `?from=`, and the starts turn through every trial and date across locals and seeds. The held-out half is refused unless asked for with `--half held-out` (it is run once, on the plan's day 7). The score reads only the pages' record and `run.json`, and is written beside the runs as `score.json`.
+
 ## Tests
 
-`tests/test_bench.py`. The card checks run with the rest of the suite. The scripted runs through the real browser driver take about two minutes and run when asked:
+`tests/test_bench.py` and `tests/test_bench_runner.py`. The card checks, and the runner and score with a fake page and a scripted model, run with the rest of the suite. The scripted runs through the real browser driver take about two minutes and run when asked:
 
 ```
 set LOCALS_BROWSER=1

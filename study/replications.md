@@ -194,6 +194,8 @@ Sections 1 to 5 are frozen. These are the places where building the pages (day 2
 - **The calendar's text box is labelled "Date"**, so the box has a name for a local as it had a place on the study's page.
 - **The `error-place` form has help lines under its fields and a footer**, so it is longer than a laptop screen, as the study's newspaper forms were. The first build was 849 px tall, and the message at the top stayed in view after Create account; now it is out of view in B and the message beside the field is in view in A (tested).
 - **`hint-inside` removes the hint when the box is clicked**, as the study's version 5 did. Section 3.6 says the engine shows a placeholder as a hint even after typing; on this page the hint is gone once the box has focus. The prediction does not rest on that: a local types the whole date in one step, after reading the hint.
+- **Which locals and how many seeds** (section 2 left this to day 3, from the pilot's timing): four locals from each of the nine job families, 36 in all, drawn with `python -m town bench --per-family 4 --order-seed 0`, and seeds 7 and 8. That is 576 runs per arm. The pilot (32 runs, `runs/bench/pilot2-2026-12-04`) took 32 to 47 seconds a run. More locals were chosen over more seeds because the interval resamples locals.
+- **One fix before any full run.** The first pilot found the model choosing "type" with no words in 20 of 153 steps, because the decision's schema did not require them. Fixed (`town/mind.py`); the second pilot had none. This changes no measure or prediction; it removes a model mistake that would have cost locals steps on every form.
 
 ---
 
