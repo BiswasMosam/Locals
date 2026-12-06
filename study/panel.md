@@ -103,6 +103,14 @@ What it can never say: whether the candidate would get the job. It says how thei
 
 Limits, said now: pages are read as served, without a browser, so a page drawn by script shows almost nothing (one project page gave six characters); the site is read one level deep from the home page, as section 3 says; and stars and followers are kept as shown facts with no criterion, so nothing can score them.
 
+**The judge (P3, 6 December 2026), `town/judge.py`.** One question per criterion to `qwen3:8b` at temperature 0, each fact under a label (`[F3]`). The reply gives the labels, then why, then the mark, in that order, so the reasons are written before the number. The takes' checks drop a mark with no evidence, a label that does not exist, a guess (`may`, `probably` and the rest, as in the takes) or reasons that share no words with the facts they cite; it is asked once more, told why, and a mark dropped twice is reported as dropped, never filled in. Pairs (`--against`) are asked twice with the sides swapped; the side is written as free text and read by code (an enum can make a small model write blank space until it times out). Three things section 3 did not say, each by a rule:
+
+- **A repository's README, size, tests and CI count for the candidate only where they made a commit.** Section 2's C1 is "the code of the candidate's busiest repositories"; a team project where GitHub credits them with nothing describes the team's work. On this site that took out five READMEs (the originals of the five forks). They stay in C4, which is about exactly that.
+- **The facts are cut to fit one question** (14,000 characters, half each in a pair; `qwen3:8b` with an 8,192-token context fits the 8 GB card): every fact under some length stays whole, every longer one is cut to that same length, so no one project is favoured by where it sits. HTML tags, pictures and badges are taken out first; links keep their words. C1 and C5 came to about 95,000 characters on this site, so the judge reads the head of each README, not all of it.
+- **No code is read.** Section 2's C1 names "the code of the candidate's busiest repositories"; the collector reads each repository's file list, README, tests, CI and dependency files, not its source. C1 is judged on what the project is and how big it is, which is a weaker reading than the employers in [1] made. Said here so a mark on C1 is not taken for a code review.
+
+The scale the judge is given: 1 almost nothing, 2 thin, 3 what a typical junior shows, 4 clearly more than a typical junior, 5 rare for a junior and checkable in the repositories. Test 3 (kind grader) measures whether it uses it.
+
 ---
 
 ## Sources

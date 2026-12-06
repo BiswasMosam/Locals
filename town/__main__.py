@@ -78,7 +78,10 @@ def main():
     bn.add_argument("--order-seed", type=int, default=0, help="seed for the shuffled order and the draw of locals")
     bn.add_argument("--score", action="store_true", help="only print the tables, one per arm in the folder, read from the run folders")
     pn = sub.add_parser("panel", help="read a candidate's site and repositories by code, for the hiring panel (study/panel.md)")
-    pn.add_argument("site", help="the candidate's site, like https://www.mosambiswas.com/")
+    pn.add_argument("site", help="the candidate's site, like https://www.mosambiswas.com/, or an evidence.json already collected")
+    pn.add_argument("--collect-only", action="store_true", help="read the site and repositories, judge nothing")
+    pn.add_argument("--against", nargs="+", metavar="EVIDENCE", help="compare with other portfolios' evidence.json, "
+                    "criterion by criterion, both orders (study/panel.md section 3)")
     cal = sub.add_parser("calibrate", help="turn watched runs into a local's limits")
     cal.add_argument("local", help="local id, for example prakash")
     cal.add_argument("--apply", action="store_true", help="write the measured numbers into the local's file")
@@ -241,9 +244,33 @@ def main():
         return
 
     if args.cmd == "panel":
-        from . import panel
-        path = panel.collect(args.site)
-        print(f"Saved in {path.relative_to(ROOT)}")
+        import json
+        from pathlib import Path
+
+        from . import judge, panel
+        given = Path(args.site)
+        path = given if given.suffix == ".json" and given.exists() else panel.collect(args.site)
+        here = lambda p: p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else p.resolve()
+        print(f"Evidence: {here(path)}")
+        if args.collect_only:
+            return
+        if args.against:
+            ev = json.loads(path.read_text(encoding="utf-8"))
+            others = [json.loads(Path(p).read_text(encoding="utf-8")) for p in args.against]
+            mind.unload()
+            try:
+                for crit, (name, _) in judge.CRITERIA.items():
+                    got = Counter(judge.compare(ev, other, crit)["result"] for other in others)
+                    print(f"  {crit} {name:<30} ahead of {got['x']}, behind {got['y']}, the same as {got['same']}, "
+                          f"unsure on {got['unsure']}" + (f", nothing to judge on {got['nothing']}" if got["nothing"] else ""))
+            finally:
+                mind.unload(judge.MODEL)
+            return
+        print(f"Judging with {judge.MODEL}, one criterion at a time")
+        marks = judge.judge(path)
+        ev = json.loads(path.read_text(encoding="utf-8"))
+        print("\nShown, never scored:\n" + "\n".join(f"  {t}" for t in judge.shown(ev)))
+        print(f"\nSaved in {here(marks)}")
         return
 
     if args.cmd == "calibrate":

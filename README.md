@@ -36,7 +36,7 @@
 
 ### Beside it: a hiring panel
 - [x] Write down what employers really check in a candidate's work, from published studies, and how we will know the panel can be trusted ([the study](study/panel.md))
-- [ ] Read a candidate's site, résumé and code by code, and judge the work criterion by criterion
+- [x] Read a candidate's site, résumé and code by code, and judge the work criterion by criterion
 - [ ] Compare it with twenty other junior portfolios, and show a verdict only if the panel passes its own tests
 
 ### Week 3 · Mon 14 to Wed 16 Dec

@@ -370,7 +370,7 @@ def facts(crawled, gh, demo_results, login):
         add(f"repo:{full}:ownership", ["C4"],
             f"{full}: {'owned by ' + login if is_own else 'owned by ' + r['owner']}; {mine} of {total} commits by {login}"
             + (f"; others: {', '.join(who)}" if who else "; nobody else committed"), src, owned=is_own, fork=False,
-            share=round(mine / total, 3) if total else None)
+            share=round(mine / total, 3) if total else None, mine=mine)
         about = r["meta"]["description"] or ""
         if about or r["readme"]:
             add(f"repo:{full}:readme", ["C1", "C2", "C5"], (about + "\n\n" + r["readme"]).strip(), src + "#readme")

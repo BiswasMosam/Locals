@@ -143,9 +143,9 @@ def describe(screen, local, history, notes, only=None):
     return "\n".join(lines)
 
 
-def unload():
+def unload(model=None):
     """Hands the GPU memory back. Other things on this machine want it, and the model would sit there ten more minutes."""
-    body = json.dumps({"model": MODEL, "keep_alive": 0}).encode()
+    body = json.dumps({"model": model or MODEL, "keep_alive": 0}).encode()
     try:
         urllib.request.urlopen(urllib.request.Request(f"{OLLAMA}/api/generate", data=body,
                                                       headers={"Content-Type": "application/json"}), timeout=5).read()
@@ -157,9 +157,10 @@ def decide(system, user, seed):
     return chat(system, user, DECISION, seed)
 
 
-def chat(system, user, schema, seed, num_ctx=4096, temperature=0.5, num_predict=1500, default=None):
+def chat(system, user, schema, seed, num_ctx=4096, temperature=0.5, num_predict=1500, default=None, model=None):
     """One reply from the model, shaped by a JSON schema. Reading and judging use temperature 0; acting out a person does not.
-    default: what to return when even the retry cannot be read, instead of failing the whole run."""
+    default: what to return when even the retry cannot be read, instead of failing the whole run.
+    model: another model than the town's, by name (the hiring panel's judge)."""
     # One retry: Ollama can stall while another app on this machine makes it swap models, and a small model shaped
     # by a schema can run on without end, writing nothing but blank space when it wants a word the schema forbids. The
     # cap on length cuts a runaway short; the retry gets a new seed and some warmth, because at temperature 0 the same
@@ -167,7 +168,7 @@ def chat(system, user, schema, seed, num_ctx=4096, temperature=0.5, num_predict=
     for attempt in (1, 2):
         warmth = temperature if attempt == 1 else max(0.6, temperature)
         body = {
-            "model": MODEL,
+            "model": model or MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "stream": False,
             "format": schema,

@@ -134,7 +134,7 @@ class Evidence(unittest.TestCase):
         tests = next(f for f in ev["facts"] if f["id"] == "repo:cand/app:tests")
         self.assertEqual(tests["count"], 2)
         shared = next(f for f in ev["facts"] if f["id"] == "repo:team/shared:ownership")
-        self.assertEqual((shared["owned"], shared["share"]), (False, 0.25))
+        self.assertEqual((shared["owned"], shared["share"], shared["mine"]), (False, 0.25, 10))
         self.assertIn("site:/resume.html", by["C3"])
         self.assertNotIn("site:/", by["C3"])
         ci = next(f for f in ev["facts"] if f["id"] == "repo:cand/app:ci")
