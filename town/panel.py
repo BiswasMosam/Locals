@@ -44,9 +44,68 @@ SKIP_LOGINS = {"sponsors", "orgs", "topics", "features", "about", "settings", "l
 class Net:
     """GET with a cache on disk: one file per URL, kept as fetched (status, headers that matter, body)."""
 
-    def __init__(self, cache, token=None):
-        self.cache, self.token, self.calls = Path(cache), token, 0
+    def __init__(self, cache, token=None, browser=False):
+        self.cache, self.token, self.calls, self.browser = Path(cache), token, 0, browser
+        self._pw = self._chrome = None
         self.cache.mkdir(parents=True, exist_ok=True)
+
+    def page(self, url):
+        """A page of a site as a person sees it: with `browser`, an HTML page is drawn in Chrome first, so a site built
+        by script shows its words and links (study/panel.md section 6); a PDF or an error is the plain fetch."""
+        r = self.get(url)
+        if not self.browser or r.get("status") != 200 or not isinstance(r.get("body"), str) or "html" not in r.get("type", ""):
+            return r
+        f = self._file(url + "#drawn")
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+        if self._chrome is None:
+            from playwright.sync_api import sync_playwright
+            self._pw = sync_playwright().start()
+            self._chrome = self._pw.chromium.launch(channel="chrome", headless=True)
+        tab = self._chrome.new_page()
+        try:
+            try:
+                tab.goto(url, wait_until="networkidle", timeout=25000)
+            except Exception:
+                pass  # a page that keeps a connection open never goes idle; what has been drawn so far is read
+            out = {**r, "body": tab.content(), "drawn": True}
+        except Exception as e:
+            out = {**r, "drawn": False, "error": f"{type(e).__name__}: {e}"[:200]}
+        finally:
+            tab.close()
+        if out.get("drawn"):
+            f.write_text(json.dumps(out), encoding="utf-8")
+        return out
+
+    def close(self):
+        if self._chrome:
+            self._chrome.close()
+            self._pw.stop()
+            self._chrome = self._pw = None
+
+    def graphql(self, query, variables):
+        """One GraphQL question, cached by its text; it needs a token. 100 profiles cost about one point of 5,000."""
+        import hashlib
+        body = json.dumps({"query": query, "variables": variables}, sort_keys=True)
+        f = self.cache / ("gql-" + hashlib.sha1(body.encode()).hexdigest() + ".json")
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+        if not self.token:
+            raise SystemExit("The draw reads profiles through GitHub's GraphQL API, which needs GITHUB_TOKEN.")
+        self.calls += 1
+        req = urllib.request.Request(f"{API}/graphql", data=body.encode(), method="POST",
+                                     headers={"User-Agent": AGENT, "Authorization": f"Bearer {self.token}",
+                                              "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            return {"errors": [{"message": f"HTTP {e.code}"}]}
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            return {"errors": [{"message": f"{type(e).__name__}: {e}"[:200]}]}
+        if out.get("data") and not out.get("errors"):
+            f.write_text(json.dumps(out), encoding="utf-8")
+        return out
 
     def _file(self, url):
         import hashlib
@@ -188,7 +247,7 @@ def crawl(site, net):
         if url in seen:
             continue
         seen.add(url)
-        r = net.get(url)
+        r = net.page(url)
         if r.get("status") != 200:
             continue
         if isinstance(r["body"], dict):  # a PDF on the site: the résumé, usually
@@ -427,15 +486,21 @@ def evidence(crawled, gh, demo_results, login):
             "by_criterion": by, "shown": [f["id"] for f in ev if not f["criteria"]]}
 
 
-def collect(site, out=None, net=None, say=print):
-    """Collects one site into runs/panel/<date>/<host>/evidence.json and returns that path."""
+def collect(site, out=None, net=None, say=print, login=None):
+    """Collects one site into runs/panel/<date>/<host>/evidence.json and returns that path. `login` is given when the
+    GitHub account is already known (the reference set is drawn from GitHub), else it is read off the site."""
     host = urllib.parse.urlparse(site).netloc.lower().removeprefix("www.") or "site"
     out = Path(out) if out else PANEL / f"{date.today():%Y-%m-%d}" / host
-    net = net or Net(PANEL / "cache", os.environ.get("GITHUB_TOKEN"))
+    own = net is None
+    net = net or Net(PANEL / "cache", os.environ.get("GITHUB_TOKEN"), browser=True)
     out.mkdir(parents=True, exist_ok=True)
     say(f"Reading {site}")
-    crawled = crawl(site, net)
-    login = candidate(crawled)
+    try:
+        crawled = crawl(site, net)
+    finally:
+        if own:
+            net.close()  # the browser is only for the site's own pages
+    login = login or candidate(crawled)
     say(f"  {len(crawled['pages'])} pages, {len(crawled['repos'])} repositories, {len(crawled['link_text'])} other links; "
         f"GitHub: {login or 'none found'}")
     gh = github(crawled["repos"], login, net)

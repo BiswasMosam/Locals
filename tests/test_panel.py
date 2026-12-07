@@ -72,7 +72,7 @@ FIXTURE = {
 
 class FakeNet(panel.Net):
     def __init__(self, data=FIXTURE):
-        self.data, self.calls, self.asked = data, 0, []
+        self.data, self.calls, self.asked, self.browser = data, 0, [], False
 
     def get(self, url, accept=None):
         self.asked.append(url)

@@ -111,6 +111,22 @@ Limits, said now: pages are read as served, without a browser, so a page drawn b
 
 The scale the judge is given: 1 almost nothing, 2 thin, 3 what a typical junior shows, 4 clearly more than a typical junior, 5 rare for a junior and checkable in the repositories. Test 3 (kind grader) measures whether it uses it.
 
+**The reference set (P4, 7 December 2026), `town/reference.py`, `python -m town panel --draw`.** Seed **838116899**, drawn by `secrets.randbits(32)` on 7 December 2026, before any portfolio was read. Section 4's rule is unchanged; how each part of it is read by code:
+
+- **The search.** Two repository queries, each pushed in 2025 or later and not a fork: a portfolio by name or description, and a repository named like a site (`github.io`). Searched one month of creation at a time from January 2023 to December 2026, newest push first, up to three pages of 100 a month. The candidate is taken out of the results.
+- **Located in India:** the profile's location names India, a state or union territory, or one of about seventy larger cities (the list is in the code).
+- **A student, a recent graduate or looking for a first role:** the bio, by its words (student, B.Tech, final year, fresher, graduate, looking for, open to work, internship and the like). A bio that also says senior, lead, a title above junior, founder or years of experience is not a junior's.
+- **Three repositories of their own:** GitHub's count of repositories they own that are not forks.
+- **A site:** the panel reads a site, so a portfolio needs one: the `<login>.github.io` site, else the portfolio repository's homepage. One that does not answer when its turn comes is passed over and counted.
+
+**The first draw was too small, and was widened before anything was judged.** Searching one quarter at a time, 50 results each, found 1,377 people, of whom 8 met the rule; 2 sites did not answer, so 6 were drawn, not 20. The search was widened to the months above (the rule itself did not change) and drawn again with the same seed. The first draw is kept on this machine (`runs/panel/reference-first-draw/`). The widened search reads profiles through GitHub's GraphQL API, 100 to a question, which needs a token.
+
+**Sites are read in a browser.** In the first draw, three of six sites showed 17 to 50 characters: they are drawn by script, and section 6's earlier limit ("a page drawn by script shows almost nothing") would have made every comparison with them a free win. The collector now draws each of the site's own HTML pages in Chrome (headless, waiting until the network is quiet) before reading it; PDFs, the GitHub API and demos are fetched as before. Those three sites went to 2,500 to 6,300 characters. The candidate's site reads the same either way (5,751 and 5,768 characters on the home page, 101 facts with the same ids), and was collected again this way on 7 December (`runs/panel/2026-12-07/`), its GitHub answers from the cache of 4 December.
+
+**The draw.** 24,566 people found; 1,522 located in India; 185 juniors by their bio; 184 with three repositories of their own; **135 with a site**. Shuffled, 4 were passed over (site did not answer) and 20 taken, all collected: 2 to 178 facts each.
+
+**Found while collecting, a result and not a reading problem: 5 of the 20 sites link no repository at all** (2 to 6 facts each; their pages were drawn and read, 866 to 13,575 characters, but they link only to the GitHub profile or nothing). The candidate is read by the same rule, so these are thin portfolios as an employer arriving at the site would meet them. Merged pull requests are read from one page of the search, so a count of 100 means "100 or more" (one portfolio reaches it).
+
 ---
 
 ## Sources

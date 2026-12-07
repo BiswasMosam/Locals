@@ -78,7 +78,9 @@ def main():
     bn.add_argument("--order-seed", type=int, default=0, help="seed for the shuffled order and the draw of locals")
     bn.add_argument("--score", action="store_true", help="only print the tables, one per arm in the folder, read from the run folders")
     pn = sub.add_parser("panel", help="read a candidate's site and repositories by code, for the hiring panel (study/panel.md)")
-    pn.add_argument("site", help="the candidate's site, like https://www.mosambiswas.com/, or an evidence.json already collected")
+    pn.add_argument("site", nargs="?", help="the candidate's site, like https://www.mosambiswas.com/, or an evidence.json already collected")
+    pn.add_argument("--draw", action="store_true", help="draw the twenty reference portfolios by the rule in study/panel.md "
+                    "section 4 and collect each (once: a second call reads the same draw back)")
     pn.add_argument("--collect-only", action="store_true", help="read the site and repositories, judge nothing")
     pn.add_argument("--against", nargs="+", metavar="EVIDENCE", help="compare with other portfolios' evidence.json, "
                     "criterion by criterion, both orders (study/panel.md section 3)")
@@ -248,6 +250,15 @@ def main():
         from pathlib import Path
 
         from . import judge, panel
+        if args.draw:
+            from . import reference
+            print("Drawing the reference set (study/panel.md section 4)")
+            drawn = reference.draw()
+            paths = reference.collect_all(drawn)
+            print(f"{len(paths)} portfolios collected into runs/panel/reference/ (kept on this machine only)")
+            return
+        if not args.site:
+            ap.error("panel needs a site, an evidence.json, or --draw")
         given = Path(args.site)
         path = given if given.suffix == ".json" and given.exists() else panel.collect(args.site)
         here = lambda p: p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else p.resolve()
