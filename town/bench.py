@@ -186,7 +186,9 @@ def counts(exp, version, rec, result):
         return (sum(not t["ok"] for t in taps), len(taps)), [steps / len(taps)] if taps else []
     if exp in ("date-format", "hint-inside"):
         entries = kinds("entry")
-        return (sum(e["wrong_format"] for e in entries), len(entries)), [steps / len(entries)] if entries else []
+        # Dates entered, as section 3 says: Next on an empty box is no date, and tally() counts it apart (section 6, day 6)
+        dated = [e for e in entries if e["value"].strip()]
+        return (sum(e["wrong_format"] for e in dated), len(dated)), [steps / len(entries)] if entries else []
     if exp == "date-calendar":
         entries = kinds("entry")
         counted = [e for e in entries if e["calendar"]] if version == "b" else entries
@@ -228,9 +230,11 @@ def tally(folder, exp):
             if not finished(run_dir):
                 continue
             result = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-            (hits, of), second = counts(exp, v, records(run_dir), result)
+            rec = records(run_dir)
+            (hits, of), second = counts(exp, v, rec, result)
             lid = run_dir.name.rsplit("-s", 1)[0]
-            t = per.setdefault(lid, {"hits": 0, "of": 0, "second": [], "runs": 0, "outcomes": {}, "model": 0})
+            t = per.setdefault(lid, {"hits": 0, "of": 0, "second": [], "runs": 0, "outcomes": {}, "model": 0, "empty": 0})
+            t["empty"] += sum(1 for x in rec if x["kind"] == "entry" and not str(x.get("value", "")).strip())
             t["hits"] += hits
             t["of"] += of
             t["second"] += second
@@ -302,7 +306,7 @@ def score(folder):
                     outcomes[k] = outcomes.get(k, 0) + n
             side[v] = {"runs": sum(x["runs"] for x in locs), "rate": 100 * hits / of if of else None, "of": of,
                        "second": mean([s for x in locs for s in x["second"]]), "outcomes": outcomes,
-                       "model": sum(x["model"] for x in locs)}
+                       "model": sum(x["model"] for x in locs), "empty": sum(x["empty"] for x in locs)}
         rows.append({"exp": exp, "half": halves[exp], "measure": MEASURE[exp], "secondary": SECONDARY[exp],
                      "a": side["a"], "b": side["b"], **pair(exp, t)})
     (folder / "score.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
@@ -327,6 +331,8 @@ def table(rows, arm):
             lines.append(f"  difference {d:+.1f} points, 95% {r['low']:+.1f} to {r['high']:+.1f} · people {r['people']:+.1f} · "
                          f"{r['verdict'].upper()}" + (" · about as much" if r["about_as_much"] else ""))
         lines.append(f"  {r['secondary']}: A {fmt(a['second'], '')}   B {fmt(b['second'], '')}")
+        if a["empty"] or b["empty"]:
+            lines.append(f"  Next on an empty box, no date entered (left out above): A {a['empty']}   B {b['empty']}")
         ends = lambda s: ", ".join(f"{n} {k.lower()}" for k, n in sorted(s["outcomes"].items()))
         lines.append(f"  ends A: {ends(a)}   B: {ends(b)}"
                      + (f" · a model mistake cost a step in {a['model'] + b['model']} runs" if a["model"] + b["model"] else ""))

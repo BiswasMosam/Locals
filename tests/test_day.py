@@ -51,6 +51,19 @@ class FakeWeb:
         return {"platform": "web", "console": [], "errors": [], "failed": [], "uploads": []}
 
 
+class FakeBox(FakeWeb):
+    """A box to write a name in: the form is saved once the name is typed into it. A tap only puts the cursor there."""
+
+    def see(self):
+        box = dict(item("A", "", 100), role="text box", lines=[], hint="Your name")
+        return {"items": [box, item("B", "Settings", 300)], "blocks": ["Saved" if self.saved else "Your form"],
+                "title": "Test", "url": "https://test/", "scrollable": False, "at_bottom": True}
+
+    def act(self, action, target=None, text=""):
+        self.saved = self.saved or (action == "type" and target == "A" and text == "Neha")
+        return "ok"
+
+
 TASK = tasks.Task(ref="test:save", app="Test", url="https://test/", id="save", story="Save the form.", files=[],
                   done={"page_text": "Saved"})
 
@@ -99,6 +112,20 @@ class RunTests(unittest.TestCase):
     def test_an_empty_slider_value_is_the_models_mistake(self):
         self.assertIsNotNone(day.misuse("type", "", "A", FakeWeb(TASK, "phone", [], ".").see()))
         self.assertIsNone(day.misuse("set", "", "A", FakeWeb(TASK, "phone", [], ".").see()))  # setting a button presses it
+
+    def test_a_tap_on_a_text_box_with_words_types_them(self):
+        with mock.patch.object(day, "Web", FakeBox):
+            outcome, run, feed = self.run_with([says("tap", "A", "Neha")])
+        self.assertEqual((outcome, run["steps"], run["taps_typed"]), ("DONE", 1, 1))
+        self.assertIn("type", next(e["line"] for e in feed if e.get("type") == "step"))
+
+    def test_only_words_of_their_own_make_a_tap_typing(self):
+        box, buttons = FakeBox(TASK, "phone", [], ".").see(), FakeWeb(TASK, "phone", [], ".").see()
+        self.assertTrue(day.typed_by_tap("tap", "Neha", "A", box))
+        self.assertFalse(day.typed_by_tap("tap", "your name", "A", box))  # the box's own label: just a tap
+        self.assertFalse(day.typed_by_tap("tap", "", "A", box))
+        self.assertFalse(day.typed_by_tap("type", "Neha", "A", box))  # already typing
+        self.assertFalse(day.typed_by_tap("tap", "Save", "B", buttons))  # a button's words are its name
 
     def test_the_same_screen_again_and_again_makes_a_quitter_give_up(self):
         quitter = self.local("sunil", repeat_before_stuck=1)

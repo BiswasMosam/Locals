@@ -54,6 +54,20 @@ def misuse(act, text, target, screen, noticed=None):
     return None
 
 
+def typed_by_tap(act, text, target, screen):
+    """A tap on a text box that carries words is the person tapping the box and writing them, one step as a type is.
+    Since "text" became required (4 Dec), the model often puts the words it means to write on a tap, and a plain tap
+    dropped them: 944 taps in 571 of the 1,728 runs of the bench's first full run (day 6, 8 Dec). The box's own label
+    or what is already in it, given as the words, is still just a tap."""
+    if act != "tap" or not text.strip():
+        return False
+    item = next((i for i in screen["items"] if i["id"] == target), None)
+    if item is None or item["role"] != "text box":
+        return False
+    own = {s.strip().lower() for s in (item.get("text", ""), item.get("hint", ""), item.get("near", ""), item.get("value", "")) if s}
+    return text.strip().lower() not in own
+
+
 def is_button(screen, target):
     """Setting a button just presses it (town/web.py), so it needs no value."""
     item = next((i for i in screen["items"] if i["id"] == target), None)
@@ -82,7 +96,8 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
     history, seen, stuck_on, was_stuck, said_stuck_on = [], {}, set(), False, None
     outcome, thought, steps = None, "", 0
     path, along, left_at = golden_path(task), 0, set()  # your own recorded run, and how far along it they are
-    model = {"retries": 0, "unfixed": 0}  # answers the model had to give again, and ones still unusable after that
+    # answers the model had to give again, ones still unusable after that, and taps on a box read as typing its words
+    model = {"retries": 0, "unfixed": 0, "taps_typed": 0}
     looked_around = set()  # screens where, with two stages, they have already looked for more
 
     def finish(kind, says):
@@ -147,6 +162,10 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
             model["retries"] += retries
             model["unfixed"] += bool(problem)
             record = {"step": n, "screen": screen, "decision": decision, "retries": retries, "noticed": noticed}
+            if typed_by_tap(act, text, target, screen):
+                act = "type"
+                model["taps_typed"] += 1
+                record["tap_typed"] = True
 
             if act == "done":
                 ok, file = tasks.check(task, web, inputs)

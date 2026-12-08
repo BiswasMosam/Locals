@@ -121,7 +121,7 @@ class NoPerson(unittest.TestCase):
 
 
 def entry(**k):
-    return {"kind": "entry", "wrong_format": False, "wrong_date": False, "calendar": False, **k}
+    return {"kind": "entry", "value": "17.05.1957", "wrong_format": False, "wrong_date": False, "calendar": False, **k}
 
 
 class Measures(unittest.TestCase):
@@ -134,6 +134,10 @@ class Measures(unittest.TestCase):
         self.assertEqual(c("tap-size", "b", [{"kind": "tap", "ok": True}, {"kind": "tap", "ok": False}], done), ((1, 2), [3.0]))
         self.assertEqual(c("tap-size", "b", [], gave_up), ((0, 0), []))
         self.assertEqual(c("hint-inside", "b", [entry(wrong_format=True), entry()], done), ((1, 2), [3.0]))
+        # Next on an empty box is no date entered: out of the measure, still a date shown for steps per date.
+        empty = entry(value="", wrong_format=True, wrong_date=True)
+        self.assertEqual(c("hint-inside", "b", [empty, entry(value="17.5.1957", wrong_format=True), entry()], done), ((1, 2), [2.0]))
+        self.assertEqual(c("date-format", "b", [empty], gave_up), ((0, 0), [9.0]))
         # The calendar counts only dates entered with it, as the study did; A counts every date.
         cal = [entry(calendar=True, wrong_date=True), entry(calendar=False, wrong_date=True), {"kind": "calendar-open"}]
         self.assertEqual(c("date-calendar", "b", cal, done), ((1, 1), [0]))
@@ -207,6 +211,15 @@ class Score(unittest.TestCase):
             write_run(self.folder, "hint-inside", "a", lid, 7, [entry(), entry()])
             write_run(self.folder, "hint-inside", "b", lid, 7, [entry(wrong_format=k < 2), entry()])
         self.assertEqual(bench.score(self.folder)[0]["verdict"], "undecided")
+
+    def test_empty_boxes_are_counted_apart_and_shown(self):
+        empty = entry(value="", wrong_format=True, wrong_date=True)
+        for k, lid in enumerate(("rekha", "kavita", "prakash", "sunil")):
+            write_run(self.folder, "hint-inside", "a", lid, 7, [entry(), entry()])
+            write_run(self.folder, "hint-inside", "b", lid, 7, [empty, entry()] if k < 2 else [entry(), entry()])
+        row = bench.score(self.folder)[0]
+        self.assertEqual((row["verdict"], row["a"]["empty"], row["b"]["empty"]), ("agrees", 0, 2))
+        self.assertIn("Next on an empty box, no date entered (left out above): A 0   B 2", bench.table([row], "themselves"))
 
     def test_a_local_with_nothing_measured_in_one_version_is_left_out_of_the_pair(self):
         self.taps("a", "rekha", 0)

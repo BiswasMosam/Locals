@@ -104,10 +104,10 @@ Candidates (verify each on the day, drop any that fail the test above):
 **Day 4 · Tue 8 Dec · Full run, as themselves** [x] (done 6 Dec)
 - The 4 build experiments, locals from all nine families, the seeds the pilot allows. Overnight. Fix only real bugs (drivers, pages), each written in the log.
 
-**Day 5 · Wed 9 Dec · With no limits, and with no person** [ ]
+**Day 5 · Wed 9 Dec · With no limits, and with no person** [x] (done 8 Dec)
 - The same two more times: no human limits, and the plain model with no person. Overnight.
 
-**Day 6 · Thu 10 Dec · Read the build half** [ ]
+**Day 6 · Thu 10 Dec · Read the build half** [x] (done 8 Dec)
 - Per experiment: did the town go the human way, how big, where it failed, and whether the failure was the model or the person. Count the model's own mistakes apart, as `report` does.
 - What each part is worth: limits, person, two stages.
 - Write it into `study/validity.md`, section 6.
@@ -173,6 +173,7 @@ Added 4 Dec at his call ("start now, beside the bench"), after the portfolio run
 New ideas go here with a day, or after the 16th.
 
 - Writing the paper (another day, his call, 4 Dec).
+- **Day 11:** a fourth arm, the person with no limits in one stage, so the person and the two stages can be told apart (day 6 could not: `study/validity.md` section 6). About 6 hours.
 - A vision model on the screenshot for Android in the Wild, if one fits beside everything in 8 GB.
 
 ---
@@ -202,4 +203,6 @@ New ideas go here with a day, or after the 16th.
 
 **7 Dec (day 5 started, P4 done).** Tests 183 green at the start. **Day 5:** the no-limits arm started at 5:05 PM (`runs/bench/full-2026-12/no-limits`); its first 20 runs took 41 s each with no errors (17 DONE, 2 WRONG DONE, 1 GAVE UP, 6.3 steps on average), so all 576 fit in about 6.6 hours. The no-person arm is queued to start when it ends, then the model is unloaded. **P4:** `town/reference.py` and `python -m town panel --draw` draw the twenty by section 4's rule and collect each (`runs/panel/reference/NN/`, on this machine only). Seed 838116899. The first draw found 8 who met the rule, so 6 were drawn; the search was widened (months, not quarters; profiles through GraphQL) and drawn again with the same seed: 24,566 found, 135 meet the rule, 20 collected. The collector now draws a site's pages in Chrome before reading them (three of the first six were drawn by script and read as almost empty); his site reads the same either way and was collected again (`runs/panel/2026-12-07/`). Found: 5 of the 20 sites link no repository. All of it in `study/panel.md` section 6. The draw needs a GitHub token, so Mosam ran it. Tests **190 green**.
 
-**First thing next session:** read the no-limits and no-person arms: `python -m town bench --score --name full-2026-12` (all three arms), check how many runs each lost to the schema runaway, resume each once as on day 4. Then Day 6, reading the build half into `study/validity.md` section 6. Beside it (never at the same time on the GPU), P5: tests 1 to 5 of `study/panel.md` section 5 against `runs/panel/reference/`, with his evidence from `runs/panel/2026-12-07/mosambiswas.com/evidence.json`.
+**8 Dec (day 5 done, day 6 done).** Tests 190 green at the start. **Day 5:** both arms ran to the end (`runs/bench/full-2026-12/no-limits`, `no-person`). No limits lost 14 runs to the schema runaway and kept all 14 on its one resume; no person lost none. **Day 6**, read run by run into `study/validity.md` section 6. In every arm the town goes the people's way on **3 of 4** build experiments, each arm differently: `nav-phone` far bigger than people as themselves (+69 against +29; the locals see the hidden Menu and choose search), about as much with no person (+31); `rules-first` the people's way, smaller (+19 against +45), because the model presses Create account first "to start" on an empty form, while complete first presses show human rule breaking at about the people's size (+50); the plain model never breaks a rule and gets its +26 from empty presses; `tap-size` no difference (+3.5): slips make small targets 1.7 times worse, people 10.7 (day 9); `hint-inside` agrees. **Found and fixed:** since the 4 Dec schema fix the model puts the words it means to write on a *tap* of a text box, and the engine dropped them: 944 taps in 571 of 1,728 runs, all arms. `town/day.py` now reads such a tap as typing (`typed_by_tap`, counted as `taps_typed`); a real check (`runs/bench/check-taps-2026-12-08`, 16 runs, 4 locals) had 12 such taps, all 12 words in the box, no empty date box. **Scorer brought in line with section 3:** Next on an empty box is no date entered, so it is left out and shown apart (`study/replications.md` section 6). That moved `hint-inside` as themselves from undecided to agrees: **the first score was 2 of 4**, said so in validity. Both changes are in before the held-out half runs. Every build number above is from before the fix; the day 11 rerun shows what it changes. Tests **193 green**.
+
+**First thing next session:** Day 7, the held-out half as themselves, once, with the fix in: `python -m town bench --half held-out --per-family 4 --seeds 2 --order-seed 0 --name heldout-2026-12` (the same locals and seeds as day 4; its own folder, because a folder that already holds a plan carries on that plan; about 6 hours, overnight). Score it with `--score`, never fix against it, read it into `study/validity.md` section 7. Beside it (never at the same time on the GPU), P5: tests 1 to 5 of `study/panel.md` section 5 against `runs/panel/reference/`, with his evidence from `runs/panel/2026-12-07/mosambiswas.com/evidence.json`.

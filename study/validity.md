@@ -2,7 +2,7 @@
 
 Level one built a town of locals. Level two asks whether what they do is worth acting on. A finding from Locals is only useful if a real person in that job would have run into the same thing, so this study collects every check we can make without interviews, and says plainly what each one shows.
 
-**Status:** started 3 November 2026; the first move score added 4 November 2026.
+**Status:** started 3 November 2026; the first move score added 4 November 2026; the bench's build half read 8 December 2026 (section 6).
 
 ## 1. Model or person?
 
@@ -107,6 +107,53 @@ A match was possible on 27 of the 40 screens. On the rest the person did somethi
 **What it does not say.** The demonstrators were paid contractors with written instructions and a tutorial, working an emulator with a mouse [2]: the score is about finding the way, not about stumbling like a newcomer. The town's own runs read the accessibility tree, which names buttons and boxes that this dataset's screens only show as scraps of text, so locals see more in a run than here. Forty screens and six locals, one seed each.
 
 **Next, if the score is to rise:** feed the screenshot itself to a vision model that fits in 8 GB, and give the town's own screens the same test with recorded people (`python -m town watch --for`).
+
+## 6. The bench's build half: where the town stumbles, and why
+
+The bench ([replications](replications.md)) rebuilds published usability experiments as two small pages, A and B, and asks whether the version that was worse for people is worse for the locals too, and by about as much. This section reads its build half: the four experiments kept for building and fixing (`tap-size`, `rules-first`, `nav-phone`, `hint-inside`). The other four are run once and never fixed against.
+
+**What was run.** 36 locals, four from each of the nine job families, each on both versions of the four experiments with seeds 7 and 8: 576 runs per arm, three arms, all in `runs/bench/full-2026-12/`. As themselves on 6 December, with no limits from 7 to 8 December, with no person on 8 December. The known schema runaway (see the project doc) lost runs: as themselves 16, of which one resume kept 7, so **9 of 576 are lost** (`tap-size` A 2, B 6, `hint-inside` A 1); with no limits 14, all kept on one resume; with no person none. No run was rerun a second time.
+
+| Experiment | People | As themselves | With no limits | With no person |
+|---|---|---|---|---|
+| `nav-phone`: runs that used the navigation | +29.0 | +69.4 (+56.9 to +81.9), same way | +63.9 (+54.2 to +73.6), same way | **+30.6 (+19.4 to +43.1), same way, about as much** |
+| `rules-first`: through at the first try | +44.6 | +19.4 (+5.6 to +33.3), same way | +23.6 (+11.1 to +37.5), same way | +26.4 (+15.3 to +37.5), same way |
+| `tap-size`: taps that missed the x | +27.1 | +3.5 (-0.3 to +7.3), no difference | 0.0, no difference | 0.0, no difference |
+| `hint-inside`: dates in the wrong format | +3.4 (none) | +2.8 (0.0 to +7.2), agrees, about as much | +2.9 (0.0 to +6.7), agrees | 0.0, agrees |
+| **Goes the way people do** | | **3 of 4** | 3 of 4 | 3 of 4 |
+
+Points are the worse version minus the better one, signed so the people's result is positive, with the 95% interval over locals ([replications](replications.md) section 2).
+
+**Said plainly: the first score was 2 of 4.** The scorer counted Next pressed on an empty box as a date in the wrong format. Section 3 measures dates *entered* in the wrong format, and an empty box is no date, so on day 6 the scorer was brought into line with it and now shows empty boxes on a line of their own ([replications](replications.md) section 6). That moved `hint-inside` as themselves from undecided (+4.4, -1.8 to +12.8) to agrees. It was decided before the held-out half has run and holds for both halves.
+
+**Against the predictions** (section 5 of replications, written before anything was built): as themselves, 4 of 4 were predicted. `rules-first` went the people's way and smaller, as predicted. `hint-inside` agrees, for the predicted reason. `tap-size` came out at the predicted size, about 4 points, but that is too small to clear zero on 36 locals. `nav-phone` went the people's way but **far bigger**, where a smaller gap was predicted: the prediction's reason (a model knows what a button called Menu is for) was wrong.
+
+### What happened in each, and whose doing it was
+
+Every reading below comes from the pages' own record and the steps, not from what a local said.
+
+**`nav-phone`: they see the hidden menu and choose search.** As themselves, the Menu button was among what they noticed in 70 of 72 runs of B; they opened it in 27, used the navigation in 15 (21%), and searched in 55. With no limits: noticed in all 72, opened in 40, navigation used in 22 (31%), search in 59. The plain model with no person used it in 50 (69%). People used the hidden menu in 57% of cases. So the town finds the hidden menu far less often than people, and the plain model is the closest to them. It is not the limits (+69 against +64); it is the person or the two stages, which these three arms cannot tell apart. As themselves, 36 of the 72 B runs ran out of patience, against 8 in A; 18 of those 36 had lost steps to the dropped words below, all of them in the search box.
+
+**`rules-first`: the person breaks the rules people break; the plain model never does.** The frozen measure gives +19 against the people's +45, because many first presses of Create account were on an empty form: 5 in A and 19 in B as themselves, 33 and 48 with no limits. Almost all were the very first step (97 of 105), the notice stage had picked only the button (98 of 105), and the thought was "Tap the button to start the process": the model read a form's last button as a Start button. Where the first press had every box filled, the town is as far apart as people: as themselves 31 of 33 through (94%) in A against 17 of 30 (57%) in B, +50 points (95% +28 to +72, 16 locals with both); with no limits 93% against 48%; people 73% against 28%. This is a reading, not the score, since which runs filled every box was up to the locals. The rules they broke are human ones: usernames like "DMS" and "faraj", passwords like "1234", "pass123" and "MediPass". The plain model with no person filled every box first in 64 runs of A and 46 of B and broke a rule once (100% against 98%): it invents usernames and passwords that pass. Its +26 comes from 26 empty presses in B against 1 in A, every one of them after its words were dropped (below). **So in `rules-first` the person is what makes the town go the people's way, and the plain model goes the same way for a wrong reason.**
+
+**`tap-size`: slips grow too little with a small target.** As themselves, 4.0% of taps slipped off the x at 9.6 mm (57 px) and 6.8% at 3.8 mm (23 px). The model also chose a square that was not the x in 2.2% and 2.5% of taps (a letter from the screen before, after the x had moved), the same on both sizes, so it adds nothing to the difference. People missed 2.8% and 29.9%. The slip model makes small targets 1.7 times worse; for people they are 10.7 times worse. With no limits and with no person nothing slips, so nothing is missed. **This one is the person's limits, and it is day 9's fix.**
+
+**`hint-inside`: agrees, because locals copy a date exactly.** As themselves, 0 of 87 typed dates in A and 2 of 86 in B were in the wrong format ("7" for 17.05.1957, "21.12.1 963"); people made format errors in about a quarter of dates on both versions and showed no difference. The town agrees with the people's *difference* while making almost none of their errors. That is the known gap from replications 3.4: people slip on formats in ways the town cannot. Of the empty boxes (6 in A, 9 in B), 9 came after the date had been tapped into the box and its words dropped (below), and 2 were Next pressed before anything else ("Just need to press Next to get the next date"). In 25 and 31 runs a local typed the last date and said done without pressing Next; that date is never recorded, which shortens the count but treats both versions alike.
+
+### The model's own mistakes
+
+- **Asked again** (an answer no person could give): 22, 24 and 19 answers in the three arms; still costing a step in 2, 1 and 0 runs.
+- **A silent one, found on day 6: taps that dropped their words.** On 4 December the decision's `text` was made required, because the model chose "type" with no words. Since then the model often chooses **tap** on a text box and puts the words it means to write in `text`; the engine tapped the box and dropped them. In this run that happened **944 times in 571 of the 1,728 runs (33%)**, in all three arms, none in the first pilot (before the change) and 9 in the second. Each one cost the local a step of patience and left the box empty. It is behind every empty press of Create account by the plain model, 9 of the 15 empty date boxes as themselves, and part of the giving up on the search path. (The empty presses as themselves and with no limits are the other mistake: the button pressed first.) Fixed in `town/day.py`: a tap on a text box with words of its own is read as typing them, one step as a type is, and counted in `run.json` as `taps_typed`. **Every number in this section is from before the fix.** The rerun on day 11 shows what it changes.
+- **Not fixed:** pressing Create account first "to start", and saying done before the last Next. No rule says a person would not do either, and they fall on both versions alike. They are counted here so they can be watched.
+
+### What each part is worth
+
+- **The limits** (as themselves against no limits): the same verdict on all four. They make every one of `tap-size`'s misses (without slips nothing is missed), and patience: 147 runs gave up as themselves against 35 with no limits.
+- **The person and the two stages, together** (no limits against no person): they make the hidden menu much worse than it is for people (+64 against +31; people +29), and they make `rules-first` go the people's way for the right reason, with human rule breaking where the plain model breaks none.
+- **The two stages alone:** not separable with these three arms. The notice stage is behind the empty presses of Create account (it noticed only the button). A fourth arm, the person with no limits in one stage, would separate them; it is proposed for the day 11 rerun.
+
+**So far:** the town goes the people's way on 3 of the 4 build experiments in every arm, but each arm gets there differently, and only as themselves does `rules-first` go the right way for the right reason. The bench's held-out half runs once, with the fix in, and is read in section 7.
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)
