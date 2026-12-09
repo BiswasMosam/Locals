@@ -366,6 +366,8 @@ KNOWN = {
     ("heldout-2026-12", "date-calendar"): "Until 9 Dec the driver read a drop-down by every option in it, so no date "
                                           "was picked from the calendar. Fixed; rerun apart, as seen.",
     ("heldout-2026-12", "date-format"): "Its drop-down dates were read the same broken way. Rerun apart, as seen.",
+    ("full-2026-12", "tap-size"): "Run before 9 Dec, when a small target slipped too little. Since then slips follow "
+                                  "the measured curve: on the same locals +21, about as much as people.",
 }
 
 

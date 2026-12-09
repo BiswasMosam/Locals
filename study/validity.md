@@ -197,6 +197,26 @@ A local agrees with itself more often than with another local, by 6 to 39 points
 
 **The wrong done ends** on both date B pages (39 and 30 runs) are the habit seen in `hint-inside`: the last date typed and done said without pressing Next. It shortens the count on the box pages only.
 
+## 8. Fixing what the build half found: small targets
+
+Day 9 of the plan: take the build experiments the town got wrong and fix the cause from a rule the published studies support. One of the four went wrong: `tap-size` (section 6). The other three went the people's way, two of them at a different size, and the reasons found on day 6 are the model's reading of a screen, not a limit a study gives a number for, so nothing was changed for them.
+
+**The cause.** Section 6: slips made a 23 pixel target 1.7 times as likely to be missed as a 57 pixel one; people missed it 10.7 times as often. The slip's growth with size was a guess in shape (48 over the short side, at most three times), anchored on three sources but taken from none.
+
+**The fix, from a rule.** A tap on a touch screen now slips at the local's own rate times how much more often people missed a target of that size, by Parhi, Karlson and Bederson's measured curve (29.9% at 3.8 mm, 12.9% at 5.8, 5.0% at 7.7, 2.8% at 9.6 and above; straight between, held below 3.8 mm; never above half the taps). Sizes in dp or CSS pixels are turned into millimetres at 0.17 each, as the bench pages were built. `town/limits.py`, `size_factor`; `study/limits.md` has the table. The bench pages were not changed.
+
+**What this does to the bench, said plainly.** Parhi is the study `tap-size` rebuilds. With its curve in the engine, `tap-size` can no longer show that the locals find small targets hard on their own: it now checks that the engine applies the curve. Its verdict on the kept build run (no difference) stands as run, and the Report page says beside it that a fix has come since. A second study agrees on the size of the effect: younger adults missed 24.9% of 4.88 mm targets in Sultana and Moffatt, where the curve gives 21%; that number is from a summary of the paper (its full text could not be read here), so it is a check, not a source.
+
+**Checked on the bench, away from the score.** The same 36 locals and seed 7 as the build half, `tap-size` only, `runs/bench/check-slips-2026-12-09`, 9 December. The schema runaway lost 7 of 72; one resume kept 2, so 5 are lost (A 2, B 3).
+
+| `tap-size`: taps that missed the x | A (57 px) | B (23 px) | Difference | Verdict |
+|---|---|---|---|---|
+| People | 2.8% | 29.9% | +27.1 | |
+| Before, seed 7 of the build half | 8% of 181 | 10% of 195 | +2.3 (-1.8 to +6.4) | no difference |
+| After, the check | 8% of 186 | 27% of 177 | **+20.6 (+14.1 to +27.5)** | **same way, about as much** |
+
+The big target still misses more than people do (8% against 2.8%): a local's own slip rate on a comfortable target is about 3 to 5%, and in 2 to 3% of taps the model picks a square that is not the x (a letter from the screen before, section 6). Steps per trial did not change (1.3). The check is not the day 11 rerun: that reruns the whole build half, where the steeper curve may move the other three experiments too, since every small control on a phone page now slips more.
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)

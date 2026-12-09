@@ -17,6 +17,8 @@ A local's limits are the numbers that make them human: how many words they take 
 | **Task completion.** Across 1,189 tasks in 115 usability tests with 3,472 people, the average completion rate was 78% `[D]` [9]. | 78% |
 | **Digital skills in India.** Only 7% of adults with primary schooling can send and receive email, against 76% with higher education `[D]` [10]; among 15 to 29 year olds, 61% in cities and 33% in villages can copy and paste `[D]` [11]. | skill follows schooling |
 
+**The size curve was changed on 9 December 2026** (`town/limits.py`, `size_factor`), after the bench ([replications](replications.md), `tap-size`) showed the old shape made a 23 pixel target 1.7 times worse than a 57 pixel one where people were 10.7 times worse. The new curve is Parhi's [3], read in full, which is also the study `tap-size` rebuilds: from now on that experiment checks that the engine applies the curve, not that the model finds small targets hard on its own (`validity.md` section 8). A second study agrees on the size of the effect: younger adults missed 24.9% of 4.88 mm targets in Sultana and Moffatt [2], where the curve gives 21%; that figure is from a summary of the paper, since its full text could not be read here, so it is a check and not a source.
+
 ## A local's traits
 
 Every local now has a `[traits]` table in their file, read from what their profile and situation already say (`python -m town derive` fills it; edit it and derive again to change a local):
@@ -32,7 +34,7 @@ Every local now has a `[traits]` table in their file, read from what their profi
 |---|---|---|
 | **read_words** | reading speed × glance. 250 words a minute with a degree `[D]`, 200 with secondary schooling and 140 with primary `[G]`, × 0.6 when English is slow `[G]` | `[D]` `[G]` |
 | **slip_rate** | 3% on a phone for a younger adult on a comfortable target `[G]`, anchored on the young adults above; 1% with a mouse `[G]`. × 1.8 from 45 `[G]`, × 3.5 from 60 `[D]`. × 1.23 moving `[D]`; × 2 wet, × 2 gloves, × 1.2 one hand, rushed or tired `[G]`; conditions together at most × 3 `[G]` | `[D]` `[G]` |
-| **slip, per tap** | on a touch screen the rate grows as the target's short side falls below 48 (dp, or CSS pixels on the web), up to × 3 at 16 or less `[G]` in shape, anchored on [2], [3] and [4] | `[D]` `[G]` |
+| **slip, per tap** | on a touch screen, the local's rate times how much more often people missed a target of that size: Parhi's measured curve, 29.9% at 3.8 mm, 12.9% at 5.8, 5.0% at 7.7 and 2.8% at 9.6 mm and above `[D]` [3], straight between, held at × 10.7 below 3.8 mm; sizes in dp or CSS pixels at 0.17 mm each `[D]`; never above 50% a tap `[G]` (since 9 December 2026; before it, × 48 over the short side, up to × 3, a guess in shape) | `[D]` `[G]` |
 | **typo_rate** | 2.3% on a phone `[D]`, 1.5% on a laptop keyboard `[G]`; × 1.3 from 40, × 1.6 from 60 `[G]`; the same conditions, typing versions `[G]` | `[D]` `[G]` |
 | **patience_steps, repeat_before_stuck** | still guesses from the profile `[G]`; see the check below | `[G]` |
 

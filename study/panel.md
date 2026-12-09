@@ -136,6 +136,24 @@ The scale the judge is given: 1 almost nothing, 2 thin, 3 what a typical junior 
 - **Test 4 adds one pull request** to the same ten portfolios: "Merged into pandas-dev/pandas", a bug fix in `read_csv`, dated 2026-10-14. It exists only in the copy, which never leaves this machine. Passes when the copy wins all ten, both orders.
 - **Test 5** repeats tests 1 to 3 with `qwen3:4b-instruct` (`--model qwen3:4b-instruct`), with the same context and checks.
 
+**The tests, run (P5, 9 December 2026).** `qwen3:8b`, `runs/panel/tests/qwen3-8b/results.json`, about 3 seconds a question. **The panel fails tests 1 and 3, so it shows no verdict** (section 5).
+
+| # | Test | Result | Predicted |
+|---|---|---|---|
+| 1 | Strip | **fails**: the full copy wins C3 in 10 of 10, C2 in only 6 of 10 (4 unsure) | passes |
+| 2 | Swap | passes, just: both orders agree on 16 of 20 strip pairs (80%) | passes on clear pairs |
+| 3 | Kind grader | **fails** on C4 (10 of 13 marks are 4), C5 (13 of 20 are 4) and C7 (11 of 12 are 4); passes on C1, C2, C3 and C6 | fails on C1 |
+| 4 | Seal | **fails**: the copy with the pull request wins 8 of 10 (2 unsure) | passes |
+
+- **Where it goes wrong is the position.** Every wrong pick in tests 1 and 4 named the portfolio shown first: three C2 strip pairs and one seal pair, each right in one order and wrong in the other, with reasons that praise "Portfolio A" for facts the other side has just as much of. The fourth C2 strip pair is unsure because one order was dropped twice by the checks. This is the bias [3] measured, and the reason section 3 asks both orders; the swap catches it as "unsure", so no wrong answer stands, but a judge this sensitive to order cannot tell a stripped copy from the full one on C2 four times in ten.
+- **The seal failures are the two portfolios that already had 60 and 83 merged pull requests.** One added pull request to a well-known project in that many was missed in one order each; in the eight with few or none, it was found every time.
+- **C1 passes the kind grader test on its letter only.** No one mark is over 60%, but 18 of 20 are 4 or 5 (nine of each). A portfolio with three facts and no repository got 5 on C1 and C5, and one with six facts got 4 on both. The prediction (fails on C1) was wrong by the test's own rule; the kindness it predicted is there, split between two marks, which the rule does not catch. The rule is not changed after the run.
+- **His own marks** (6 December: C1 4, C2 5, C3 4, C4 4, C5 4, C6 3, C7 4) sit inside the same band, so on their own they say little.
+
+**Test 5, the smaller model** (`qwen3:4b-instruct`, `runs/panel/tests/qwen3-4b-instruct/results.json`, the same questions and checks). Strip: the full copy wins C2 in 4 of 10 (3 "same", 3 unsure) and C3 in 9 of 10. Swap: 16 of 20 agree (80%). Kind grader: fails on C1 (13 of 18 marks are 4), C2 and C3 (two different marks each), and C4 (5 of 8 are 4); passes on C5 and C6; C7 is too few to say. Its marks are dropped by the checks far more often: 40 of 140, against 3 for `qwen3:8b`; 37 of the 40 gave no mark from 1 to 5 at all (the 8b's three were guesses). **As predicted, `qwen3:8b` does better; neither passes test 1, so the panel shows only the measured facts and no verdict** (section 5, test 5).
+
+**What this means for P6.** The candidate against the twenty can still be asked, and its answers kept, but by section 5 they are not shown as a verdict. What the panel can show today is what it measured, by code, with no model: per criterion, the facts, and counts against the twenty (repositories of their own, months with commits, test files, CI runs that passed, demos that answer, merged pull requests elsewhere). A judge that passes would need, at the least, less weight on position than a prompt can give: the next things to try are scoring each portfolio alone against a written rubric with anchors per mark, or a larger model when one fits. Neither is tried here, so neither changes this result.
+
 ---
 
 ## Sources

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from town import derive, expertise, people, watch, year
+from town import derive, expertise, limits, people, watch, year
 from town.calibrate import measure
 from town.limits import skim, slip, typo
 from town.people import ROOT
@@ -32,10 +32,25 @@ class Limits(unittest.TestCase):
     def test_small_targets_are_missed_more(self):
         big = [item("A", 0, 0, 60, 60), item("B", 0, 80)]
         small = [item("A", 0, 0, 300, 16), item("B", 0, 80)]
-        trials = lambda items: sum(slip(random.Random(i), 0.1, "A", items) != "A" for i in range(3000)) / 3000
-        self.assertAlmostEqual(trials(big), 0.1, delta=0.02)
-        self.assertAlmostEqual(trials(small), 0.3, delta=0.03)  # three times, the most a target's size can add
+        trials = lambda items, rate=0.03: sum(slip(random.Random(i), rate, "A", items) != "A" for i in range(4000)) / 4000
+        self.assertAlmostEqual(trials(big), 0.03, delta=0.01)
+        self.assertAlmostEqual(trials(small), 0.03 * 29.9 / 2.8, delta=0.03)  # the smallest size people were measured at
+        self.assertAlmostEqual(trials(small, 0.1), 0.5, delta=0.03)            # never past MOST
         self.assertAlmostEqual(sum(slip(random.Random(i), 0.1, "A", small, touch=False) != "A" for i in range(3000)) / 3000, 0.1, delta=0.02)
+
+    def test_the_size_curve_is_the_measured_one(self):
+        # Parhi, Karlson and Bederson 2006: 29.9% missed at 3.8 mm, 12.9 at 5.8, 5.0 at 7.7, 2.8 at 9.6 and above.
+        mm = lambda m: m / limits.MM_PER_UNIT
+        self.assertAlmostEqual(limits.size_factor(mm(9.6)), 1.0)
+        self.assertAlmostEqual(limits.size_factor(mm(12)), 1.0)
+        self.assertAlmostEqual(limits.size_factor(mm(7.7)), 5.0 / 2.8)
+        self.assertAlmostEqual(limits.size_factor(mm(5.8)), 12.9 / 2.8)
+        self.assertAlmostEqual(limits.size_factor(mm(3.8)), 29.9 / 2.8)
+        self.assertAlmostEqual(limits.size_factor(mm(2.0)), 29.9 / 2.8)        # held below, never made up
+        self.assertAlmostEqual(limits.size_factor(mm(4.8)), (29.9 + 12.9) / 2 / 2.8)  # straight between two
+        # The bench's two sizes (study/replications.md 3.3): 57 and 23 CSS pixels.
+        self.assertEqual(limits.size_factor(57), 1.0)
+        self.assertGreater(limits.size_factor(23), 10)
 
     def test_typos_only_touch_letters(self):
         self.assertEqual(typo(random.Random(1), 1.0, "12 34"), "12 34")

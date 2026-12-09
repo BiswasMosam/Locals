@@ -32,7 +32,7 @@
 - [x] Full runs: as themselves, with no human limits, and with no person at all ([what they showed](study/validity.md#6-the-benchs-build-half-where-the-town-stumbles-and-why))
 - [x] Four experiments kept back and run once at the end, never tuned against ([what they showed](study/validity.md#7-the-benchs-held-out-half-run-once))
 - [x] The result in the window: how often the town goes the way people do (4 of 8, on the Report page)
-- [ ] Fix what the bench found, starting with missed taps on small targets
+- [x] Fix what the bench found: missed taps on small targets now follow the published curve ([the check](study/validity.md#8-fixing-what-the-build-half-found-small-targets))
 
 ### Beside it: a hiring panel
 - [x] Write down what employers really check in a candidate's work, from published studies, and how we will know the panel can be trusted ([the study](study/panel.md))

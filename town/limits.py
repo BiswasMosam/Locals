@@ -14,19 +14,39 @@ def skim(text, words):
     return " ".join(parts[:words]) + " …"
 
 
-COMFORTABLE = 48  # dp or CSS px: Android's touch target guidance; below it, misses rise as the target shrinks
+# How often a tap missed a target of each size, one thumb, standing (Parhi, Karlson and Bederson 2006, read in full;
+# study/limits.md): the target's short side in mm, and the share of taps that missed. No significant difference above
+# 9.6 mm, so a target that size or bigger is "comfortable", and a local's own slip rate is their rate there.
+MISSED = ((3.8, 29.9), (5.8, 12.9), (7.7, 5.0), (9.6, 2.8))
+MM_PER_UNIT = 0.17  # mm per dp or CSS pixel on a phone about 393 wide, as the bench converts (study/replications.md 3.3)
+MOST = 0.5          # no tap misses more often than this, whoever makes it [G]
+
+
+def size_factor(short_side):
+    """How many times more often a target this small (dp or CSS px) is missed than a comfortable one: 1 from 9.6 mm,
+    the measured curve between, held at its smallest measured size (10.7 times at 3.8 mm) below that."""
+    mm = short_side * MM_PER_UNIT
+    comfortable = MISSED[-1][1]
+    if mm >= MISSED[-1][0]:
+        return 1.0
+    if mm <= MISSED[0][0]:
+        return MISSED[0][1] / comfortable
+    for (a, ra), (b, rb) in zip(MISSED, MISSED[1:]):
+        if a <= mm <= b:
+            return (ra + (rb - ra) * (mm - a) / (b - a)) / comfortable
+    return 1.0
 
 
 def slip(rng, rate, target, items, touch=True):
     """A tap that lands on the nearest other control instead. Returns the id actually hit.
 
-    On a touch screen a small target is missed more often (study/limits.md): the rate grows as the
-    target's short side falls below 48, up to three times at 16 or less."""
+    On a touch screen a small target is missed more often (study/limits.md): the rate is the local's own rate on a
+    comfortable target times how much more often people missed one of this size, at most MOST."""
     aim = next((i for i in items if i["id"] == target), None)
     if aim is None:
         return target
     if touch and "w" in aim:
-        rate = min(0.5, rate * max(1.0, min(3.0, COMFORTABLE / max(1, min(aim["w"], aim["h"])))))
+        rate = min(MOST, rate * size_factor(max(1, min(aim["w"], aim["h"]))))
     if rng.random() >= rate:
         return target
     others = [i for i in items if i["id"] != target and not i["disabled"]]
