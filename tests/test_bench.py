@@ -8,7 +8,7 @@ import os
 import re
 import unittest
 
-from town import tasks
+from town import people, tasks
 from town.people import ROOT
 
 STUDY = (ROOT / "study" / "replications.md").read_text(encoding="utf-8")
@@ -204,3 +204,19 @@ class PerfectRuns(unittest.TestCase):
                 wrong(Perfect(web))
                 screen = web.see()
                 self.assertEqual(any("dd.mm.yyyy" in b for b in screen["blocks"]), seen, version)
+
+    def test_a_local_reads_a_dropdown_closed_with_its_choice(self):
+        # The held-out run (9 Dec): the scripted runs above set every drop-down, while real locals read the year as
+        # "1900 / 1901 ... 1907" and never set it. This reads the page through the driver as a local does.
+        import tempfile
+        from town import mind
+        from town.web import Web
+        task = tasks.load("bench/date-format:a")
+        with tempfile.TemporaryDirectory() as out, Web(task, task.device, [], out) as web:
+            year = lambda: next(i for i in web.see()["items"] if i["hint"] == "Year")
+            self.assertEqual((year()["value"], year()["choices"]["count"], year()["choices"]["last"]), ("1900", 108, "2007"))
+            Perfect(web).set("Year", "1972")
+            self.assertEqual(year()["value"], "1972")
+            seen = mind.describe(web.see(), people.load("aryan"), [], [])
+        self.assertIn('"Year", shows "1972", opens a list of 108, from 1900 to 2007', seen)
+        self.assertNotIn("1907", seen)

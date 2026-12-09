@@ -68,6 +68,20 @@ def typed_by_tap(act, text, target, screen):
     return text.strip().lower() not in own
 
 
+def chosen_by_tap(act, text, target, screen):
+    """A tap on a closed drop-down that carries an option's words is the person opening it and picking that option, one
+    step as a set is: the same habit as typed_by_tap. Found on 9 Dec once drop-downs were read closed: every local
+    tapped the month and year with "March" and "1972" on the tap, and the tap opened nothing. Its own name or the
+    option already shown is still just a tap."""
+    if act != "tap" or not text.strip():
+        return False
+    item = next((i for i in screen["items"] if i["id"] == target), None)
+    if item is None or item["role"] != "dropdown" or not item.get("choices"):
+        return False
+    own = {s.strip().lower() for s in (item.get("hint", ""), item.get("near", ""), item.get("value", "")) if s}
+    return text.strip().lower() not in own
+
+
 def is_button(screen, target):
     """Setting a button just presses it (town/web.py), so it needs no value."""
     item = next((i for i in screen["items"] if i["id"] == target), None)
@@ -97,7 +111,7 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
     outcome, thought, steps = None, "", 0
     path, along, left_at = golden_path(task), 0, set()  # your own recorded run, and how far along it they are
     # answers the model had to give again, ones still unusable after that, and taps on a box read as typing its words
-    model = {"retries": 0, "unfixed": 0, "taps_typed": 0}
+    model = {"retries": 0, "unfixed": 0, "taps_typed": 0, "taps_set": 0}
     looked_around = set()  # screens where, with two stages, they have already looked for more
 
     def finish(kind, says):
@@ -166,6 +180,10 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
                 act = "type"
                 model["taps_typed"] += 1
                 record["tap_typed"] = True
+            elif chosen_by_tap(act, text, target, screen):
+                act = "set"
+                model["taps_set"] += 1
+                record["tap_set"] = True
 
             if act == "done":
                 ok, file = tasks.check(task, web, inputs)

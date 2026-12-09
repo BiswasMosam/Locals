@@ -154,6 +154,49 @@ Every reading below comes from the pages' own record and the steps, not from wha
 
 **So far:** the town goes the people's way on 3 of the 4 build experiments in every arm, but each arm gets there differently, and only as themselves does `rules-first` go the right way for the right reason. The bench's held-out half runs once, with the fix in, and is read in section 7.
 
+## 7. The bench's held-out half: run once
+
+The four experiments kept back on 4 December (`nav-laptop`, `date-format`, `date-calendar`, `error-place`), run once as themselves with the day 6 fix in, and never fixed against ([replications](replications.md) section 4).
+
+**What was run.** The same 36 locals and seeds as the build half, 576 runs, `runs/bench/heldout-2026-12/themselves`, 9 December, 1:42 to 9:09 AM. The schema runaway lost 18; one resume, as on days 4 and 5, kept 15, so **3 of 576 are lost** (`date-calendar` B 2, `nav-laptop` A 1). No run was rerun a second time.
+
+| Experiment | People | As themselves | Predicted |
+|---|---|---|---|
+| `nav-laptop`: runs that used the navigation | +21.0 | **+79.2 (+66.7 to +90.3), same way**, far bigger | same way, smaller |
+| `date-format`: dates in the wrong format | +22.3 | +3.5 (0.0 to +9.0), no difference | no difference |
+| `date-calendar`: wrong dates, calendar dates only | +16.2 | **no data**: no date was ever picked from the calendar | same way, smaller |
+| `error-place`: sent again unchanged after an error | +43.8 | -1.7 (-11.7 to +8.3), no difference | same way |
+| **Goes the way people do** | | **1 of 4** | 3 of 4 |
+
+**Said plainly: on the held-out half the town goes the people's way on 1 of 4**, against a prediction of 3 of 4. With the build half that is **4 of 8**. Two of the four held-out experiments did not measure the locals at all, because of a bug in the browser driver that the build half never touched (below). That is a result too, and the score stands as run.
+
+**Against the predictions.** `date-format` came out as predicted: the town gets it wrong, because a local copies a date exactly (2 of 76 typed dates in the wrong format; people 22.3%). `nav-laptop` went the people's way and far bigger, the same miss as `nav-phone` in the build half; replications section 4 warned these two share a mechanism. `error-place` was predicted the people's way and is not. `date-calendar` could not be scored.
+
+### What happened in each, and whose doing it was
+
+**The drop-downs: a driver bug, not the locals.** Both date experiments use drop-downs: `date-format` A is three of them, and `date-calendar` A is the same page, while the calendar in its B has a month and a year drop-down. The driver read a drop-down by its `innerText`, which is every option, so the model saw the year as "a large area showing: 1900 / 1901 / 1902 ... 1907" and said, in its own words, that "the year dropdown only goes to 1907". In the 144 runs of the two A pages, locals said stuck 811 times and set a drop-down 5 times; 89 of the 91 dates they sent were the page's default, 01.01.1900. The calendar was opened in 12 runs of B and no date was ever picked from it; with it open, 36 controls were on the screen (31 days, and the month and year read the broken way), and the locals said they could not see the date to copy, though it was there. So `date-calendar` has nothing to score, and `date-format` A only scores because a drop-down cannot hold a date in the wrong format. Its secondary measure, steps per date (A 7.0, B 3.6), is the bug and says nothing. The scripted browser runs of 4 December passed on these pages throughout, because a script sets a value without reading the screen.
+
+**Fixed in the driver, checked away from the bench.** A drop-down is now read closed: its name, the option it shows, and what opens under it (`"Year", shows "1900", opens a list of 108, from 1900 to 2007`). On a scratch page that is not part of the bench (a month and a year to choose, then Save), four locals then all named the right option and all failed: each put "March" and "1972" on a *tap* of the drop-down, and a tap opens nothing. That is the habit `typed_by_tap` answered on 8 December, so a tap on a drop-down with an option's words is now read as choosing it (`chosen_by_tap`, counted as `taps_set` in `run.json`). With both, the same four locals all finished in 3 or 4 steps (`runs/2026-12-09_115045`, before: 0 of 4; `runs/2026-12-09_115435`, after: 4 of 4). Nothing was changed on the bench's pages and nothing was tuned on its runs. The two date experiments go into the day 11 rerun in their own folder, reported as **seen**, beside this score and never in place of it.
+
+**`nav-laptop`: they see the hidden menu and choose search.** In B, the Menu button was among what they noticed in 60 of 72 runs; they opened it in 17, used the navigation in 6 (8%) and searched in all 72. People used the hidden menu in 27% of cases and visible navigation in 48%. In A they used the visible links in 62 of 71 and searched in 51. As in `nav-phone`, the town finds a hidden menu far less often than people do.
+
+**`error-place`: locals wait for a page that is not loading.** The form is six steps to fill and a local's patience is about nine, so the first press of Create account comes late. It failed in 54 runs of A and 59 of B. People, with the error at the top and out of view, pressed again without changing anything in 14 of 32 cases. The locals rarely press again at all (12 runs of A, 6 of B; unchanged in 4 and 3): the step after a failed press was most often **wait** ("account creation might still be processing"), in 19 of A and 23 of B, and 11 and 9 runs had no step left. In A the message sat beside the date of birth and was in view, and still the most common next step was wait. So the town makes neither version's mistake: people take no visible change as "press again"; the locals take it as "still loading", then run out of patience. That is the model's reading of a still screen and the person's patience together; three arms would be needed to say how much is each, and the held-out half is run as themselves only.
+
+### How alike the locals are
+
+Per version, how often two runs end the same way (done, gave up, asked, wrong done):
+
+| | Most common end | One local, its two seeds | Two different locals |
+|---|---|---|---|
+| `nav-laptop` A / B | done 66% / gave up 67% | 66% / 61% | 51% / 50% |
+| `date-format` A / B | gave up 61% / wrong done 54% | 83% / 56% | 44% / 37% |
+| `date-calendar` A / B | gave up 64% / wrong done 43% | 83% / 53% | 47% / 35% |
+| `error-place` A / B | gave up 75% / gave up 83% | 64% / 78% | 58% / 70% |
+
+A local agrees with itself more often than with another local, by 6 to 39 points, so the person does make them differ. The gap is smallest on `error-place` (6 and 8 points), where nearly everyone runs out of patience, and largest on the broken drop-down pages, where the only choice left was a habit of the person's: to give up or to ask. Day 10 is about making them differ the way people do; this is its starting line.
+
+**The wrong done ends** on both date B pages (39 and 30 runs) are the habit seen in `hint-inside`: the last date typed and done said without pressing Next. It shortens the count on the box pages only.
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)

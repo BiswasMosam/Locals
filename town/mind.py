@@ -103,6 +103,16 @@ def describe(screen, local, history, notes, only=None):
             continue
         if i["role"] == "text box":
             label = f'filled with "{i["value"]}"' if i["value"] else f'empty, shows "{skim(i["hint"], w)}"' if i["hint"] else "empty"
+        elif i.get("choices"):
+            # A closed drop-down: its name, the option it shows, and what opens under it (web.py reads a <select>).
+            c, name = i["choices"], i["hint"] or i.get("near", "")
+            label = (f'"{skim(name, w)}", ' if name else "") + (f'shows "{i["value"]}"' if i["value"] else "shows nothing")
+            if not c["count"]:
+                label += ", opens an empty list"
+            elif c["count"] <= len(c["few"]):
+                label += ", opens a list: " + ", ".join(c["few"])
+            else:
+                label += f', opens a list of {c["count"]}, from {c["few"][0]} to {c["last"]}'
         elif len(i.get("lines", [])) > 1:
             # Measured on the screenshot (town/pixels.py).
             faint = {t.lower(): c for t, c in i.get("line_contrast", {}).items()}
@@ -121,7 +131,7 @@ def describe(screen, local, history, notes, only=None):
         if i["disabled"]: state.append("greyed out")
         if i["active"]: state.append("selected")
         if i["checked"]: state.append("ticked")
-        if i["value"] and i["role"] != "text box": state.append(f'value {i["value"]}')
+        if i["value"] and i["role"] != "text box" and not i.get("choices"): state.append(f'value {i["value"]}')
         extra = f" ({', '.join(state)})" if state else ""
         under = f' under "{skim(i["near"], w)}"' if i.get("near") and not i["text"] and i["near"] != i["hint"] else ""
         lines.append(f'[{i["id"]}] {i["role"]}{under}: {label}{extra}')

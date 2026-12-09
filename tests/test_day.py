@@ -64,6 +64,21 @@ class FakeBox(FakeWeb):
         return "ok"
 
 
+class FakeDrop(FakeWeb):
+    """A closed Month drop-down: the form is saved once March is chosen. A tap only opens and closes it."""
+
+    def see(self):
+        drop = dict(item("A", "January February March", 100), role="dropdown", hint="Month",
+                    value="March" if self.saved else "January",
+                    choices={"count": 3, "few": ["January", "February", "March"], "last": "March"})
+        return {"items": [drop, item("B", "Settings", 300)], "blocks": ["Saved" if self.saved else "Your form"],
+                "title": "Test", "url": "https://test/", "scrollable": False, "at_bottom": True}
+
+    def act(self, action, target=None, text=""):
+        self.saved = self.saved or (action == "set" and target == "A" and text == "March")
+        return "ok"
+
+
 TASK = tasks.Task(ref="test:save", app="Test", url="https://test/", id="save", story="Save the form.", files=[],
                   done={"page_text": "Saved"})
 
@@ -118,6 +133,20 @@ class RunTests(unittest.TestCase):
             outcome, run, feed = self.run_with([says("tap", "A", "Neha")])
         self.assertEqual((outcome, run["steps"], run["taps_typed"]), ("DONE", 1, 1))
         self.assertIn("type", next(e["line"] for e in feed if e.get("type") == "step"))
+
+    def test_a_tap_on_a_dropdown_with_an_options_words_chooses_it(self):
+        with mock.patch.object(day, "Web", FakeDrop):
+            outcome, run, _ = self.run_with([says("tap", "A", "March")])
+        self.assertEqual((outcome, run["steps"], run["taps_set"], run["taps_typed"]), ("DONE", 1, 1, 0))
+
+    def test_a_dropdowns_own_name_or_choice_on_a_tap_is_just_a_tap(self):
+        drop, buttons = FakeDrop(TASK, "phone", [], ".").see(), FakeWeb(TASK, "phone", [], ".").see()
+        self.assertTrue(day.chosen_by_tap("tap", "March", "A", drop))
+        self.assertFalse(day.chosen_by_tap("tap", "Month", "A", drop))    # its name
+        self.assertFalse(day.chosen_by_tap("tap", "January", "A", drop))  # what it already shows
+        self.assertFalse(day.chosen_by_tap("tap", "", "A", drop))
+        self.assertFalse(day.chosen_by_tap("tap", "March", "B", buttons))  # not a drop-down
+        self.assertFalse(day.typed_by_tap("tap", "March", "A", drop))      # a drop-down is never typed into
 
     def test_only_words_of_their_own_make_a_tap_typing(self):
         box, buttons = FakeBox(TASK, "phone", [], ".").see(), FakeWeb(TASK, "phone", [], ".").see()

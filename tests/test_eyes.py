@@ -236,6 +236,21 @@ class LiveAppChecks(unittest.TestCase):
         seen = mind.describe(screen_of(box), people.load("aryan"), [], [])
         self.assertIn('[A] text box under "Notice period": empty, shows "Type your answer"', seen)
 
+    def test_a_closed_dropdown_shows_its_choice_and_how_far_its_list_goes(self):
+        # The held-out run (9 Dec): a <select> read by its innerText showed "1900 / 1901 ... 1907", and locals said the
+        # years stopped there and never set it. A closed drop-down shows its name, its choice, and what opens under it.
+        years = [str(y) for y in range(1900, 2008)]
+        year = {"id": "C", "role": "dropdown", "text": " ".join(years)[:300], "lines": years[:10], "hint": "Year",
+                "disabled": False, "active": False, "checked": False, "value": "1900", "x": 10, "y": 10, "w": 80, "h": 30,
+                "choices": {"count": len(years), "few": years[:8], "last": "2007"}}
+        size = dict(year, id="D", hint="Size", value="Small", text="Small Large", lines=["Small", "Large"],
+                    choices={"count": 2, "few": ["Small", "Large"], "last": "Large"})
+        seen = mind.describe(screen_of(year, size), people.load("aryan"), [], [])
+        self.assertIn('[C] dropdown: "Year", shows "1900", opens a list of 108, from 1900 to 2007', seen)
+        self.assertIn('[D] dropdown: "Size", shows "Small", opens a list: Small, Large', seen)
+        self.assertNotIn("1907", seen)
+        self.assertNotIn("value 1900", seen)
+
 
 if __name__ == "__main__":
     unittest.main()

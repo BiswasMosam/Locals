@@ -30,7 +30,7 @@
 ### Week 2 · Mon 7 to Sun 13 Dec
 - [x] A bench that sends the locals through every pair and scores it ([how to run it](bench/README.md#running-it))
 - [x] Full runs: as themselves, with no human limits, and with no person at all ([what they showed](study/validity.md#6-the-benchs-build-half-where-the-town-stumbles-and-why))
-- [ ] Four experiments kept back and run once at the end, never tuned against
+- [x] Four experiments kept back and run once at the end, never tuned against ([what they showed](study/validity.md#7-the-benchs-held-out-half-run-once))
 - [ ] The result in the window: how often the town goes the way people do
 - [ ] Fix what the bench found, starting with missed taps on small targets
 

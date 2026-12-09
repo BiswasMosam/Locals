@@ -56,11 +56,20 @@ SEE = """() => {
           const t = (p.innerText || '').trim().replace(/\\s+/g, ' ');
           if (t && t.length <= 120 && visible(p)) near = t; }
     }
+    // A closed drop-down shows only the option chosen; a person knows it opens to a list. Its innerText is every
+    // option, which read as "1900 / 1901 ... 1907" made locals think the years stopped there (held-out, 9 Dec).
+    let value = (role === 'slider' || role === 'text box') ? String(el.value || '') : '';
+    let choices = null;
+    if (tag === 'select') {
+      const opts = Array.from(el.options).map(o => o.text.trim().replace(/\\s+/g, ' ')).filter(Boolean);
+      value = el.selectedIndex >= 0 ? el.options[el.selectedIndex].text.trim().replace(/\\s+/g, ' ') : '';
+      choices = { count: opts.length, few: opts.slice(0, 8).map(s => s.slice(0, 60)), last: (opts[opts.length - 1] || '').slice(0, 60) };
+    }
     const r = el.getBoundingClientRect(); const id = code(n++);
     el.setAttribute('data-local-id', id);
     items.push({ id, role, text: text.slice(0, 300), lines: lines.slice(0, 10).map(s => s.slice(0, 200)), hint: hint.slice(0, 160), disabled: !!el.disabled || el.getAttribute('aria-disabled') === 'true',
       active: el.classList.contains('active') || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true',
-      checked: el.checked === true, value: (role === 'slider' || role === 'text box') ? String(el.value || '') : '',
+      checked: el.checked === true, value: value.slice(0, 200), choices,
       x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), w: Math.round(r.width), h: Math.round(r.height),
       font: parseFloat(getComputedStyle(el).fontSize) || 0, weight: parseInt(getComputedStyle(el).fontWeight) || 400, runs: runs(el),
       near: near.slice(0, 120) });
