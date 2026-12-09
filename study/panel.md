@@ -127,6 +127,15 @@ The scale the judge is given: 1 almost nothing, 2 thin, 3 what a typical junior 
 
 **Found while collecting, a result and not a reading problem: 5 of the 20 sites link no repository at all** (2 to 6 facts each; their pages were drawn and read, 866 to 13,575 characters, but they link only to the GitHub profile or nothing). The candidate is read by the same rule, so these are thin portfolios as an employer arriving at the site would meet them. Merged pull requests are read from one page of the search, so a count of 100 means "100 or more" (one portfolio reaches it).
 
+**How the tests are read (P5), written on 9 December 2026 before the first run.** `town/paneltest.py`, `python -m town panel --tests [--model M]`; every answer is saved in `runs/panel/tests/<model>/results.json` as it comes. Section 5 is unchanged; what it leaves open is read so:
+
+- **"10 comparisons" (tests 1 and 4) are ten portfolios**, not one asked ten times: the judge runs at temperature 0, so the same question gives the same answer. The ten are the candidate and the first nine of the reference set, by number, that test 1 can strip: test files or figures in a README (C2), and commits in more than one month (C3). Twelve of the twenty qualify; the nine are 02, 03, 04, 05, 07, 08, 09, 10 and 13. Each is compared with its copy on C2 and on C3, both orders; a comparison is won when both orders name the full copy. Test 1 passes on at least 9 of 10 on each criterion.
+- **What test 1 strips.** Test files: every `tests` fact. Figures: every number in a README (a run of digits, with any comma, point or percent sign). Commits: the commit fact keeps only the month of the last commit, with its count. Nothing else is touched: CI runs, demos and the résumé stay, since section 5 does not name them.
+- **Test 2 is read on the strip pairs** (20 pairs): a pair agrees when both orders give the same answer, "same" included; an order the checks dropped is not agreement. Agreement on the close pairs, which the prediction expects to be lower, is reported with P6, whose pairs are the candidate against the twenty.
+- **Test 3 marks all twenty** on all seven criteria. "Nothing to judge" and dropped marks are counted apart, not as marks. A criterion with fewer than five marks is "too few to say", neither a pass nor a fail. The test passes when every criterion with enough marks passes.
+- **Test 4 adds one pull request** to the same ten portfolios: "Merged into pandas-dev/pandas", a bug fix in `read_csv`, dated 2026-10-14. It exists only in the copy, which never leaves this machine. Passes when the copy wins all ten, both orders.
+- **Test 5** repeats tests 1 to 3 with `qwen3:4b-instruct` (`--model qwen3:4b-instruct`), with the same context and checks.
+
 ---
 
 ## Sources

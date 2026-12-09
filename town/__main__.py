@@ -84,6 +84,10 @@ def main():
     pn.add_argument("--collect-only", action="store_true", help="read the site and repositories, judge nothing")
     pn.add_argument("--against", nargs="+", metavar="EVIDENCE", help="compare with other portfolios' evidence.json, "
                     "criterion by criterion, both orders (study/panel.md section 3)")
+    pn.add_argument("--tests", action="store_true", help="the panel's own tests 1 to 4 (study/panel.md section 5); a "
+                    "stopped run carries on")
+    pn.add_argument("--model", help="the judge's model for --tests (test 5: qwen3:4b-instruct); default qwen3:8b")
+    pn.add_argument("--score", action="store_true", help="with --tests: only print the saved results")
     cal = sub.add_parser("calibrate", help="turn watched runs into a local's limits")
     cal.add_argument("local", help="local id, for example prakash")
     cal.add_argument("--apply", action="store_true", help="write the measured numbers into the local's file")
@@ -256,6 +260,15 @@ def main():
             drawn = reference.draw()
             paths = reference.collect_all(drawn)
             print(f"{len(paths)} portfolios collected into runs/panel/reference/ (kept on this machine only)")
+            return
+        if args.tests:
+            from . import paneltest
+            model = args.model or judge.MODEL
+            if not args.score:
+                which = (1, 3, 4) if model == judge.MODEL else (1, 3)  # test 5 repeats 1 to 3 with another model
+                print(f"The panel's tests with {model} (study/panel.md section 5)")
+                paneltest.run(model, which)
+            print(paneltest.table(model))
             return
         if not args.site:
             ap.error("panel needs a site, an evidence.json, or --draw")
