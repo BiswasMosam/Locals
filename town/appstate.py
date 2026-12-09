@@ -3,6 +3,7 @@
 Kept apart from town/app.py so that it needs no Qt and the tests can run it anywhere.
 """
 import time
+from datetime import date
 from pathlib import Path
 
 from .session import OUTCOMES
@@ -540,7 +541,43 @@ def report_view(s):
     if s["checked"]:
         c = s["checked"]
         out.update(checked=True, checked_runs=c["runs"], clean=row("", c["clean"]), cost=row("", c["cost"]), retries=c["retries"])
+    out["trust"] = trust_view(s.get("trust"))
     return out
+
+
+VERDICT_WORDS = {"same way": "Same way", "agrees": "Agrees", "no difference": "No difference", "wrong way": "Wrong way",
+                 "undecided": "Undecided", "no data": "No data"}
+
+
+def trust_view(t):
+    """The bench's answer as the Report page shows it (bench.trust): a headline, then each half, experiment by experiment,
+    with the town's difference beside the people's and anything known about the run that its numbers cannot show."""
+    if not t:
+        return {"any": False, "head": "", "sub": "", "halves": []}
+    points = lambda x: "" if x is None else f"{x:+.0f}"
+    halves = []
+    for half, h in t["halves"].items():
+        when = short_date(h["written"])
+        title = (f"Build half · {h['went']} of {h['of']} · run {when}" if half == "build"
+                 else f"Held out, run once · {h['went']} of {h['of']} · run {when}")
+        rows = [{"name": r["name"], "goes": bool(r["goes"]),
+                 "verdict": VERDICT_WORDS.get(r["verdict"], r["verdict"]) + (", about as much" if r["about_as_much"] and r["verdict"] == "same way" else ""),
+                 "town": points(r["town"]), "people": points(r["people"]), "known": r["known"] or ""} for r in h["rows"]]
+        halves.append({"title": title, "rows": rows})
+    split = " and ".join(f"{'build' if k == 'build' else 'held out'} {h['went']} of {h['of']}" for k, h in t["halves"].items())
+    return {"any": True, "head": f"Goes the way people do on {t['went']} of {t['of']}.",
+            "sub": (f"Published usability experiments, rebuilt as page pairs: where a design was worse for people, is it "
+                    f"worse for the locals too? {split[0].upper() + split[1:]}."),
+            "halves": halves}
+
+
+def short_date(iso):
+    """2026-12-06 as 6 Dec."""
+    try:
+        d = date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return iso or ""
+    return f"{d.day} {d.strftime('%b')}"
 
 
 def spec_again(meta):

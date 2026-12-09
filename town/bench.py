@@ -6,16 +6,18 @@ study/replications.md (sections 1 to 5). This file runs them and reads the resul
     run(...)    every experiment, both versions, the chosen locals and seeds, in a shuffled order, into
                 runs/bench/<name>/<arm>/. Resumable: a finished run is kept, anything stopped or half done is run again.
     score(...)  the table, read only from the run folders' observed.json (the pages' own record) and run.json.
+    trust(...)  the newest full run of each half, for the Report page: "goes the way people do on N of 8".
 
-Bench runs never enter the town's report (runs/bench/, like runs/ablation/)."""
+Bench runs never enter the town's counts (runs/bench/, like runs/ablation/); the Report page shows trust() apart."""
 import json
 import random
 import shutil
 import tomllib
 from dataclasses import replace
 from datetime import date
+from pathlib import Path
 
-from . import day, mind, people, tasks
+from . import mind, people, tasks
 from .people import ROOT
 
 BENCH = ROOT / "runs" / "bench"
@@ -79,11 +81,13 @@ def draw(per_family, seed):
 def nobody(local):
     """The plain model: no person (no name, job, situation or habits) and no limits. Kept under the local's id so a
     run pairs with the same local's other arms; mind.system_prompt leaves out everything about a person."""
+    from . import day  # here, not at the top: the window reads trust() and never loads the browser driver
     plain = day.unlimited(local)
     return replace(plain, name="", age=0, job="", situation={}, habits={"when_stuck": "workaround", "reads": "", "words": []})
 
 
 def person(arm, local):
+    from . import day
     return {"themselves": local, "no-limits": day.unlimited(local), "no-person": nobody(local)}[arm]
 
 
@@ -122,6 +126,7 @@ def task_for(r):
 def run(name, arm, experiments, who, seeds, order_seed=0, stop=None, say=print):
     """Runs everything in the plan not yet finished. The plan is written first and reused on resume, so a stopped
     bench carries on in the same order with the same locals."""
+    from . import day
     if arm not in ARMS:
         raise ValueError(f"arm is one of {', '.join(ARMS)}")
     folder = BENCH / name / arm
@@ -340,3 +345,77 @@ def table(rows, arm):
     went = [r for r in rows if r["verdict"] in ("same way", "agrees")]
     lines.append(f"Goes the way people do on {len(went)} of {len(rows)}.")
     return "\n".join(lines)
+
+
+# ---- the trust score: the newest full run of each half, as the Report page shows it ---------------------------------
+
+GOES = ("same way", "agrees")
+HALVES = ("build", "held out")  # as the cards in tasks/bench/ name them
+NAMES = {  # study/replications.md section 3, in a few words
+    "nav-laptop": "Hidden menu, on a laptop",
+    "nav-phone": "Hidden menu, on a phone",
+    "tap-size": "Small tap targets",
+    "date-format": "A date typed in one box",
+    "date-calendar": "A date from a calendar",
+    "hint-inside": "The format hint inside the box",
+    "rules-first": "Rules shown before typing",
+    "error-place": "Errors at the top of the form",
+}
+# What is known about a kept run that its own numbers cannot show, said beside its score. The score stands as run.
+KNOWN = {
+    ("heldout-2026-12", "date-calendar"): "Until 9 Dec the driver read a drop-down by every option in it, so no date "
+                                          "was picked from the calendar. Fixed; rerun apart, as seen.",
+    ("heldout-2026-12", "date-format"): "Its drop-down dates were read the same broken way. Rerun apart, as seen.",
+}
+
+
+def whole(meta, halves, families):
+    """The halves a plan ran in full: every experiment of the half, as themselves, with locals from every family."""
+    if meta.get("arm") != "themselves" or {families.get(l) for l in meta.get("locals", [])} != set(families.values()):
+        return []
+    ran = set(meta.get("experiments", []))
+    return [h for h in HALVES if (need := {e for e, x in halves.items() if x == h}) and need <= ran]
+
+
+def scored(folder):
+    """score() of a folder, from its score.json when that is newer than every run in it and than this file."""
+    saved = folder / "score.json"
+    newest = max([p.stat().st_mtime for p in folder.glob("*/*/run.json")] + [Path(__file__).stat().st_mtime])
+    if saved.exists() and saved.stat().st_mtime >= newest:
+        return json.loads(saved.read_text(encoding="utf-8"))
+    return score(folder)
+
+
+def trust(bench_dir=None):
+    """The bench's answer to "do the locals stumble where people do?": per half, the newest run that ran it whole as
+    themselves, every experiment with its verdict, the town's difference against the people's, and what is known about
+    it. None when no half has been run whole. Pilots and checks (a few locals, or a few experiments) never count."""
+    plans = sorted(Path(bench_dir or BENCH).glob("*/themselves/plan.json"))
+    if not plans:
+        return None
+    halves = cards()
+    families = {l.id: family(l) for l in people.everyone()}
+    best = {}
+    for plan_file in plans:
+        meta = json.loads(plan_file.read_text(encoding="utf-8"))
+        for h in whole(meta, halves, families):
+            key = (meta.get("written", ""), plan_file.parent.parent.name)
+            if h not in best or key > best[h][0]:
+                best[h] = (key, plan_file.parent)
+    if not best:
+        return None
+    out = {"halves": {}, "went": 0, "of": 0}
+    for h in HALVES:
+        if h not in best:
+            continue
+        (written, name), folder = best[h]
+        rows = [r for r in scored(folder) if r["half"] == h]
+        rows = [{"exp": r["exp"], "name": NAMES.get(r["exp"], r["exp"]), "verdict": r["verdict"],
+                 "goes": r["verdict"] in GOES, "town": r["difference"], "low": r["low"], "high": r["high"],
+                 "people": r["people"], "about_as_much": r["about_as_much"], "locals": r["locals"],
+                 "known": KNOWN.get((name, r["exp"]), "")} for r in rows]
+        went = sum(r["goes"] for r in rows)
+        out["halves"][h] = {"folder": name, "written": written, "went": went, "of": len(rows), "rows": rows}
+        out["went"] += went
+        out["of"] += len(rows)
+    return out

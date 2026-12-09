@@ -31,7 +31,7 @@
 - [x] A bench that sends the locals through every pair and scores it ([how to run it](bench/README.md#running-it))
 - [x] Full runs: as themselves, with no human limits, and with no person at all ([what they showed](study/validity.md#6-the-benchs-build-half-where-the-town-stumbles-and-why))
 - [x] Four experiments kept back and run once at the end, never tuned against ([what they showed](study/validity.md#7-the-benchs-held-out-half-run-once))
-- [ ] The result in the window: how often the town goes the way people do
+- [x] The result in the window: how often the town goes the way people do (4 of 8, on the Report page)
 - [ ] Fix what the bench found, starting with missed taps on small targets
 
 ### Beside it: a hiring panel
@@ -119,7 +119,7 @@ When nine in ten get it done, the town celebrates your app by name.
 
 ## Why trust it
 
-An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, age, walking. Every local is drawn from a [study](study/README.md) of their job and stays a draft until someone in that job checks it. How close they get to real people, and where they fall short, is in the [validity study](study/validity.md).
+An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, age, walking. Every local is drawn from a [study](study/README.md) of their job and stays a draft until someone in that job checks it. How close they get to real people, and where they fall short, is in the [validity study](study/validity.md). Against [eight published usability experiments](study/replications.md), rebuilt as page pairs, the locals stumble where people did in 4 of 8.
 
 ## Run it
 

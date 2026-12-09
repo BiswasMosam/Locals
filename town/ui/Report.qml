@@ -31,6 +31,26 @@ Item {
             text: line.row.pct || ""; font.family: Theme.mono; font.pixelSize: 13 }
     }
 
+    // One published experiment: its name, whether the town went the people's way, and the two differences in points.
+    component Exp: Item {
+        id: ex
+        property var row: ({})
+        property bool header: false
+        property real nameWidth: Math.min(280, width * 0.42)
+        height: header ? 20 : 30 + (note.visible ? note.implicitHeight + 4 : 0)
+        T { y: 6; width: ex.nameWidth - 14; visible: !ex.header; text: ex.row.name || ""; color: Theme.dim }
+        T { y: 6; x: ex.nameWidth; width: ppl.x - 56 - 16 - ex.nameWidth; visible: !ex.header; text: ex.row.verdict || ""
+            color: ex.row.goes ? Theme.good : Theme.dim }
+        T { id: twn; y: ex.header ? 0 : 6; anchors.right: ppl.left; width: 56; horizontalAlignment: Text.AlignRight
+            text: ex.header ? "Town" : (ex.row.town || "-"); font.family: ex.header ? Theme.small : Theme.mono
+            font.pixelSize: ex.header ? 11 : 13; color: ex.header ? Theme.faint : Theme.ink }
+        T { id: ppl; y: ex.header ? 0 : 6; anchors.right: parent.right; width: 64; horizontalAlignment: Text.AlignRight
+            text: ex.header ? "People" : (ex.row.people || ""); font.family: ex.header ? Theme.small : Theme.mono
+            font.pixelSize: ex.header ? 11 : 13; color: ex.header ? Theme.faint : Theme.dim }
+        T { id: note; y: 28; x: ex.nameWidth; width: parent.width - ex.nameWidth; visible: !ex.header && !!ex.row.known
+            text: ex.row.known || ""; font.pixelSize: 12; color: Theme.faint; wrapMode: Text.Wrap; elide: Text.ElideNone; lineHeight: 1.15 }
+    }
+
     // ---------- left: the count ----------
     Item {
         id: left
@@ -79,6 +99,20 @@ Item {
             }
         }
 
+        // The bench: whether the locals stumble where people did, in published experiments (bench.trust).
+        Column {
+            id: trustCol
+            anchors.top: page.r.checked ? mistakes.bottom : page.r.any ? against.bottom : sub.bottom
+            anchors.topMargin: 34
+            width: parent.width
+            visible: page.r.trust.any
+            Heading { text: "Against published experiments"; bottomPadding: 10 }
+            Text { width: parent.width; text: page.r.trust.head; font.family: Theme.display; font.pixelSize: 26
+                   font.weight: Font.DemiBold; color: Theme.ink; wrapMode: Text.Wrap; renderType: Text.NativeRendering }
+            T { width: parent.width; topPadding: 6; text: page.r.trust.sub; color: Theme.dim; font.pixelSize: 13
+                wrapMode: Text.Wrap; maximumLineCount: 4; lineHeight: 1.2 }
+        }
+
         T {
             anchors.bottom: parent.bottom
             width: parent.width
@@ -92,18 +126,32 @@ Item {
     Flickable {
         id: scroll
         anchors { left: left.right; leftMargin: 72; right: parent.right; rightMargin: Theme.gutter; top: parent.top; topMargin: 38; bottom: parent.bottom }
-        visible: page.r.any
+        visible: page.r.any || page.r.trust.any
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: lists.height + 28
         Column {
             id: lists
             width: scroll.width - 14
-            Heading { text: "By task"; bottomPadding: 8 }
+            Heading { visible: page.r.trust.any; text: "By experiment"; bottomPadding: 6 }
+            Exp { visible: page.r.trust.any; width: lists.width; header: true }
+            Repeater {
+                model: page.r.trust.halves
+                Column {
+                    required property var modelData
+                    width: lists.width
+                    bottomPadding: 12
+                    T { text: modelData.title; font.pixelSize: 12; color: Theme.faint; topPadding: 6; bottomPadding: 2 }
+                    Repeater { model: modelData.rows; Exp { required property var modelData; width: lists.width; row: modelData } }
+                }
+            }
+            T { visible: page.r.trust.any; width: lists.width; font.pixelSize: 12; color: Theme.faint; wrapMode: Text.Wrap; lineHeight: 1.2
+                text: "Town and people: how much worse the harder version went, in points. Each experiment, its source and the prediction made before any run are in study/replications.md." }
+            Heading { visible: page.r.any; text: "By task"; topPadding: page.r.trust.any ? 30 : 0; bottomPadding: 8 }
             Repeater { model: page.r.by_task; Line { required property var modelData; width: lists.width; nameWidth: Math.min(280, lists.width * 0.42); row: modelData } }
-            Heading { text: "By family"; topPadding: 30; bottomPadding: 8 }
+            Heading { visible: page.r.any; text: "By family"; topPadding: 30; bottomPadding: 8 }
             Repeater { model: page.r.by_family; Line { required property var modelData; width: lists.width; nameWidth: Math.min(280, lists.width * 0.42); row: modelData } }
-            T { width: lists.width; topPadding: 14; font.pixelSize: 12; color: Theme.faint; text: "The line on each bar is where real people finish." }
+            T { visible: page.r.any; width: lists.width; topPadding: 14; font.pixelSize: 12; color: Theme.faint; text: "The line on each bar is where real people finish." }
         }
     }
     Rectangle {

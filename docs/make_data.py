@@ -4,6 +4,7 @@ window itself knows, worked out by its own code (town/appstate.py, town/records.
     .venv/Scripts/python docs/make_data.py      (macOS or Linux: .venv/bin/python)
 
 Kept days of your own sites (tasks/mine) and Android days stay out, and so do interview talks: they are personal.
+Days named in HELD_BACK stay out too, from the report as well, until Mosam says they can be shown.
 The report counts only days of the public tasks, so runs of your own sites stay out of its numbers as well."""
 import json
 import sys
@@ -53,9 +54,14 @@ for y in year.years():
         d += timedelta(days=1)
 
 # ---- kept days ----
+# Hiring locals reading Mosam's own portfolio (4 Dec, PLAN.md): verdicts about his job hunt, so he decides whether
+# the site shows them. Held back from the days and the report alike.
+HELD_BACK = {"2026-12-04_035259", "2026-12-04_041246"}
 days, logs, shot_count = [], {}, 0
 for meta in records.days(RUNS, limit=200):
     if meta.get("ref") not in public_refs:
+        continue
+    if meta["day"] in HELD_BACK:
         continue
     log = records.day_log(meta["day"], RUNS)
     entries = []
@@ -96,7 +102,7 @@ for t in records.talks(RUNS, limit=200):
 from town import report as town_report  # noqa: E402
 
 public_tasks = {t["ref"] for t in catalogue}
-shown_days = {m["day"] for m in records.days(RUNS, limit=10_000) if m.get("ref") in public_tasks}
+shown_days = {m["day"] for m in records.days(RUNS, limit=10_000) if m.get("ref") in public_tasks} - HELD_BACK
 every_row = town_report.rows
 town_report.rows = lambda runs_dir: [r for r in every_row(runs_dir) if r["day"] in shown_days]
 

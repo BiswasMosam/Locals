@@ -656,6 +656,18 @@
       <span class="bar"><i style="width:${(row.part || 0) * 100}%"></i>${mark ? `<b style="left:${Math.round(r.benchmark * 100)}%"></b>` : ""}</span>
       <span class="n">${row.of ? row.done + " of " + row.of : ""}</span><span class="p">${esc(row.pct || "")}</span></div>`;
   }
+  // one published experiment: name, the verdict, the town's difference and the people's, and what is known about the run
+  function xline(row, header) {
+    if (header) return `<div class="xline"><span></span><span></span><span class="t h0">Town</span><span class="pp h0">People</span></div>`;
+    return `<div class="xline"><span class="name">${esc(row.name)}</span><span class="${row.goes ? "good" : "dim"}">${esc(row.verdict)}</span>
+      <span class="t">${esc(row.town || "-")}</span><span class="pp">${esc(row.people)}</span>${row.known ? `<span></span><span class="known">${esc(row.known)}</span>` : ""}</div>`;
+  }
+  function drawTrust(t) {
+    if (!t || !t.any) return "";
+    return `<p class="h" style="padding-bottom:6px">By experiment</p>${xline(null, true)}
+      ${t.halves.map((h) => `<p class="faint" style="font-size:12px;margin:6px 0 2px">${esc(h.title)}</p>${h.rows.map((x) => xline(x)).join("")}`).join("")}
+      <p class="faint" style="font-size:12px;line-height:1.2;margin:12px 0 30px">Town and people: how much worse the harder version went, in points. Each experiment, its source and the prediction made before any run are in study/replications.md.</p>`;
+  }
   function drawReport() {
     const r = D.report;
     $("#p-report").innerHTML = `<div class="report"><div class="col" style="position:relative">
@@ -666,8 +678,11 @@
         <p class="dim" style="font-size:13px;margin:0 0 8px;line-height:1.2">Counted on the ${r.checked_runs} newer runs. A mistake here is the model's, not the local's: an answer no person could give. It is asked again, up to twice.</p>
         ${rline(Object.assign({}, r.clean, { name: "No mistake cost a step" }), 220, false)}${r.cost.of > 0 ? rline(Object.assign({}, r.cost, { name: "A mistake cost a step" }), 220, false) : ""}
         <div class="rline" style="grid-template-columns:1fr auto"><span class="dim">Answers the model gave again</span><span class="mono" style="font-size:13px">${r.retries}</span></div></div>` : ""}
+      ${r.trust && r.trust.any ? `<div style="margin-top:34px"><p class="h" style="padding-bottom:10px">Against published experiments</p>
+        <div style="font:600 26px var(--display);color:var(--ink)">${esc(r.trust.head)}</div>
+        <p class="dim" style="font-size:13px;margin:6px 0 0;line-height:1.2">${esc(r.trust.sub)}</p></div>` : ""}
       <p class="faint" style="font-size:12px;margin-top:auto;padding-top:24px;line-height:1.2">Days that were stopped or hit an error are left out. These counts are signals to check with real users, not verdicts.</p></div>
-      <div class="col scroll"><p class="h" style="padding-bottom:8px">By task</p>${r.by_task.map((x) => rline(x, 280, true)).join("")}
+      <div class="col scroll">${drawTrust(r.trust)}<p class="h" style="padding-bottom:8px">By task</p>${r.by_task.map((x) => rline(x, 280, true)).join("")}
         <p class="h" style="padding:30px 0 8px">By family</p>${r.by_family.map((x) => rline(x, 280, true)).join("")}
         <p class="faint" style="font-size:12px;padding-top:14px">The line on each bar is where real people finish.</p></div></div>`;
   }

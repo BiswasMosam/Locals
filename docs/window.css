@@ -204,6 +204,13 @@ textarea.field { resize: none; height: 64px; }
 .rline .n { font: 400 12px var(--mono); color: var(--dim); text-align: right; width: 76px; margin-right: 12px; }
 .rline .p { font: 400 13px var(--mono); text-align: right; width: 44px; }
 .rline .name { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+.xline { display: grid; grid-template-columns: minmax(0, min(280px, 42%)) minmax(0, 1fr) 56px 64px; align-items: baseline; padding: 6px 0 4px; }
+.xline .name { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+.xline .t, .xline .pp { font: 400 13px var(--mono); text-align: right; }
+.xline .pp { color: var(--dim); }
+.xline .h0 { font: 600 11px var(--small); color: var(--faint); }
+.xline .known { grid-column: 2 / 5; font-size: 12px; color: var(--faint); line-height: 1.15; padding-top: 2px; }
+.good { color: var(--good); }
 
 /* ---------- Install (the guide's own page) ---------- */
 .install { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); }
@@ -277,6 +284,7 @@ textarea.field { resize: none; height: 64px; }
   .page { position: static; display: none; }
   .page.on { display: block; }
   .town, .three, .talk, .report, .install { position: static; display: block; padding: 0; }
+  .xline .name { white-space: normal; line-height: 1.2; }
   .town .left, .talk .left, .install .left { padding: 28px var(--gutter) 20px; }
   .three, .report { padding: 28px var(--gutter) 20px; }
   .col { margin-bottom: 30px; }

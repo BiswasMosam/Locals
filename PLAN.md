@@ -116,7 +116,7 @@ Candidates (verify each on the day, drop any that fail the test above):
 - Run the 4 held-out experiments, as themselves, once. Score it. Never fix against it.
 - How alike the locals are: per experiment, how much their outcomes differ.
 
-**Day 8 · Sat 12 Dec · The trust score in the window** [ ]
+**Day 8 · Sat 12 Dec · The trust score in the window** [x] (done 9 Dec)
 - The Report page shows the bench result ("goes the way people do on N of 8"), read from the latest bench run.
 - One line in the README's "Why trust it", linking `study/replications.md`.
 - `docs/make_data.py` rerun if the site's Report changes.

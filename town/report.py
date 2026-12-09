@@ -1,11 +1,12 @@
 """How the town is doing across every saved day: completion against real people's benchmark, and how much
-of the struggle was the model's own mistakes rather than the locals' (study/limits.md)."""
+of the struggle was the model's own mistakes rather than the locals' (study/limits.md). Beside it, never mixed in:
+the bench's answer, whether the locals stumble where people did in published experiments (bench.trust)."""
 import json
 from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
-from . import people
+from . import bench, people
 
 BENCHMARK = 0.78  # average task completion across 1,189 tasks in 115 usability tests (Sauro)
 FINISHED = ("DONE", "SAYS DONE")
@@ -46,7 +47,7 @@ def summary(runs_dir):
     counted = [r for r in rows(runs_dir) if r["outcome"] not in ("STOPPED", "ERROR")]
     measured = [r for r in counted if r["unfixed"] is not None]
     out = {"runs": len(counted), "tasks": len({r["task"] for r in counted}), "all": tally(counted), "benchmark": BENCHMARK,
-           "checked": None, "by": {}}
+           "checked": None, "by": {}, "trust": bench.trust(Path(runs_dir) / "bench")}
     if measured:
         out["checked"] = {"runs": len(measured), "clean": tally([r for r in measured if r["unfixed"] == 0]),
                           "cost": tally([r for r in measured if r["unfixed"]]), "retries": sum(r["retries"] for r in measured)}
@@ -60,7 +61,7 @@ def summary(runs_dir):
 
 def report(runs_dir):
     s = summary(runs_dir)
-    if not s["runs"]:
+    if not s["runs"] and not s["trust"]:
         return "No finished runs yet. Run a day first: python -m town run pixelshift:small-jpg rohit sunil"
     lines = [f"THE TOWN SO FAR · {s['runs']} runs on {s['tasks']} task(s)", "",
              f"  finished                     {rate(s['all'])}   real people in usability tests: {BENCHMARK:.0%}"]
@@ -72,4 +73,9 @@ def report(runs_dir):
                   f"    answers the model gave again   {c['retries']}"]
     for title in ("task", "family"):
         lines += ["", f"  by {title}"] + [f"    {g['name'][:28]:<28} {rate(g)}" for g in s["by"][title]]
+    t = s["trust"]
+    if t:
+        lines += ["", f"  against published experiments (the bench): goes the way people do on {t['went']} of {t['of']}"]
+        for half, h in t["halves"].items():
+            lines.append(f"    {half:<9} {h['went']} of {h['of']}   runs/bench/{h['folder']}")
     return "\n".join(lines)
