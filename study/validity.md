@@ -217,8 +217,34 @@ Day 9 of the plan: take the build experiments the town got wrong and fix the cau
 
 The big target still misses more than people do (8% against 2.8%): a local's own slip rate on a comfortable target is about 3 to 5%, and in 2 to 3% of taps the model picks a square that is not the x (a letter from the screen before, section 6). Steps per trial did not change (1.3). The check is not the day 11 rerun: that reruns the whole build half, where the steeper curve may move the other three experiments too, since every small control on a phone page now slips more.
 
+## 9. Less alike: two ways of looking
+
+Day 10 of the plan: one change that makes the locals differ the way people do, from how each one notices, measured on the build half and kept only if the bench does not get worse.
+
+**The rule, from a study.** Eye tracking of people choosing among search results found two styles [4]: **economic** people decide on the next action fast and on less information, **exhaustive** people look over most of what is there first. A later study clustered people by how thoroughly they scanned the same pages [5]. Both are read from their abstracts here. Each local gets a style from how their profile says they read: one or two seconds a label is economic (74 of 114), more is exhaustive (40) `[G]`. An economic local chooses among only the first two things they noticed, in the order a screen is read, top to bottom `[G]`; looking around a screen after being stuck, and with no limits, everyone takes in all they noticed. `town/mind.py`, `style` and `first_that_fit`; `LOCALS_STYLES=1` turns it on.
+
+**Measured.** The style on and off, the same locals and seeds, 10 to 11 December.
+
+| | Style off | Style on |
+|---|---|---|
+| Android in the Wild, 10 locals (6 economic, 4 exhaustive) on 40 screens: two locals give the same answer | 48% | **40%** |
+| what two locals noticed, shared | 55% | 48% |
+| matched the human | 65 of 400 (16%) | 56 of 400 (14%) |
+| Build half, the 36 locals, seed 7: two runs of a page end the same way | 44% | 39% |
+| `hint-inside` | undecided | undecided |
+| `nav-phone` | same way (+67) | same way (+75) |
+| `rules-first` | **same way (+22)** | **no difference (+8)** |
+| `tap-size` | same way, about as much (+20) | same way, about as much (+20) |
+| **Goes the way people do** | **3 of 4** | **2 of 4** |
+
+Folders: `runs/aitw/2026-12-10_214401` (on) and `2026-12-10_220856` (off); `runs/bench/day10-styles-on` and `day10-styles-off`. Lost to the schema runaway: 4 and 6 of 288.
+
+**Less alike, but the bench got worse, so it is off.** The locals did differ more, by 5 to 8 points. But on `rules-first` 37 of 72 runs never pressed Create account with the style on, against 4 of 72 with it off. The form's button is at the bottom, and the two things an economic local could choose between were always the top two, filled or not: having typed their name and email, they were still offered their name and email, and the button below never came into reach until they gave up. A person who decides on less information still moves down the form as they fill it. That is the rule as built, not the study. With the bench worse, the plan's rule applies: `LOCALS_STYLES` is off by default, and the town runs as before.
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)
 2. Rawles et al., *Android in the Wild: A Large-Scale Dataset for Android Device Control*, NeurIPS 2023 Datasets and Benchmarks. [arXiv:2307.10088](https://arxiv.org/abs/2307.10088), [data](https://github.com/google-research/google-research/tree/master/android_in_the_wild)
 3. Kuric, Demcak, Krajcovic, *What Would GPT Click: Practical Effects of Human-AI Behavioral Misalignment and the Cost of Synthetic Participants in User Experience*, 2026. [arXiv:2605.18302](https://arxiv.org/abs/2605.18302)
+4. Aula, Majaranta, Räihä, *Eye-Tracking Reveals the Personal Styles for Search Result Evaluation*, INTERACT 2005, pp. 1058 to 1061. [dblp](https://dblp.org/rec/conf/interact/AulaMR05)
+5. Dumais, Buscher, Cutrell, *Individual Differences in Gaze Patterns for Web Search*, IIiX 2010, pp. 185 to 194. [Microsoft Research](https://www.microsoft.com/en-us/research/publication/individual-differences-in-gaze-patterns-for-web-search/)

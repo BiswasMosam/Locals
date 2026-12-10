@@ -138,7 +138,7 @@ def run(name, arm, experiments, who, seeds, order_seed=0, stop=None, say=print):
         if {k: meta[k] for k in asked} != asked:
             say(f"  {plan_file.relative_to(ROOT)} already holds a plan; carrying on with it, not the one asked for now.")
     else:
-        meta = {"arm": arm, "model": mind.MODEL, "stages": 1 if arm == "no-person" else mind.STAGES,
+        meta = {"arm": arm, "model": mind.MODEL, "stages": 1 if arm == "no-person" else mind.STAGES, "styles": mind.STYLES,
                 "experiments": list(experiments), "locals": [l.id for l in who], "seeds": list(seeds),
                 "order_seed": order_seed, "written": date.today().isoformat(),
                 "runs": plan(experiments, who, seeds, order_seed)}
@@ -388,6 +388,11 @@ def scored(folder):
     return score(folder)
 
 
+# Folders run to test one change against the town without it (day 10's two styles runs): whole by plan, but never the
+# town's answer on the Report page.
+CHECKS = ("check-", "day10-")
+
+
 def trust(bench_dir=None):
     """The bench's answer to "do the locals stumble where people do?": per half, the newest run that ran it whole as
     themselves, every experiment with its verdict, the town's difference against the people's, and what is known about
@@ -399,6 +404,8 @@ def trust(bench_dir=None):
     families = {l.id: family(l) for l in people.everyone()}
     best = {}
     for plan_file in plans:
+        if plan_file.parent.parent.name.startswith(CHECKS):
+            continue
         meta = json.loads(plan_file.read_text(encoding="utf-8"))
         for h in whole(meta, halves, families):
             key = (meta.get("written", ""), plan_file.parent.parent.name)

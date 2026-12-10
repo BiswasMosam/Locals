@@ -66,6 +66,7 @@ def main():
     wild.add_argument("--screens", type=int, default=20, help="episodes from each part of the dataset (default 20)")
     wild.add_argument("--every-step", action="store_true", help="every step of each episode, not only the first move")
     wild.add_argument("--seed", type=int, default=7)
+    wild.add_argument("--themselves", action="store_true", help="only as themselves, without the no-limits arm")
     wild.add_argument("--show", help="print the summary of a past score, by its folder in runs/aitw/")
     bn = sub.add_parser("bench", help="send locals through published usability experiments, both versions, and score the town against people")
     bn.add_argument("experiments", nargs="*", help="experiment names (default: the half chosen with --half)")
@@ -219,7 +220,7 @@ def main():
         if not args.locals:
             raise SystemExit("Name the locals to score, for example: python -m town aitw sunil prakash")
         who = people.everyone() if args.locals == ["all"] else [people.load(i) for i in args.locals]
-        out = aitw.run(who, count=args.screens, seed=args.seed, first_only=not args.every_step)
+        out = aitw.run(who, count=args.screens, seed=args.seed, first_only=not args.every_step, no_limits=not args.themselves)
         print("\n" + aitw.summary(out) + f"\n\nSaved in {out.relative_to(ROOT)}")
         return
 

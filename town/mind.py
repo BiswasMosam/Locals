@@ -88,6 +88,31 @@ def notice(system, seen, local, seed, wider=False):
     return [str(x).strip("[] ").upper() for x in reply.get("noticed", [])][:k]
 
 
+# Eye tracking finds two ways of choosing among links (study/validity.md section 9, off by default): economic people act on the first
+# thing that looks right, top of the screen first; exhaustive people look over most of it, then choose. A local's style
+# comes from how their profile says they read: one or two seconds a label is economic [G].
+STYLES = os.environ.get("LOCALS_STYLES", "0") == "1"  # off: it made the bench worse (validity.md section 9)
+ECONOMIC_GLANCE = 2.0  # seconds a label, at most [G]
+ECONOMIC_KEEP = 2      # the first things in screen order that look right, that an economic person chooses between [G]
+
+
+def style(local):
+    """economic or exhaustive. With no limits they read everything, so they are exhaustive."""
+    if not STYLES or local.limits.read_words >= 999:
+        return "exhaustive"
+    return "economic" if local.traits.get("glance", 3.0) <= ECONOMIC_GLANCE else "exhaustive"
+
+
+def first_that_fit(noticed, screen, local):
+    """What they choose between: everything they noticed, or for an economic person the first ECONOMIC_KEEP of it
+    in the order a screen is read, top to bottom, then left to right."""
+    if style(local) != "economic" or len(noticed) <= ECONOMIC_KEEP:
+        return noticed
+    where = {i["id"]: (i["y"], i["x"]) for i in screen["items"] if "y" in i}
+    ordered = sorted(noticed, key=lambda x: where.get(x, (float("inf"), 0)))
+    return ordered[:ECONOMIC_KEEP]
+
+
 def describe(screen, local, history, notes, only=None):
     """The screen as this person takes it in, after skimming; with only, just the things they noticed."""
     from .limits import skim

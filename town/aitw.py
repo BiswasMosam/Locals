@@ -266,7 +266,8 @@ def ask(local, st, history, seed):
     noticed = None
     if mind.STAGES == 2:
         ids = {i["id"] for i in sc["items"]}
-        noticed = [x for x in mind.notice(system, seen, local, seed + 500) if x in ids] or None
+        looked_at = [x for x in mind.notice(system, seen, local, seed + 500) if x in ids]
+        noticed = mind.first_that_fit(looked_at, sc, local) or None
         if noticed:
             seen = mind.describe(sc, local, history, notes, only=set(noticed))
     from .day import misuse, read
@@ -279,7 +280,8 @@ def ask(local, st, history, seed):
         act, text, target, thought = read(decision)
     item = next((i for i in sc["items"] if i["id"] == target), None)
     point = (item["box"][0] + item["box"][2] / 2, item["box"][1] + item["box"][3] / 2) if item else None
-    return {"act": act, "target": target, "text": text, "thought": thought, "noticed": noticed, "retries": retries,
+    return {"act": act, "target": target, "text": text, "thought": thought, "noticed": noticed, "style": mind.style(local),
+            "retries": retries,
             "unusable": bool(problem), "point": point, "label": (item["text"] or item["looks"]) if item else ""}
 
 
@@ -317,8 +319,8 @@ def save_png(st, path):
     Image.frombytes("RGB", (w, h), st["pixels"]).save(path)
 
 
-def run(who, subsets=("general", "single"), count=20, seed=7, first_only=True, out=None):
-    """Every local on the same screens; returns the folder with results.json."""
+def run(who, subsets=("general", "single"), count=20, seed=7, first_only=True, out=None, no_limits=True):
+    """Every local on the same screens; returns the folder with results.json. no_limits: each local again without limits."""
     from .day import unlimited
     out = out or ROOT / "runs" / "aitw" / f"{datetime.now():%Y-%m-%d_%H%M%S}"
     (out / "screens").mkdir(parents=True, exist_ok=True)
@@ -332,12 +334,12 @@ def run(who, subsets=("general", "single"), count=20, seed=7, first_only=True, o
                 cases.append((subset, st, history))
     for subset, st, _ in cases:
         save_png(st, out / "screens" / f"{st['episode']}-{st['step']}.png")
-    meta = {"model": mind.MODEL, "stages": mind.STAGES, "seed": seed, "first_only": first_only,
+    meta = {"model": mind.MODEL, "stages": mind.STAGES, "styles": mind.STYLES, "seed": seed, "first_only": first_only,
             "cases": [{"subset": s, "episode": st["episode"], "step": st["step"], "goal": st["goal"], "human": human(st),
                        "said": said(st), "app": st["app"]} for s, st, _ in cases]}
     results = []
     for local in who:
-        for name, person in (("as themselves", local), ("no limits", unlimited(local))):
+        for name, person in (("as themselves", local), ("no limits", unlimited(local)))[:2 if no_limits else 1]:
             for n, (subset, st, history) in enumerate(cases):
                 began = time.time()
                 r = score(person, st, history, seed + n)

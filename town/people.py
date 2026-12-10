@@ -31,6 +31,7 @@ class Local:
     habits: dict
     limits: Limits
     notes: list = field(default_factory=list)
+    traits: dict = field(default_factory=dict)  # what the limits were derived from (town/derive.py); glance sets their style
 
     @property
     def tag(self):
@@ -46,6 +47,7 @@ def load(local_id):
         id=data["id"], number=data["number"], name=data["name"], age=data["age"], job=data["job"],
         profile=data["profile"], status=data["status"], situation=data["situation"],
         habits=data["habits"], limits=Limits(**data["limits"]), notes=data.get("notes", []),
+        traits=data.get("traits", {}),
     )
 
 

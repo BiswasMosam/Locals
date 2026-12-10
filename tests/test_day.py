@@ -175,6 +175,33 @@ class RunTests(unittest.TestCase):
         self.assertIsNotNone(day.misuse("tap", "", "B", screen, noticed=["A"]))
         self.assertIsNone(day.misuse("tap", "", "A", screen, noticed=["A"]))
 
+    @mock.patch.object(day.mind, "STYLES", True)  # off by default since 11 Dec (study/validity.md section 9)
+    def test_an_economic_local_chooses_among_the_first_things_down_the_screen(self):
+        screen = {"items": [item("A", "Home", 40), item("B", "Help", 200), item("C", "Save", 300), item("D", "Menu", 20)]}
+        economic, exhaustive = self.local("sunil"), self.local("neha")
+        self.assertEqual((day.mind.style(economic), day.mind.style(exhaustive)), ("economic", "exhaustive"))
+        self.assertEqual(day.mind.first_that_fit(["C", "B", "D"], screen, economic), ["D", "B"])
+        self.assertEqual(day.mind.first_that_fit(["C", "B", "D"], screen, exhaustive), ["C", "B", "D"])
+        self.assertEqual(day.mind.style(day.unlimited(economic)), "exhaustive")  # no limits: they read everything
+        with mock.patch.object(day.mind, "STYLES", False):
+            self.assertEqual(day.mind.style(economic), "exhaustive")
+
+    def test_styles_are_off_unless_asked_for(self):
+        self.assertFalse(day.mind.STYLES)
+        self.assertEqual(day.mind.style(self.local("sunil")), "exhaustive")
+
+    @mock.patch.object(day.mind, "STYLES", True)
+    def test_an_economic_local_takes_everything_in_when_looking_around(self):
+        screen = FakeWeb(TASK, "phone", [], ".").see()
+        screen["items"].append(item("C", "Help", 20))
+        with mock.patch.object(FakeWeb, "see", return_value=screen), mock.patch.object(day.mind, "STAGES", 2), \
+                mock.patch.object(day.mind, "notice", side_effect=[["B", "A", "C"], ["B", "A", "C"]]):
+            outcome, run, _ = self.run_with([says("stuck"), says("tap", "B")], local=self.local("sunil", repeat_before_stuck=5))
+        self.assertEqual((outcome, run["steps"]), ("DONE", 2))
+        steps = [json.loads(l) for l in (self.out / "steps.jsonl").open(encoding="utf-8")]
+        self.assertEqual((steps[0]["noticed"], steps[0]["looked_at"]), (["C", "A"], ["B", "A", "C"]))
+        self.assertEqual(steps[1]["noticed"], ["B", "A", "C"])
+
     def test_two_stages_look_around_before_a_quitter_quits(self):
         quitter = self.local("sunil", repeat_before_stuck=5)
         with mock.patch.object(day.mind, "STAGES", 2), mock.patch.object(day.mind, "notice", side_effect=[["A"], ["A", "B"]]):

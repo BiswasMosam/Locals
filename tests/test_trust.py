@@ -48,6 +48,7 @@ class Bench(unittest.TestCase):
         self.kept("pilot", HALF["build"], rows, locals_=self.everyone[:4])           # not every family
         self.kept("check", HALF["build"][:1], rows[:1], written="2026-12-09")       # not the whole half
         self.kept("no-limits", HALF["build"], rows, arm="no-limits")                # not as themselves
+        self.kept("day10-styles-on", HALF["build"], rows, written="2026-12-10")    # whole, but a test of one change
         self.assertIsNone(bench.trust(self.dir))
 
     def test_the_newest_whole_run_of_each_half(self):

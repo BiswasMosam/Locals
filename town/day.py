@@ -157,11 +157,14 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
 
             began, steps = time.time(), n
             seen_now = mind.describe(screen, local, history, notes)
-            noticed = None
+            noticed, looked_at = None, []
             if mind.STAGES == 2:
                 # First what they notice, then a choice among only those: the model may not use what they never looked at.
                 ids = {i["id"] for i in screen["items"]}
-                noticed = [x for x in mind.notice(system, seen_now, local, seed + n + 500, wider=sig in looked_around) if x in ids] or None
+                wider = sig in looked_around
+                looked_at = [x for x in mind.notice(system, seen_now, local, seed + n + 500, wider=wider) if x in ids]
+                # An economic person chooses among the first things that look right; looking around, they take it all in.
+                noticed = (looked_at if wider else mind.first_that_fit(looked_at, screen, local)) or None
                 if noticed:
                     seen_now = mind.describe(screen, local, history, notes, only=set(noticed))
             decision = mind.decide(system, seen_now, seed + n)
@@ -176,6 +179,8 @@ def run(local, task, out, watch=False, seed=7, listen=None, stop=None, today=Non
             model["retries"] += retries
             model["unfixed"] += bool(problem)
             record = {"step": n, "screen": screen, "decision": decision, "retries": retries, "noticed": noticed}
+            if mind.STAGES == 2 and looked_at != (noticed or []):
+                record["looked_at"] = looked_at
             if typed_by_tap(act, text, target, screen):
                 act = "type"
                 model["taps_typed"] += 1
