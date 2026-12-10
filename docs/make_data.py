@@ -54,9 +54,9 @@ for y in year.years():
         d += timedelta(days=1)
 
 # ---- kept days ----
-# Hiring locals reading Mosam's own portfolio (4 Dec, PLAN.md): verdicts about his job hunt, so he decides whether
-# the site shows them. Held back from the days and the report alike.
-HELD_BACK = {"2026-12-04_035259", "2026-12-04_041246"}
+# Days held back from the days and the report alike, until Mosam says they can be shown. Empty since 10 Dec: he let the
+# two 4 Dec days of hiring locals reading his own portfolio go on the site.
+HELD_BACK = set()
 days, logs, shot_count = [], {}, 0
 for meta in records.days(RUNS, limit=200):
     if meta.get("ref") not in public_refs:
