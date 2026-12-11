@@ -9,6 +9,9 @@ OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 MODEL = os.environ.get("LOCALS_MODEL", "qwen3:4b-instruct")
 THINK = os.environ.get("LOCALS_THINK") == "1"  # models that reason before answering are far slower; off unless asked for
 STAGES = int(os.environ.get("LOCALS_STAGES", "2"))  # first what they notice, then what they do with it; 1: the whole screen at once
+# One context size for every call of a day. Ollama reloads the whole model when it changes, and steps at 4096 with the
+# take at 6144 reloaded it twice per local (38 reloads in 18 minutes, 11 Dec). 6144 is what the take needs.
+NUM_CTX = 6144
 
 DECISION = {
     "type": "object",
@@ -192,7 +195,7 @@ def decide(system, user, seed):
     return chat(system, user, DECISION, seed)
 
 
-def chat(system, user, schema, seed, num_ctx=4096, temperature=0.5, num_predict=1500, default=None, model=None):
+def chat(system, user, schema, seed, num_ctx=NUM_CTX, temperature=0.5, num_predict=1500, default=None, model=None):
     """One reply from the model, shaped by a JSON schema. Reading and judging use temperature 0; acting out a person does not.
     default: what to return when even the retry cannot be read, instead of failing the whole run.
     model: another model than the town's, by name (the hiring panel's judge)."""

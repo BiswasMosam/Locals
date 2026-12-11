@@ -390,7 +390,7 @@ def take(local, task, out, say, observed, downloads, inputs, seed, today=""):
     ev = evidence(local, task, out, observed, downloads, inputs, lens)
     ending = next((e["kind"] for e in reversed(read_jsonl(out / "feed.jsonl")) if e.get("kind") in ENDINGS), None)
     system, user = prompt(local, task, lens, ev, refs, today, ending)
-    reply = mind.chat(system, user, TAKE, seed, num_ctx=6144)
+    reply = mind.chat(system, user, TAKE, seed, num_ctx=mind.NUM_CTX)
     data_sent = bool(observed.get("uploads")) if observed.get("platform") == "web" and task.files else None
     kinds = lens.get("evidence", "SRWM")
     remarks, dropped = check(reply, ev, refs, data_sent, kinds)
@@ -399,7 +399,7 @@ def take(local, task, out, say, observed, downloads, inputs, seed, today=""):
         # One chance to fix what the checks dropped, told why; a checker that only says no wastes a fixable remark.
         told = "\n".join(f'- "{d["remark"]}" was dropped because it {d["why"]}.' for d in dropped)
         again = mind.chat(system, f"{user}\n\nThe checks dropped some of your remarks:\n{told}\n"
-                          "Give your remarks again, keeping to the rules, or leave out the ones you cannot fix.", TAKE, seed + 1, num_ctx=6144)
+                          "Give your remarks again, keeping to the rules, or leave out the ones you cannot fix.", TAKE, seed + 1, num_ctx=mind.NUM_CTX)
         more, dropped_again = check(again, ev, refs, data_sent, kinds)
         have = {frozenset(r["about"]) for r in remarks}
         remarks += [r for r in more if frozenset(r["about"]) not in have][:3 - len(remarks)]
