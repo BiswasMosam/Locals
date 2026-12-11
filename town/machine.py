@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import warnings
+from pathlib import Path
 
 from .mind import MODEL, OLLAMA
 from .people import ROOT
@@ -74,16 +76,35 @@ def android():
         return {"adb": False, "devices": []}
 
 
-def pace():
-    """Seconds per step and steps per task, measured from earlier days on this machine."""
+def pace(runs=None):
+    """Seconds per step and steps per task, measured from earlier days on this machine.
+
+    A day cut off by a crash or a power cut can leave a feed whose tail is NUL bytes or half a line. Such a line is
+    skipped with a warning, so one broken day cannot stop the Set up page from opening.
+    """
     secs, lengths = [], []
-    for feed in (ROOT / "runs").glob("*/*/feed.jsonl"):
-        steps = 0
-        for line in feed.open(encoding="utf-8"):
-            entry = json.loads(line)
+    for feed in Path(runs or ROOT / "runs").glob("*/*/feed.jsonl"):
+        steps, bad = 0, 0
+        try:
+            lines = feed.read_bytes().splitlines()
+        except OSError as e:
+            warnings.warn(f"pace: could not read {feed}: {e}", RuntimeWarning, stacklevel=2)
+            continue
+        for line in lines:
+            if not line.strip():
+                continue
+            try:
+                entry = json.loads(line.decode("utf-8"))
+            except ValueError:
+                entry = None
+            if not isinstance(entry, dict):
+                bad += 1
+                continue
             if entry.get("type") == "step":
                 steps += 1
                 secs.append(entry.get("secs") or 0)
+        if bad:
+            warnings.warn(f"pace: skipped {bad} unreadable line{'s' if bad > 1 else ''} in {feed}", RuntimeWarning, stacklevel=2)
         if steps:
             lengths.append(steps)
     return {"secs_per_step": round(sum(secs) / len(secs), 1) if secs else 6.0,
