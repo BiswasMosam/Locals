@@ -158,7 +158,7 @@ Added 4 Dec at his call ("start now, beside the bench"), after the portfolio run
 **P5 · beside week 2 · The tests** [x] (done 9 Dec: fails tests 1 and 3, so no verdict)
 - Run tests 1 to 5 of `study/panel.md` section 5. Report each against its prediction, failures as plainly as passes. The panel shows a verdict only if tests 1 to 3 pass.
 
-**P6 · after P5 · The answer** [ ]
+**P6 · after P5 · The answer** [x] (done 16 Dec: counts only, no verdict)
 - His site through the panel against the twenty: per criterion "ahead of N, behind N, unsure on N", with the evidence. Then, if it passed, a Panel page in the window.
 
 ---

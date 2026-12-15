@@ -154,6 +154,20 @@ The scale the judge is given: 1 almost nothing, 2 thin, 3 what a typical junior 
 
 **What this means for P6.** The candidate against the twenty can still be asked, and its answers kept, but by section 5 they are not shown as a verdict. What the panel can show today is what it measured, by code, with no model: per criterion, the facts, and counts against the twenty (repositories of their own, months with commits, test files, CI runs that passed, demos that answer, merged pull requests elsewhere). A judge that passes would need, at the least, less weight on position than a prompt can give: the next things to try are scoring each portfolio alone against a written rubric with anchors per mark, or a larger model when one fits. Neither is tried here, so neither changes this result.
 
+**P6, the candidate against the twenty (16 December 2026).** `town/standing.py`, `python -m town panel <evidence.json> --standing`: seven counts read from the facts by code, no model, and for each how many of the twenty have more, fewer or the same. Tests and CI count only in repositories the candidate committed to, as the judge reads them. His site as collected on 7 December (`runs/panel/2026-12-07/`):
+
+| | Counted | His | More than | Fewer than | Same as | Their median |
+| --- | --- | --- | --- | --- | --- | --- |
+| C4 | repositories of their own, linked from the site | 9 | 17 | 3 | 0 | 2.5 |
+| C3 | his commits in the linked repositories that are not forks | 90 | 9 | 11 | 0 | 123 |
+| C3 | different months with a commit | 9 | 11 | 7 | 2 | 6.5 |
+| C2 | test files, in repositories he committed to | 30 | 16 | 4 | 0 | 0 |
+| C2 | repositories whose last CI run passed | 4 | 19 | 1 | 0 | 0 |
+| C2 | live demos that answer | 2 | 8 | 9 | 3 | 2 |
+| C6 | pull requests merged into other people's repositories | 1 | 10 | 10 | 0 | 1 |
+
+Read as counts, not marks: more test files is not better work. Two things the table shows plainly: his commits are few for the work (he commits in large pieces, and the five team projects his site links credit him with none, section 6, P2), and most of the twenty have no tests and no CI at all. No verdict is shown and no Panel page is added to the window: section 5 allows one only if tests 1 to 3 pass.
+
 ---
 
 ## Sources

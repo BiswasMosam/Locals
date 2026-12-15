@@ -185,5 +185,40 @@ class Cache(unittest.TestCase):
             self.assertEqual(net.calls, 1)
 
 
+class StandingTests(unittest.TestCase):
+    """P6: counts against the twenty, by code (town/standing.py)."""
+
+    def test_counts_from_the_collected_fixture(self):
+        from town import standing
+        ev, _ = collect()
+        got = standing.measures(ev)
+        owned = next(f for f in ev["facts"] if f["id"] == "github:owned")
+        self.assertEqual(got["own"], len(owned["owned"]))
+        self.assertEqual(set(got), {k for k, _, _ in standing.MEASURES})
+        self.assertTrue(all(isinstance(v, int) and v >= 0 for v in got.values()))
+
+    def test_tests_and_ci_count_only_where_the_candidate_committed(self):
+        from town import standing
+        fact = lambda fid, **kw: {"id": fid, "criteria": [], "text": "", "source": "", **kw}
+        ev = {"facts": [
+            fact("repo:me/a:ownership", mine=3), fact("repo:me/a:tests", count=4), fact("repo:me/a:ci", conclusion="success"),
+            fact("repo:them/b:ownership", mine=0), fact("repo:them/b:tests", count=50),
+            fact("repo:them/b:ci", conclusion="success"),
+            fact("github:owned", owned=["me/a"]), fact("github:commits", months={"2026-11": 2, "2026-12": 1}),
+            fact("demo:https://a.example/", answers=True), fact("demo:https://b.example/", answers=False),
+            fact("pr:x/y/pull/1")]}
+        self.assertEqual(standing.measures(ev), {"own": 1, "commits": 3, "months": 2, "tests": 4, "ci": 1, "demos": 1,
+                                                 "prs": 1})
+
+    def test_more_fewer_and_the_same(self):
+        from town import standing
+        empty = {"facts": []}
+        one = {"facts": [{"id": "pr:x/y/pull/1"}]}
+        rows = {r["key"]: r for r in standing.against(one, [empty, empty, one])}
+        self.assertEqual((rows["prs"]["fewer"], rows["prs"]["more"], rows["prs"]["same"]), (2, 0, 1))
+        self.assertEqual(rows["prs"]["median"], 0)
+        self.assertIn("no verdict", standing.table(list(rows.values())))
+
+
 if __name__ == "__main__":
     unittest.main()

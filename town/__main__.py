@@ -89,6 +89,8 @@ def main():
                     "stopped run carries on")
     pn.add_argument("--model", help="the judge's model for --tests (test 5: qwen3:4b-instruct); default qwen3:8b")
     pn.add_argument("--score", action="store_true", help="with --tests: only print the saved results")
+    pn.add_argument("--standing", action="store_true", help="counts against the twenty reference portfolios, by code, "
+                    "no model and no verdict (study/panel.md section 6, P6)")
     cal = sub.add_parser("calibrate", help="turn watched runs into a local's limits")
     cal.add_argument("local", help="local id, for example prakash")
     cal.add_argument("--apply", action="store_true", help="write the measured numbers into the local's file")
@@ -278,6 +280,13 @@ def main():
         here = lambda p: p.resolve().relative_to(ROOT) if p.resolve().is_relative_to(ROOT) else p.resolve()
         print(f"Evidence: {here(path)}")
         if args.collect_only:
+            return
+        if args.standing:
+            from . import standing
+            others = standing.reference()
+            if not others:
+                raise SystemExit("No reference set in runs/panel/reference/: run panel --draw first (it needs a token)")
+            print(standing.table(standing.against(json.loads(path.read_text(encoding="utf-8")), others)))
             return
         if args.against:
             ev = json.loads(path.read_text(encoding="utf-8"))
