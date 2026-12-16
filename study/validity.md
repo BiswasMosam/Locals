@@ -274,6 +274,8 @@ Day 11 of the plan, 16 December. The build half run again as on day 4: the same 
 
 **The two date experiments, seen** (`runs/bench/check-seen-dates-2026-12`, the same 36 locals and seeds, 280 of 288 runs; not resumed, since a seen run is never scored in place of the held-out half). `date-format`: no difference again (0% and 0% of 53 and 80 dates), where people differ by +22. `date-calendar`: **still no data**. The 9 December fix reads a drop-down closed, and on the scratch page that was enough, but on the bench's own page most locals still do not take the three drop-downs for a place to enter a date: in 53 of 72 runs no option was ever chosen, 338 steps were "stuck", and the reasons say there is "no text box to type into". 46 of the 54 dates sent were the page's default, 01.01.1900. On the calendar page 74% never opened the calendar (people 28%). Not fixed here: it is found on a seen run, and the held-out score stays as run.
 
+**The plan these checks followed**, `PLAN.md` (4 to 16 December 2026: sections 6 to 10 here, `study/replications.md`, `study/panel.md`), was deleted when it ended; it is in git at 8b9c07c, the commit before. Left open from it: a fourth arm, the person with no limits in one stage, to tell the person and the two stages apart (section 6); locals that take a drop-down for a place to enter a date (above); a judge that passes the panel's own tests (`study/panel.md` section 6); and writing the paper.
+
 
 ## Sources
 

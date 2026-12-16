@@ -18,32 +18,6 @@
 
 <br>
 
-## The weeks ahead
-
-> [!NOTE]
-> Temporary. Until 16 December the town is being checked against real people: published usability experiments, where one version of a design was measurably worse for people, are rebuilt as two pages, and the locals go through both. Where they do not stumble where people did, the town gets fixed. This section goes on 16 December. The full plan is [PLAN.md](PLAN.md).
-
-### Week 1 · Sat 5 to Sun 6 Dec
-- [x] Choose eight published experiments and write down what people did and what the town should do, before any run ([the eight](study/replications.md))
-- [x] Build each as two small pages, A and B, with only the one thing changed ([the bench](bench/README.md))
-
-### Week 2 · Mon 7 to Sun 13 Dec
-- [x] A bench that sends the locals through every pair and scores it ([how to run it](bench/README.md#running-it))
-- [x] Full runs: as themselves, with no human limits, and with no person at all ([what they showed](study/validity.md#6-the-benchs-build-half-where-the-town-stumbles-and-why))
-- [x] Four experiments kept back and run once at the end, never tuned against ([what they showed](study/validity.md#7-the-benchs-held-out-half-run-once))
-- [x] The result in the window: how often the town goes the way people do (4 of 8, on the Report page)
-- [x] Fix what the bench found: missed taps on small targets now follow the published curve ([the check](study/validity.md#8-fixing-what-the-build-half-found-small-targets))
-
-### Beside it: a hiring panel
-- [x] Write down what employers really check in a candidate's work, from published studies, and how we will know the panel can be trusted ([the study](study/panel.md))
-- [x] Read a candidate's site, résumé and code by code, and judge the work criterion by criterion
-- [ ] Compare it with twenty other junior portfolios, and show a verdict only if the panel passes its own tests
-
-### Week 3 · Mon 14 to Wed 16 Dec
-- [ ] Locals less alike, the way people differ
-- [ ] Rerun, and say plainly what moved
-- [ ] Clear this section away
-
 ## The town
 
 <p align="center">
