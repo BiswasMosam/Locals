@@ -258,6 +258,23 @@ Android in the Wild was not run again: its screens hold nothing a local has fill
 
 **Less alike and the bench no worse, so by the rule set before the run it is kept: on by default since 16 December** (`LOCALS_STYLES=0` runs the town as before). Said plainly, it is a tie, not a gain: the same count from a different three. `hint-inside` crossed into "agrees" and `rules-first` fell out of "same way", both by an interval's edge; the button the first try hid is found again, but `rules-first` still comes out smaller than people's +45, as it did before any style (section 6). Locals give up more often with it (95 against 75 runs), which no experiment here compares with people. The day 11 rerun of the build half runs with it on (`runs/bench/rerun-2026-12`); a few minutes of a rerun started with it off before this was read are kept apart in `runs/bench/check-rerun-styles-off-stopped` and count for nothing.
 
+## 10. The build half again, with days 9 and 10 in
+
+Day 11 of the plan, 16 December. The build half run again as on day 4: the same 36 locals, seeds 7 and 8, as themselves, now with slips by the measured curve (section 8) and the two looking styles (section 9). `runs/bench/rerun-2026-12`: 576 runs, one resume as always, **8 lost** to the schema runaway.
+
+| | Day 4, before (section 6) | Day 11, after | People |
+|---|---|---|---|
+| `hint-inside` | agrees (+2.9, 95% +0.0 to +6.7) | **undecided** (-3.0, -10.5 to +2.2) | +3.4 |
+| `nav-phone` | same way, far bigger (+69.4) | same way, still bigger (**+52.8**, +40.3 to +65.3) | +29.0 |
+| `rules-first` | same way, smaller (+19.4) | same way, closer (**+27.8**, +12.5 to +43.1) | +44.6 |
+| `tap-size` | no difference (+3.5) | **same way, about as much** (+24.6, +17.0 to +32.3) | +27.1 |
+| **Goes the way people do** | 3 of 4 | **3 of 4** | |
+
+**What moved, said plainly.** The count did not: 3 of 4 before and after, a different three. `tap-size` came in, as the day 9 check said it would; it comes from the same study as the slip curve, so it checks the wiring, not the model (section 8). `hint-inside` went out: its difference is about as small as people's, but now on the other side of zero, and many runs still end in a wrong DONE (33 and 25 of 72). `nav-phone` and `rules-first` both moved toward people, `nav-phone` by 17 points and `rules-first` by 8, without anything aimed at them. With the held-out half unchanged, **the Report page still says 4 of 8**, now read from this folder.
+
+**The two date experiments, seen** (`runs/bench/check-seen-dates-2026-12`, the same 36 locals and seeds, 280 of 288 runs; not resumed, since a seen run is never scored in place of the held-out half). `date-format`: no difference again (0% and 0% of 53 and 80 dates), where people differ by +22. `date-calendar`: **still no data**. The 9 December fix reads a drop-down closed, and on the scratch page that was enough, but on the bench's own page most locals still do not take the three drop-downs for a place to enter a date: in 53 of 72 runs no option was ever chosen, 338 steps were "stuck", and the reasons say there is "no text box to type into". 46 of the 54 dates sent were the page's default, 01.01.1900. On the calendar page 74% never opened the calendar (people 28%). Not fixed here: it is found on a seen run, and the held-out score stays as run.
+
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)

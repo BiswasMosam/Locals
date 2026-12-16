@@ -56,7 +56,8 @@ for y in year.years():
 # ---- kept days ----
 # Days held back from the days and the report alike, until Mosam says they can be shown. Empty since 10 Dec: he let the
 # two 4 Dec days of hiring locals reading his own portfolio go on the site.
-HELD_BACK = set()
+# One-local PixelShift checks from 11 and 15 Dec (Rohit alone), not days of the town: out until Mosam says.
+HELD_BACK = {"2026-12-11_232026", "2026-12-11_232238", "2026-12-15_233712", "2026-12-15_234553"}
 days, logs, shot_count = [], {}, 0
 for meta in records.days(RUNS, limit=200):
     if meta.get("ref") not in public_refs:

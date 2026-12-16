@@ -364,8 +364,12 @@ NAMES = {  # study/replications.md section 3, in a few words
 # What is known about a kept run that its own numbers cannot show, said beside its score. The score stands as run.
 KNOWN = {
     ("heldout-2026-12", "date-calendar"): "Until 9 Dec the driver read a drop-down by every option in it, so no date "
-                                          "was picked from the calendar. Fixed; rerun apart, as seen.",
-    ("heldout-2026-12", "date-format"): "Its drop-down dates were read the same broken way. Rerun apart, as seen.",
+                                          "was picked from the calendar. Rerun apart on 16 Dec, as seen: still no data, "
+                                          "most locals do not take the drop-downs for a place to enter a date.",
+    ("heldout-2026-12", "date-format"): "Its drop-down dates were read the same broken way. Rerun apart on 16 Dec, as "
+                                        "seen: still no difference.",
+    ("rerun-2026-12", "tap-size"): "Since 9 Dec a small target slips by the measured curve from this experiment's own "
+                                   "study, so here it checks the wiring, not the model.",
     ("full-2026-12", "tap-size"): "Run before 9 Dec, when a small target slipped too little. Since then slips follow "
                                   "the measured curve: on the same locals +21, about as much as people.",
 }
