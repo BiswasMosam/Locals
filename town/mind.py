@@ -94,7 +94,7 @@ def notice(system, seen, local, seed, wider=False):
 # Eye tracking finds two ways of choosing among links (study/validity.md section 9, off by default): economic people act on the first
 # thing that looks right, top of the screen first; exhaustive people look over most of it, then choose. A local's style
 # comes from how their profile says they read: one or two seconds a label is economic [G].
-STYLES = os.environ.get("LOCALS_STYLES", "0") == "1"  # off: it made the bench worse (validity.md section 9)
+STYLES = os.environ.get("LOCALS_STYLES", "1") == "1"  # on since 16 Dec: less alike, bench not worse (validity.md section 9)
 ECONOMIC_GLANCE = 2.0  # seconds a label, at most [G]
 ECONOMIC_KEEP = 2      # the first things in screen order that look right, that an economic person chooses between [G]
 
@@ -108,11 +108,13 @@ def style(local):
 
 def first_that_fit(noticed, screen, local):
     """What they choose between: everything they noticed, or for an economic person the first ECONOMIC_KEEP of it
-    in the order a screen is read, top to bottom, then left to right."""
+    in the order a screen is read, top to bottom, then left to right. What they have already filled in or ticked comes
+    last: their eyes move on down the form (the first try kept filled boxes on top, section 9)."""
     if style(local) != "economic" or len(noticed) <= ECONOMIC_KEEP:
         return noticed
-    where = {i["id"]: (i["y"], i["x"]) for i in screen["items"] if "y" in i}
-    ordered = sorted(noticed, key=lambda x: where.get(x, (float("inf"), 0)))
+    filled = lambda i: bool(i.get("checked") or (i.get("role") == "text box" and i.get("value")))
+    where = {i["id"]: (filled(i), i["y"], i["x"]) for i in screen["items"] if "y" in i}
+    ordered = sorted(noticed, key=lambda x: where.get(x, (True, float("inf"), 0)))
     return ordered[:ECONOMIC_KEEP]
 
 

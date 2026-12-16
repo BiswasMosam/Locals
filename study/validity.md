@@ -241,6 +241,23 @@ Folders: `runs/aitw/2026-12-10_214401` (on) and `2026-12-10_220856` (off); `runs
 
 **Less alike, but the bench got worse, so it is off.** The locals did differ more, by 5 to 8 points. But on `rules-first` 37 of 72 runs never pressed Create account with the style on, against 4 of 72 with it off. The form's button is at the bottom, and the two things an economic local could choose between were always the top two, filled or not: having typed their name and email, they were still offered their name and email, and the button below never came into reach until they gave up. A person who decides on less information still moves down the form as they fill it. That is the rule as built, not the study. With the bench worse, the plan's rule applies: `LOCALS_STYLES` is off by default, and the town runs as before.
 
+**Second try, 11 to 16 December: what they have filled goes last.** The fix follows the cause above: an economic local still takes the first two things they noticed top down, but a box they have filled or ticked goes to the end of the order, so their eyes move on down the form (`first_that_fit`). Measured on the same 36 locals and seed 7 (`runs/bench/day10-styles-on2`, stopped once by the machine and resumed; none lost to the runaway).
+
+| Build half, seed 7 | Style off | First try | Second try |
+|---|---|---|---|
+| `rules-first`: runs that never pressed Create account | 4 of 72 | 37 of 72 | **4 of 72** |
+| two runs of a page end the same way | 44% | 39% | **39%** |
+| runs that gave up | 75 of 282 | 119 of 284 | 95 of 288 |
+| `hint-inside` | undecided (+5.0) | undecided | **agrees (+3.3)** |
+| `nav-phone` | same way (+67) | same way (+75) | same way (+69) |
+| `rules-first` | same way (+22, 95% +3 to +42) | no difference (+8) | **no difference (+17, 95% -6 to +39)** |
+| `tap-size` | same way, about as much (+20) | same way, about as much (+20) | same way, about as much (+19) |
+| **Goes the way people do** | **3 of 4** | 2 of 4 | **3 of 4** |
+
+Android in the Wild was not run again: its screens hold nothing a local has filled, so the change does not reach it, and the first try's 48% to 40% stands.
+
+**Less alike and the bench no worse, so by the rule set before the run it is kept: on by default since 16 December** (`LOCALS_STYLES=0` runs the town as before). Said plainly, it is a tie, not a gain: the same count from a different three. `hint-inside` crossed into "agrees" and `rules-first` fell out of "same way", both by an interval's edge; the button the first try hid is found again, but `rules-first` still comes out smaller than people's +45, as it did before any style (section 6). Locals give up more often with it (95 against 75 runs), which no experiment here compares with people. The day 11 rerun of the build half runs with it on (`runs/bench/rerun-2026-12`); a few minutes of a rerun started with it off before this was read are kept apart in `runs/bench/check-rerun-styles-off-stopped` and count for nothing.
+
 ## Sources
 
 1. Sauro, *What Is A Good Task-Completion Rate?* [MeasuringU](https://measuringu.com/task-completion/)

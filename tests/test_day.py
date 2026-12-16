@@ -175,7 +175,7 @@ class RunTests(unittest.TestCase):
         self.assertIsNotNone(day.misuse("tap", "", "B", screen, noticed=["A"]))
         self.assertIsNone(day.misuse("tap", "", "A", screen, noticed=["A"]))
 
-    @mock.patch.object(day.mind, "STYLES", True)  # off by default since 11 Dec (study/validity.md section 9)
+    @mock.patch.object(day.mind, "STYLES", True)
     def test_an_economic_local_chooses_among_the_first_things_down_the_screen(self):
         screen = {"items": [item("A", "Home", 40), item("B", "Help", 200), item("C", "Save", 300), item("D", "Menu", 20)]}
         economic, exhaustive = self.local("sunil"), self.local("neha")
@@ -186,9 +186,24 @@ class RunTests(unittest.TestCase):
         with mock.patch.object(day.mind, "STYLES", False):
             self.assertEqual(day.mind.style(economic), "exhaustive")
 
-    def test_styles_are_off_unless_asked_for(self):
-        self.assertFalse(day.mind.STYLES)
-        self.assertEqual(day.mind.style(self.local("sunil")), "exhaustive")
+    @mock.patch.object(day.mind, "STYLES", True)
+    def test_an_economic_local_moves_on_from_what_they_have_filled(self):
+        name, email, button = item("A", "", 40), item("B", "", 100), item("C", "Create account", 300)
+        for box in (name, email):
+            box.update(role="text box", value="Sunil")
+        self.assertEqual(day.mind.first_that_fit(["A", "B", "C"], {"items": [name, email, button]}, self.local("sunil")), ["C", "A"])
+
+    def test_styles_are_on_unless_turned_off(self):
+        # on by default since 16 Dec (study/validity.md section 9); LOCALS_STYLES=0 runs the town as before
+        import importlib, os
+        try:
+            for value, want in ((None, True), ("0", False), ("1", True)):
+                with mock.patch.dict(os.environ, {} if value is None else {"LOCALS_STYLES": value}):
+                    if value is None:
+                        os.environ.pop("LOCALS_STYLES", None)
+                    self.assertEqual(importlib.reload(day.mind).STYLES, want)
+        finally:
+            importlib.reload(day.mind)
 
     @mock.patch.object(day.mind, "STYLES", True)
     def test_an_economic_local_takes_everything_in_when_looking_around(self):
