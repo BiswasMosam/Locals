@@ -1,0 +1,33 @@
+app = "Bench: search results grouped by category against one list"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.2.
+# A: twenty results under five category names, two of each shown. B: the same twenty in one ranked list, ten shown.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "grouped-results"
+half = "second eight"
+turns = [
+  "\"jaguar\". You want to know what a wild jaguar eats.",
+  "\"mercury\". You want to know how long a day on the planet Mercury is.",
+  "\"python\". You want to know how to feed a pet python.",
+  "\"apollo\". You want to see the seating plan of the Apollo theatre.",
+]
+
+[[task]]
+id = "a"
+url = "grouped-results/a.html"
+story = """
+You searched the web for {turn}
+Open the page that tells you.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "grouped-results/b.html"
+story = """
+You searched the web for {turn}
+Open the page that tells you.
+"""
+done = { page_text = "You can stop here" }

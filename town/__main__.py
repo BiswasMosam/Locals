@@ -70,11 +70,12 @@ def main():
     wild.add_argument("--show", help="print the summary of a past score, by its folder in runs/aitw/")
     bn = sub.add_parser("bench", help="send locals through published usability experiments, both versions, and score the town against people")
     bn.add_argument("experiments", nargs="*", help="experiment names (default: the half chosen with --half)")
-    bn.add_argument("--half", choices=["build", "held-out"], default="build", help="which half of study/replications.md (default build)")
+    bn.add_argument("--half", choices=["build", "held-out", "second"], default="build",
+                    help="which half of study/replications.md (default build), or the second eight of study/replications-2.md")
     bn.add_argument("--locals", nargs="+", help="local ids (default: --per-family drawn from every job family)")
     bn.add_argument("--per-family", type=int, default=1, help="locals drawn from each job family (default 1)")
     bn.add_argument("--seeds", type=int, default=1, help="seeds per local (default 1)")
-    bn.add_argument("--arm", choices=["themselves", "no-limits", "no-person"], default="themselves")
+    bn.add_argument("--arm", choices=["themselves", "no-limits", "no-person", "one-stage"], default="themselves")
     bn.add_argument("--name", help="the folder in runs/bench/ (default today's date); the same name resumes it")
     bn.add_argument("--order-seed", type=int, default=0, help="seed for the shuffled order and the draw of locals")
     bn.add_argument("--score", action="store_true", help="only print the tables, one per arm in the folder, read from the run folders")
@@ -237,12 +238,13 @@ def main():
                 print(bench.table(bench.score(f), f.name) + "\n")
             return
         halves = bench.cards()
-        half = args.half.replace("-", " ")
+        half = {"build": "build", "held-out": "held out", "second": bench.SECOND}[args.half]
         chosen = args.experiments or [e for e, h in halves.items() if h == half]
         if unknown := [e for e in chosen if e not in halves]:
             raise SystemExit(f"No bench experiment called {', '.join(unknown)}. There are: {', '.join(halves)}")
-        if any(halves[e] == "held out" for e in chosen) and args.half != "held-out":
-            raise SystemExit("Held-out experiments are run once, on day 7 (PLAN.md). Ask for them with --half held-out.")
+        for kept, flag in (("held out", "held-out"), (bench.SECOND, "second")):
+            if any(halves[e] == kept for e in chosen) and args.half != flag:
+                raise SystemExit(f"These experiments are held out and run once. Ask for them with --half {flag}.")
         who = [people.load(i) for i in args.locals] if args.locals else bench.draw(args.per_family, args.order_seed)
         print(f"{len(chosen)} experiments × 2 versions × {len(who)} locals × {args.seeds} seed(s): {', '.join(l.id for l in who)}")
         try:

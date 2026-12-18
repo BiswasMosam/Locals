@@ -1,0 +1,20 @@
+/* Shared by the second eight (study/replications-2.md), on top of bench.css. */
+.answers { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px 16px; background: #f4f4f4; border-top: 1px solid #8a8a8a; }
+.has-answers main { padding-bottom: 96px; }
+.plain, .choice { background: #fff; color: #0b57d0; }
+.row { display: flex; gap: 12px; margin-top: 24px; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 16px 0; }
+.choice { min-width: 280px; text-align: left; border-color: #8a8a8a; color: #1d1d1f; }
+.choice.active { background: #0b57d0; color: #fff; border-color: #0b57d0; }
+.small { font-size: 14px; color: #555; }
+.use { display: flex; align-items: center; gap: 16px; margin: 10px 0; }
+.use label { width: 180px; margin: 0; }
+.use input.percent { width: 110px; }
+.total { font-weight: bold; margin: 16px 0 0 196px; }
+/* 20 lines in view, as in the study of whole-tree. */
+.tree { gap: 11px; } .tree .active { font-weight: bold; }
+.level1 { margin-left: 28px; } .level2 { margin-left: 56px; } .level3 { margin-left: 84px; }
+.result { margin: 20px 0; } .result p { margin: 0; } .more { display: inline-block; margin: 4px 0; }
+/* Columns of reading width, so a screen never holds more lines than the engine tells a local about (12). */
+.reading { font-size: 18px; line-height: 1.6; } .reading main { max-width: 560px; }
+.policy main { max-width: 620px; }

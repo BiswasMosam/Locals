@@ -1,0 +1,33 @@
+app = "Bench: one menu level at a time against the whole tree in view"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.8.
+# A: each choice opens a page with only the next level, and a trail back. B: one page where each choice opens its next level in place.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "whole-tree"
+half = "second eight"
+turns = [
+  "Plastics foam products",
+  "Knit outerwear mills",
+  "Softwood veneer and plywood",
+  "Electronic computers",
+]
+
+[[task]]
+id = "a"
+url = "whole-tree/a.html"
+story = """
+This site lists industries, group inside group, and says how many people work in each.
+Find the industry called "{turn}" and see how many people work in it.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "whole-tree/b.html"
+story = """
+This site lists industries, group inside group, and says how many people work in each.
+Find the industry called "{turn}" and see how many people work in it.
+"""
+done = { page_text = "You can stop here" }

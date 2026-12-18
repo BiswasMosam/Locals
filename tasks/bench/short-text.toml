@@ -1,0 +1,33 @@
+app = "Bench: a page at half the words against the full page"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.5.
+# A: a travel page cut to about half the words. B: the full page, same facts in the same order.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "short-text"
+half = "second eight"
+turns = [
+  "how many steps lead up to the Point Sorrel lighthouse",
+  "which day is market day in Old Denby",
+  "how long the ferry to Marrow Island takes",
+  "how deep Lake Osmere is",
+]
+
+[[task]]
+id = "a"
+url = "short-text/a.html"
+story = """
+Kelara is a place you may visit on holiday, and this is its travel page.
+You want to know {turn}. Find it on the page and choose the answer at the bottom.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "short-text/b.html"
+story = """
+Kelara is a place you may visit on holiday, and this is its travel page.
+You want to know {turn}. Find it on the page and choose the answer at the bottom.
+"""
+done = { page_text = "You can stop here" }

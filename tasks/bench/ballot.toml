@@ -1,0 +1,33 @@
+app = "Bench: a fixed ballot against picking races from a main page"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.1.
+# A: one contest a screen, Next, a review, then Record vote. B: a main page listing the contests; Record vote can be reached at any time.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "ballot"
+half = "second eight"
+turns = [
+  "Farid Khan as Treasurer and Lata More as Secretary",
+  "Joseph Dias as Treasurer and Anil Shah as Secretary",
+  "Meena Rao as Treasurer and Peter Gomes as Secretary",
+  "Farid Khan as Treasurer and Anil Shah as Secretary",
+]
+
+[[task]]
+id = "a"
+url = "ballot/a.html"
+story = """
+Your housing society is choosing its committee today, on this page.
+You have decided to vote for {turn}. Vote for both and record your vote.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "ballot/b.html"
+story = """
+Your housing society is choosing its committee today, on this page.
+You have decided to vote for {turn}. Vote for both and record your vote.
+"""
+done = { page_text = "You can stop here" }

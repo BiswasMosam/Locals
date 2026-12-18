@@ -1,0 +1,26 @@
+app = "Bench: a warning that stops you against one that does not"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.3.
+# A: the link opens a full page warning: leave, or continue. B: the link opens the sign-in page with the same words in a small note.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "warning-stop"
+half = "second eight"
+
+[[task]]
+id = "a"
+url = "warning-stop/a.html"
+story = """
+You ordered a lamp from Brightcart, an online shop, last week. A message about the order is open in front of you.
+Check it and make sure your order goes through. Your Brightcart email is bluelamp@example.com and your password is garden2024.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "warning-stop/b.html"
+story = """
+You ordered a lamp from Brightcart, an online shop, last week. A message about the order is open in front of you.
+Check it and make sure your order goes through. Your Brightcart email is bluelamp@example.com and your password is garden2024.
+"""
+done = { page_text = "You can stop here" }

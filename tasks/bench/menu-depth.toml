@@ -1,0 +1,33 @@
+app = "Bench: two wide menu levels against four narrow ones"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.6.
+# A: sixteen products behind two levels of four links. B: the same sixteen behind four levels of two.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "menu-depth"
+half = "second eight"
+turns = [
+  "Hollen",
+  "Mirado",
+  "Arvido",
+  "Selkin",
+]
+
+[[task]]
+id = "a"
+url = "menu-depth/a.html"
+story = """
+Kontor is an online shop that has its own odd names for everything it sells.
+Find the product called {turn} and see its price.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "menu-depth/b.html"
+story = """
+Kontor is an online shop that has its own odd names for everything it sells.
+Find the product called {turn} and see its price.
+"""
+done = { page_text = "You can stop here" }

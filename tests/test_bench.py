@@ -13,7 +13,8 @@ from town.people import ROOT
 
 STUDY = (ROOT / "study" / "replications.md").read_text(encoding="utf-8")
 EXPERIMENTS = re.findall(r"^### 3\.\d+ `([a-z-]+)`", STUDY, re.M)
-CARDS = sorted(p.stem for p in (ROOT / "tasks" / "bench").glob("*.toml"))
+SECOND = re.findall(r"^### 3\.\d+ `([a-z-]+)`", (ROOT / "study" / "replications-2.md").read_text(encoding="utf-8"), re.M)
+CARDS = sorted(p.stem for p in (ROOT / "tasks" / "bench").glob("*.toml") if p.stem not in SECOND)  # SECOND: test_bench_second.py
 
 
 def split():

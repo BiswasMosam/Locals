@@ -1,0 +1,33 @@
+app = "Bench: a full policy against a summary that links to it"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.7.
+# A: the full privacy policy on one page. B: a one-screen summary with a link to the same full policy.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+# {turn} is filled in by town/bench.py from the run's start, the same turn the page reads from ?from=.
+device = "laptop"
+serve = "bench"
+experiment = "layered"
+half = "second eight"
+turns = [
+  "how long Larkway keeps your address after you close your account",
+  "which company Larkway gives your address to for deliveries",
+  "how to ask Larkway for a copy of your data",
+  "how old you must be to open an account with Larkway",
+]
+
+[[task]]
+id = "a"
+url = "layered/a.html"
+story = """
+Larkway is an online shop, and this page says what it does with people's details.
+You want to know {turn}. Find out, and choose the answer at the bottom.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "layered/b.html"
+story = """
+Larkway is an online shop, and this page says what it does with people's details.
+You want to know {turn}. Find out, and choose the answer at the bottom.
+"""
+done = { page_text = "You can stop here" }

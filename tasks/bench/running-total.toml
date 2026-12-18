@@ -1,0 +1,26 @@
+app = "Bench: a running total against none"
+# One of the second eight published experiments rebuilt for the bench: study/replications-2.md section 3.4.
+# A: five boxes for percentages and a Total line that adds up as you type. B: the same boxes without the Total line.
+# Both versions have the same story and the same check; only the one thing the study changed differs.
+device = "laptop"
+serve = "bench"
+experiment = "running-total"
+half = "second eight"
+
+[[task]]
+id = "a"
+url = "running-total/a.html"
+story = """
+An online survey asks how your own time online splits between five uses, in percent.
+Fill in all five for yourself so that they add up to 100, and send your answers.
+"""
+done = { page_text = "You can stop here" }
+
+[[task]]
+id = "b"
+url = "running-total/b.html"
+story = """
+An online survey asks how your own time online splits between five uses, in percent.
+Fill in all five for yourself so that they add up to 100, and send your answers.
+"""
+done = { page_text = "You can stop here" }

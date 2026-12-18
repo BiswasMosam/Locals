@@ -1,18 +1,23 @@
 """The bench: published usability experiments rebuilt as page pairs, run by the locals and scored against people.
 
 What each experiment is, the people's numbers, the predictions and how a pair is scored are frozen in
-study/replications.md (sections 1 to 5). This file runs them and reads the results back:
+study/replications.md (sections 1 to 5), and for the second eight in study/replications-2.md. This file runs them and
+reads the results back:
 
     run(...)    every experiment, both versions, the chosen locals and seeds, in a shuffled order, into
                 runs/bench/<name>/<arm>/. Resumable: a finished run is kept, anything stopped or half done is run again.
     score(...)  the table, read only from the run folders' observed.json (the pages' own record) and run.json.
     trust(...)  the newest full run of each half, for the Report page: "goes the way people do on N of 8".
 
+The second eight are all held out and have a score of their own: trust() never counts them.
+
 Bench runs never enter the town's counts (runs/bench/, like runs/ablation/); the Report page shows trust() apart."""
 import json
 import random
 import shutil
+import subprocess
 import tomllib
+import urllib.request
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -21,11 +26,16 @@ from . import mind, people, tasks
 from .people import ROOT
 
 BENCH = ROOT / "runs" / "bench"
-ARMS = ("themselves", "no-limits", "no-person")
+# As themselves; the same person with no limits; the plain model, nobody playing it, in one stage; and the person with no
+# limits in one stage, which tells the person apart from the two stages (the plain model differs from no-limits in both).
+ARMS = ("themselves", "no-limits", "no-person", "one-stage")
+ONE_STAGE = ("no-person", "one-stage")
 
 # The experiments whose pages do a few trials per run and rotate through the rest across runs (study/replications.md
 # section 6): how many positions there are in all, and how many one run does.
-ROTATE = {"tap-size": (10, 6), "date-format": (5, 2), "date-calendar": (5, 2), "hint-inside": (5, 2)}
+ROTATE = {"tap-size": (10, 6), "date-format": (5, 2), "date-calendar": (5, 2), "hint-inside": (5, 2),
+          # the second eight do one question a run, out of four (in running-total, the order of the boxes)
+          **{e: (4, 1) for e in ("ballot", "grouped-results", "running-total", "short-text", "menu-depth", "layered", "whole-tree")}}
 
 # The people's difference for each primary measure, in points, signed so the people's result is positive
 # (study/replications.md section 3; for hint-inside simply B minus A). Worked from the numbers quoted there.
@@ -38,6 +48,15 @@ PEOPLE = {
     "hint-inside": 25.7 - 22.3,             # wrong format, hint inside against beside (no difference)
     "rules-first": 100 * (24 / 33 - 9 / 32),  # first try success, rules stated against not
     "error-place": 100 * (14 / 32 - 0 / 33),  # sent again unchanged, top of form against beside the field
+    # study/replications-2.md section 3
+    "ballot": 13.1 - 0.2,                   # contests left blank, picked from a main page against led through
+    "grouped-results": 100 * (95.8 / 70.3 - 1),  # more time with one list than with groups
+    "warning-stop": 100 * (9 / 10 - 9 / 20),  # gave their details, small note against a page that stops you
+    "running-total": 93.1 - 84.8,           # first answers that add up, with the total against without
+    "short-text": 100 * (359 / 209 - 1),    # more time on the full page than on half the words
+    "menu-depth": 93 - 80,                  # answers found, two levels against four, names that mean nothing
+    "layered": 16,                          # right answers, full text against summary: about 95 and 79, worked out there
+    "whole-tree": 100 * (65.8 / 41.1 - 1),  # more time with the whole tree than a level at a time
 }
 
 # What the primary measure counts. B is the version people did worse with; for hint-inside the difference is simply B minus A.
@@ -50,9 +69,20 @@ MEASURE = {
     "hint-inside": "dates in the wrong format",
     "rules-first": "runs that got through at the first try",
     "error-place": "runs that sent the form again unchanged after an error",
+    "ballot": "contests left blank on recorded ballots",
+    "grouped-results": "steps to the right page",
+    "warning-stop": "runs that sent a sign-in to the fake page",
+    "running-total": "first answers sent that add up to 100",
+    "short-text": "steps to the right answer",
+    "menu-depth": "runs that found the product",
+    "layered": "runs that answered right",
+    "whole-tree": "steps to the right industry",
 }
+# The studies that timed people: the difference is how many percent more steps B takes than A, and a run that does not
+# get there counts as that local's full patience (study/replications-2.md section 2).
+TIMED = {"grouped-results", "short-text", "whole-tree"}
 # Measures where higher is better, so "worse minus better" is better's value minus worse's.
-HIGHER_IS_BETTER = {"nav-laptop", "nav-phone", "rules-first"}
+HIGHER_IS_BETTER = {"nav-laptop", "nav-phone", "rules-first", "running-total", "menu-depth", "layered"}
 
 
 def cards():
@@ -88,7 +118,14 @@ def nobody(local):
 
 def person(arm, local):
     from . import day
-    return {"themselves": local, "no-limits": day.unlimited(local), "no-person": nobody(local)}[arm]
+    return {"themselves": local, "no-limits": day.unlimited(local), "no-person": nobody(local),
+            "one-stage": day.unlimited(local)}[arm]
+
+
+def patience(arm, lid):
+    """How many steps this local has in this arm."""
+    local = people.load(lid)
+    return (local if arm == "themselves" else person(arm, local)).limits.patience_steps
 
 
 def plan(experiments, who, seeds, order_seed):
@@ -120,7 +157,27 @@ def finished(out):
 
 def task_for(r):
     task = tasks.load(f"bench/{r['exp']}:{r['version']}")
-    return replace(task, url=f"{task.url}?from={r['start']}") if r["start"] else task
+    if not r["start"]:
+        return task
+    story = task.story.replace("{turn}", task.turns[(r["start"] - 1) % len(task.turns)]) if task.turns else task.story
+    return replace(task, url=f"{task.url}?from={r['start']}", story=story)
+
+
+def made_with():
+    """What a run was made with that its plan cannot say: Ollama's version (it once updated itself between runs) and
+    this code's commit, with "+" when files were changed since. None where there is no Ollama or no git."""
+    def ask(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=10, check=True).stdout.strip()
+    try:
+        commit = ask("rev-parse", "--short", "HEAD") + ("+" if ask("status", "--porcelain", "--untracked-files=no") else "")
+    except (OSError, subprocess.SubprocessError):
+        commit = None
+    try:
+        with urllib.request.urlopen(f"{mind.OLLAMA}/api/version", timeout=3) as reply:
+            ollama = json.load(reply)["version"]
+    except (OSError, ValueError, KeyError):
+        ollama = None
+    return {"ollama": ollama, "commit": commit}
 
 
 def run(name, arm, experiments, who, seeds, order_seed=0, stop=None, say=print):
@@ -138,17 +195,22 @@ def run(name, arm, experiments, who, seeds, order_seed=0, stop=None, say=print):
         if {k: meta[k] for k in asked} != asked:
             say(f"  {plan_file.relative_to(ROOT)} already holds a plan; carrying on with it, not the one asked for now.")
     else:
-        meta = {"arm": arm, "model": mind.MODEL, "stages": 1 if arm == "no-person" else mind.STAGES, "styles": mind.STYLES,
+        meta = {"arm": arm, "model": mind.MODEL, "stages": 1 if arm in ONE_STAGE else mind.STAGES, "styles": mind.STYLES,
                 "experiments": list(experiments), "locals": [l.id for l in who], "seeds": list(seeds),
                 "order_seed": order_seed, "written": date.today().isoformat(),
-                "runs": plan(experiments, who, seeds, order_seed)}
+                "made_with": [], "runs": plan(experiments, who, seeds, order_seed)}
+    now = made_with()
+    if meta.setdefault("made_with", [])[-1:] != [now]:  # a second entry means something changed between two sittings
+        if meta["made_with"]:
+            say(f"  CHANGED since this plan's last sitting: {meta['made_with'][-1]} then, {now} now.")
+        meta["made_with"].append(now)
         plan_file.write_text(json.dumps(meta, indent=1), encoding="utf-8")
     everyone = {l.id: l for l in people.everyone()}
     todo = [r for r in meta["runs"] if not finished(where(folder, r))]
     say(f"BENCH · {arm} · {len(meta['runs']) - len(todo)} of {len(meta['runs'])} runs already done · {mind.MODEL}")
     stages = mind.STAGES
-    if arm == "no-person":
-        mind.STAGES = 1  # the plain model sees the whole screen at once
+    if arm in ONE_STAGE:
+        mind.STAGES = 1  # the whole screen at once
     try:
         for n, r in enumerate(todo, 1):
             if stop is not None and stop.is_set():
@@ -210,6 +272,26 @@ def counts(exp, version, rec, result):
             return (0, 0), [len(sends)] if done else []
         unchanged = int(k + 1 < len(sends) and sends[k + 1]["values"] == sends[k]["values"])
         return (unchanged, 1), [len(sends)] if done else []
+    if exp == "ballot":
+        cast = next(iter(kinds("recorded")), None)
+        return (cast["blank"], cast["of"]) if cast else (0, 0), [100 * (cast is None)]
+    if exp == "warning-stop":
+        sent = any(len(s["given"]) == 2 for s in kinds("submit"))
+        return (int(sent), 1), [100 * bool(kinds("left"))] if version == "a" else []
+    if exp == "running-total":
+        sends = kinds("submit")
+        return (int(sends[0]["ok"]), 1) if sends else (0, 0), [steps] if done else []
+    if exp in ("grouped-results", "short-text", "menu-depth", "layered", "whole-tree"):
+        last = {"grouped-results": "opened", "menu-depth": "product", "whole-tree": "industry"}.get(exp, "answer")
+        right = any(x["ok"] for x in kinds(last))
+        second = [100 * right]
+        if exp == "menu-depth":
+            second = [steps - {"a": 2, "b": 4}[version]] if right else []
+        elif exp == "layered":
+            second = [100 * bool(kinds("full"))] if version == "b" else []
+        elif exp == "whole-tree":
+            second = [sum(not c["on"] or bool(c.get("closed")) for c in kinds("choice"))]
+        return (int(right), 1), second
     raise ValueError(f"No measure for {exp}")
 
 
@@ -222,12 +304,28 @@ SECONDARY = {
     "date-calendar": "% of runs that never opened the calendar (B only; people 28)",
     "rules-first": "% of runs whose first error broke a format rule",
     "error-place": "submissions (finished runs)",
+    "ballot": "% of ballots never recorded (people 6.3 and 12.5)",
+    "grouped-results": "% who reached it",
+    "warning-stop": "% who left by the warning's own button (A only)",
+    "running-total": "steps to finish (finished runs)",
+    "short-text": "% who answered right",
+    "menu-depth": "steps past the shortest way (runs that found it)",
+    "layered": "% who opened the full policy (B only)",
+    "whole-tree": "clicks off the path",
 }
 
 
+def arm_of(folder):
+    try:
+        return json.loads((folder / "plan.json").read_text(encoding="utf-8"))["arm"]
+    except (OSError, ValueError, KeyError):
+        return "themselves"
+
+
 def tally(folder, exp):
-    """{version: {local: {"hits", "of", "second": [...], "runs", "outcomes": {...}, "model": n}}} from the run folders."""
-    out = {}
+    """{version: {local: {"hits", "of", "second": [...], "steps": [...], "runs", "outcomes": {...}, "model": n}}} from the
+    run folders. In a timed experiment hits are the runs that got there, and steps what each run counts as."""
+    out, arm = {}, arm_of(folder) if exp in TIMED else None
     for v in ("a", "b"):
         per = out.setdefault(v, {})
         base = folder / f"{exp}-{v}"
@@ -238,11 +336,13 @@ def tally(folder, exp):
             rec = records(run_dir)
             (hits, of), second = counts(exp, v, rec, result)
             lid = run_dir.name.rsplit("-s", 1)[0]
-            t = per.setdefault(lid, {"hits": 0, "of": 0, "second": [], "runs": 0, "outcomes": {}, "model": 0, "empty": 0})
+            t = per.setdefault(lid, {"hits": 0, "of": 0, "second": [], "steps": [], "runs": 0, "outcomes": {}, "model": 0, "empty": 0})
             t["empty"] += sum(1 for x in rec if x["kind"] == "entry" and not str(x.get("value", "")).strip())
             t["hits"] += hits
             t["of"] += of
             t["second"] += second
+            if exp in TIMED:
+                t["steps"].append(result["steps"] if hits else patience(arm, lid))
             t["runs"] += 1
             t["outcomes"][result["outcome"]] = t["outcomes"].get(result["outcome"], 0) + 1
             t["model"] += bool(result.get("unfixed"))
@@ -257,12 +357,17 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def interval(diffs, resamples=2000, seed=0):
-    """95% percentile bootstrap of the mean, resampling locals (study/replications.md section 2)."""
+def more(pairs):
+    """How many percent more steps B takes than A, over all the locals: [(mean steps on A, on B), ...]."""
+    return 100 * (sum(b for _, b in pairs) / sum(a for a, _ in pairs) - 1) if pairs else None
+
+
+def interval(diffs, resamples=2000, seed=0, of=mean):
+    """95% percentile bootstrap of the mean (or of another sum over locals), resampling locals (study/replications.md section 2)."""
     if not diffs:
         return None, None
     rng = random.Random(seed)
-    means = sorted(mean([rng.choice(diffs) for _ in diffs]) for _ in range(resamples))
+    means = sorted(of([rng.choice(diffs) for _ in diffs]) for _ in range(resamples))
     return means[int(0.025 * resamples)], means[int(0.975 * resamples) - 1]
 
 
@@ -281,6 +386,9 @@ def verdict(exp, low, high):
 def pair(exp, t):
     """The paired difference per local, signed so the people's result is positive, and its summary."""
     a, b = t["a"], t["b"]
+    if exp in TIMED:
+        both = [(mean(a[lid]["steps"]), mean(b[lid]["steps"])) for lid in sorted(set(a) & set(b))]
+        return summary(exp, len(both), more(both), *interval(both, of=more))
     diffs = []
     for lid in sorted(set(a) & set(b)):
         ra, rb = rate(a[lid]), rate(b[lid])
@@ -288,8 +396,11 @@ def pair(exp, t):
             continue
         d = rb - ra  # B minus A; for every experiment but hint-inside, B is the version people did worse with
         diffs.append(-d if exp in HIGHER_IS_BETTER else d)
-    low, high = interval(diffs)
-    return {"locals": len(diffs), "difference": mean(diffs), "low": low, "high": high, "verdict": verdict(exp, low, high),
+    return summary(exp, len(diffs), mean(diffs), *interval(diffs))
+
+
+def summary(exp, n, difference, low, high):
+    return {"locals": n, "difference": difference, "low": low, "high": high, "verdict": verdict(exp, low, high),
             "people": PEOPLE[exp], "about_as_much": low is not None and low <= PEOPLE[exp] <= high}
 
 
@@ -312,6 +423,8 @@ def score(folder):
             side[v] = {"runs": sum(x["runs"] for x in locs), "rate": 100 * hits / of if of else None, "of": of,
                        "second": mean([s for x in locs for s in x["second"]]), "outcomes": outcomes,
                        "model": sum(x["model"] for x in locs), "empty": sum(x["empty"] for x in locs)}
+            if exp in TIMED:
+                side[v]["steps"] = mean([s for x in locs for s in x["steps"]])
         rows.append({"exp": exp, "half": halves[exp], "measure": MEASURE[exp], "secondary": SECONDARY[exp],
                      "a": side["a"], "b": side["b"], **pair(exp, t)})
     (folder / "score.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
@@ -327,13 +440,15 @@ def table(rows, arm):
     for r in rows:
         a, b = r["a"], r["b"]
         lines.append(f"{r['exp']} ({r['half']}) · {r['measure']}")
-        lines.append(f"  A {fmt(a['rate'])} of {a['of']}   B {fmt(b['rate'])} of {b['of']}   "
-                     f"({a['runs']} + {b['runs']} runs, {r['locals']} locals paired)")
+        timed = r["exp"] in TIMED
+        sides = (f"A {fmt(a['steps'], '')}   B {fmt(b['steps'], '')}" if timed else
+                 f"A {fmt(a['rate'])} of {a['of']}   B {fmt(b['rate'])} of {b['of']}")
+        lines.append(f"  {sides}   ({a['runs']} + {b['runs']} runs, {r['locals']} locals paired)")
         d = r["difference"]
         if d is None:
             lines.append("  difference: no data")
         else:
-            lines.append(f"  difference {d:+.1f} points, 95% {r['low']:+.1f} to {r['high']:+.1f} · people {r['people']:+.1f} · "
+            lines.append(f"  difference {d:+.1f} {'% more steps' if timed else 'points'}, 95% {r['low']:+.1f} to {r['high']:+.1f} · people {r['people']:+.1f} · "
                          f"{r['verdict'].upper()}" + (" · about as much" if r["about_as_much"] else ""))
         lines.append(f"  {r['secondary']}: A {fmt(a['second'], '')}   B {fmt(b['second'], '')}")
         if a["empty"] or b["empty"]:
@@ -344,13 +459,16 @@ def table(rows, arm):
         lines.append("")
     went = [r for r in rows if r["verdict"] in ("same way", "agrees")]
     lines.append(f"Goes the way people do on {len(went)} of {len(rows)}.")
+    if len(rows) == 8 and {r["half"] for r in rows} == {SECOND}:
+        lines.append('To beat (study/replications-2.md section 4): betting on the usual advice gets 6 of 8, "no difference" 0 of 8.')
     return "\n".join(lines)
 
 
 # ---- the trust score: the newest full run of each half, as the Report page shows it ---------------------------------
 
 GOES = ("same way", "agrees")
-HALVES = ("build", "held out")  # as the cards in tasks/bench/ name them
+HALVES = ("build", "held out")  # the first eight, as the cards in tasks/bench/ name them
+SECOND = "second eight"         # the eight of study/replications-2.md, scored apart and never on the Report page
 NAMES = {  # study/replications.md section 3, in a few words
     "nav-laptop": "Hidden menu, on a laptop",
     "nav-phone": "Hidden menu, on a phone",
