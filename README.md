@@ -97,7 +97,7 @@ An AI left alone is far too patient and too accurate to stand in for a person. S
 
 ## Run it
 
-Runs on one laptop (built on an RTX 4060 with 8 GB), free and private: your app's data never leaves your machine. You need Python 3.11+, Google Chrome and [Ollama](https://ollama.com); Android apps also need the Android emulator.
+Runs on one desktop PC (built on an RTX 4060 with 8 GB), free and private: your app's data never leaves your machine. You need Python 3.11+, Google Chrome and [Ollama](https://ollama.com); Android apps also need the Android emulator.
 
 ```bash
 git clone https://github.com/BiswasMosam/Locals

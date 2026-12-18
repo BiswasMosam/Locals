@@ -44,7 +44,7 @@ So the next step is the model's side of a local: a stronger model where the mach
 
 ## 3. A stronger mind
 
-If the model is the biggest factor, a better model, or a better way of deciding, should change how human the locals look. Every model here ran with its thinking switched off, so they are compared on equal terms, and each fits the 8 GB of the laptop's graphics card. Two ways of deciding are compared: one stage (the local sees the screen, after skimming, and acts), and two stages (first the local says what they actually notice, at most three to eight things depending on how they read; then they act on only those, and using something they never noticed counts as the model's mistake).
+If the model is the biggest factor, a better model, or a better way of deciding, should change how human the locals look. Every model here ran with its thinking switched off, so they are compared on equal terms, and each fits the 8 GB of the desktop's graphics card. Two ways of deciding are compared: one stage (the local sees the screen, after skimming, and acts), and two stages (first the local says what they actually notice, at most three to eight things depending on how they read; then they act on only those, and using something they never noticed counts as the model's mistake).
 
 The same six locals (a cook, a fabricator, a wedding photographer, a plant engineer, an insurance agent and an ASHA worker) did both tasks, as themselves and with no limits, one seed each:
 
@@ -102,7 +102,7 @@ A match was possible on 27 of the 40 screens. On the rest the person did somethi
 - **Single step goals go better than first moves of long ones.** 22% on single step tasks, 8% on the first move of multi step ones, where the person's first move is often a tap on an unlabelled app icon or a swipe to the app drawer.
 - **Some misses are sensible.** Locals never matched a person who typed (0 of 18): the person's keyboard was already in a search box the dataset does not mark, so the locals tapped the box first, or tapped a suggestion already on screen with the words they were about to type. The dataset's rule counts both as wrong.
 - **Locals agree with each other.** On an average screen two thirds of the six locals gave the same answer. Different people, mostly the same move: the flattening the persona research warns about (see the [study](README.md#what-the-research-on-ai-personas-says)).
-- **PaLM 2 did about twice as well**, on every step of a different split and a model many times larger. The paper's own trained agents reached 73%. A 4B model on a laptop is the starting point, and the number to beat.
+- **PaLM 2 did about twice as well**, on every step of a different split and a model many times larger. The paper's own trained agents reached 73%. A 4B model on a desktop PC is the starting point, and the number to beat.
 
 **What it does not say.** The demonstrators were paid contractors with written instructions and a tutorial, working an emulator with a mouse [2]: the score is about finding the way, not about stumbling like a newcomer. The town's own runs read the accessibility tree, which names buttons and boxes that this dataset's screens only show as scraps of text, so locals see more in a run than here. Forty screens and six locals, one seed each.
 
@@ -168,7 +168,7 @@ The four experiments kept back on 4 December (`nav-laptop`, `date-format`, `date
 | `error-place`: sent again unchanged after an error | +43.8 | -1.7 (-11.7 to +8.3), no difference | same way |
 | **Goes the way people do** | | **1 of 4** | 3 of 4 |
 
-**Said plainly: on the held-out half the town goes the people's way on 1 of 4**, against a prediction of 3 of 4. With the build half that is **4 of 8**. Two of the four held-out experiments did not measure the locals at all, because of a bug in the browser driver that the build half never touched (below). That is a result too, and the score stands as run.
+**Said plainly: on the held-out half the town goes the people's way on 1 of 4**, against a prediction of 3 of 4. With the build half that is **4 of 8**. The scorer correction of 8 December (section 6) moved a result here too, found on 18 December by running the old scorer over both halves: under it `date-format` would have been **same way (+10.7, +2.7 to +21.3)**, because it counted Next on an empty box as a wrong format. So the total is 4 of 8 under either scorer, but a different four: 2 and 2 before, 3 and 1 after. The correction was committed on 8 December, before this half ran on 9 December, and the corrected score is the one that counts. Two of the four held-out experiments did not measure the locals at all, because of a bug in the browser driver that the build half never touched (below). That is a result too, and the score stands as run.
 
 **Against the predictions.** `date-format` came out as predicted: the town gets it wrong, because a local copies a date exactly (2 of 76 typed dates in the wrong format; people 22.3%). `nav-laptop` went the people's way and far bigger, the same miss as `nav-phone` in the build half; replications section 4 warned these two share a mechanism. `error-place` was predicted the people's way and is not. `date-calendar` could not be scored.
 
