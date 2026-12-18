@@ -8,10 +8,10 @@ Five findings shape every rule below.
 
 | Finding | What it means for Locals |
 |---|---|
-| **Interviews beat demographics.** Agents built from two hour interviews matched real people's survey answers at 85% of the consistency people show with themselves two weeks later. Agents built from demographics alone reached about 74%. [1] | A profile is built from what people do and say, never from age, job and city. |
+| **Interviews beat demographics.** Agents built from two hour interviews gave the same survey answer as the real person 69.4% of the time, agents built from demographics alone 60.4%. People matched their own answers two weeks later 79.5% of the time. In five replicated experiments the simulated effects were far bigger than people's: a median 8.2 times with demographics, 4.9 times with interview and survey together. [1] | A profile is built from what people do and say, never from age, job and city. |
 | **Identity prompts flatten people.** A model told "you are a (group)" answers the way outsiders see that group and blurs the differences inside it. [2] | Describe the situation, not the identity: hands busy, customer on the line, forty seconds to spare. Every job gets at least three different people. |
 | **Personas turn into caricatures.** Models exaggerate whatever the persona says about someone. [3] | A trait may only change behaviour where the evidence says it should. |
-| **Simulated users are too good.** The best of 31 simulators scored 76.0 for human likeness where real people scored 92.9: too cooperative, too uniform, never frustrated. [4] LLM walkthroughs finished more tasks on cleaner paths and found fewer failure points than people did. [5] GPT's first clicks differed significantly from 3,431 real participants in 53% of tasks, and adding personas or step by step reasoning mostly made the answers more believable, not more accurate. [6] Models also give suspiciously perfect answers where real people guess. [7] | Human limits are enforced by code, not requested in the prompt: a patience budget, a reading budget, a slip rate and give up rules, each with a number that comes from this study. |
+| **Simulated users are too good.** The best of 31 simulators scored 76.0 for human likeness where real people scored 92.7: too cooperative, too uniform, never frustrated. [4] LLM walkthroughs finished more tasks on cleaner paths and found fewer failure points than people did. [5] GPT's first clicks differed significantly from 3,431 real participants in 53% of tasks, and adding personas or step by step reasoning mostly made the answers more believable, not more accurate. [6] Models also give suspiciously perfect answers where real people guess. [7] | Human limits are enforced by code, not requested in the prompt: a patience budget, a reading budget, a slip rate and give up rules, each with a number that comes from this study. |
 | **Realistic personas can be learned.** Persona programs tuned against real conversations were judged human 80.4% of the time, nearly twice the usual simulators. [8] | Later, once we have real people's runs, we tune a local's settings against them instead of guessing by hand. |
 
 ## Rules of the study
@@ -139,7 +139,7 @@ The last step has tools. `python -m town watch <task> --for <local>` records a r
 
 ## Sources
 
-1. Park et al., *Generative Agent Simulations of 1,000 People*, 2024. [arXiv:2411.10109](https://arxiv.org/abs/2411.10109)
+1. Park et al., *AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion*, 2024, version 4 of November 2026. Earlier versions were called *Generative Agent Simulations of 1,000 People* and gave the interview result as 85%, then 83%, of people's own consistency. [arXiv:2411.10109](https://arxiv.org/abs/2411.10109)
 2. Wang, Morgenstern, Dickerson, *Large language models that replace human participants can harmfully misportray and flatten identity groups*. [arXiv:2402.01908](https://arxiv.org/abs/2402.01908)
 3. Cheng, Piccardi, Yang, *CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations*, 2023. [arXiv:2310.11501](https://arxiv.org/abs/2310.11501)
 4. *Mind the Sim2Real Gap in User Simulation for Agentic Tasks*, 2026. [arXiv:2603.11245](https://arxiv.org/abs/2603.11245)
