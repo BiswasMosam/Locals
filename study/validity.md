@@ -264,7 +264,7 @@ Day 11 of the plan, 16 December. The build half run again as on day 4: the same 
 
 | | Day 4, before (section 6) | Day 11, after | People |
 |---|---|---|---|
-| `hint-inside` | agrees (+2.9, 95% +0.0 to +6.7) | **undecided** (-3.0, -10.5 to +2.2) | +3.4 |
+| `hint-inside` | agrees (+2.8, 95% 0.0 to +7.2) | **undecided** (-3.0, -10.5 to +2.2) | +3.4 |
 | `nav-phone` | same way, far bigger (+69.4) | same way, still bigger (**+52.8**, +40.3 to +65.3) | +29.0 |
 | `rules-first` | same way, smaller (+19.4) | same way, closer (**+27.8**, +12.5 to +43.1) | +44.6 |
 | `tap-size` | no difference (+3.5) | **same way, about as much** (+24.6, +17.0 to +32.3) | +27.1 |
