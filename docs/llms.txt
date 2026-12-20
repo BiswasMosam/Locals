@@ -1,0 +1,28 @@
+# Locals
+
+> A small town of AI users that runs on your own machine. Each local has a job, a workday and a reason to open your app. They use it the way real people would, get stuck where real people would, and say where it happened and what they did instead.
+
+- Tests: websites in a real browser, and Android apps on an emulator
+- Runs on: one desktop PC, with a small local model through Ollama. The app under test never leaves the machine
+- Cost: free and open source, MIT licence
+- Everything in one file: https://www.mosambiswas.com/Locals/llms-full.txt
+
+## Try it
+
+- [The window in your browser](https://www.mosambiswas.com/Locals/): a working copy, on real kept days. It needs JavaScript
+
+## How far to trust it
+
+- [The study](https://github.com/BiswasMosam/Locals/blob/master/study/README.md): where each local's profile comes from
+- [The validity study](https://github.com/BiswasMosam/Locals/blob/master/study/validity.md): how close they get to real people, and where they fall short
+- [Published experiments, rebuilt](https://github.com/BiswasMosam/Locals/blob/master/study/replications.md): the experiments and the predictions, written before the runs
+
+## Source
+
+- [Repository](https://github.com/BiswasMosam/Locals)
+- [README](https://github.com/BiswasMosam/Locals#readme): a real run, step by step, and how to install it
+
+## Elsewhere
+
+- [Mosam Biswas](https://www.mosambiswas.com/): the maker's portfolio
+- [llms.txt for the whole site](https://www.mosambiswas.com/llms.txt)

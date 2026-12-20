@@ -1,0 +1,51 @@
+# Locals
+
+> A small town of AI users that runs on your own machine. Each local has a job, a workday and a reason to open your app. They use it the way real people would, get stuck where real people would, and say where it happened and what they did instead.
+
+- Try the window in a browser: https://www.mosambiswas.com/Locals/
+- Source: https://github.com/BiswasMosam/Locals
+- Licence: MIT
+- Stack: Python, Playwright, Ollama, Qt Quick
+
+Made by [Mosam Biswas](https://www.mosambiswas.com/), a software engineer in Navi Mumbai, India.
+
+## The town
+
+114 locals live there, in nine families of jobs: cooks, shop owners, lawyers, photographers, engineers, nurses, teachers, students and more. One at a time they try a website or an Android app, thinking out loud, while the window shows every step and the exact screen they saw.
+
+They report what they did, not what they wish for. Where they got stuck, and what they did instead, is the useful part.
+
+## What it has noticed
+
+- Pops: shop owners opened the Book tab to add a customer, reading it as booking a visit.
+- A fabrication firm's site: people who wanted to call gave up, because the call buttons did not open the dialler. That has since been fixed.
+- Fill.ai: a student never found it, because nothing on the page says it is there.
+- PixelShift: a rushed cook hit BMP instead of JPG, the button next to it, twice, and gave up.
+
+These are signals to check with real users, not verdicts.
+
+## A year, and a talk
+
+- Any date can be picked, and the day changes things: festivals, exams, tax deadlines, monsoon rain, even a lockdown. Festivals change the city, never a person's faith.
+- The town can also listen to a talk. Give it slides, a script or a recording, pick a room (a class, an interview, a boardroom, a pitch, a crowd) and see who stays with the speaker.
+
+## Why trust it, and how far
+
+An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, when they give up.
+
+- Every local is drawn from a desk study of their job and stays a draft until someone in that job checks it.
+- Against eight published usability experiments, rebuilt as page pairs, the locals stumble where people did in 4 of 8.
+- The method and its limits: https://github.com/BiswasMosam/Locals/blob/master/study/validity.md
+
+## Run it
+
+It needs Python 3.11 or newer, Google Chrome and Ollama. Android apps also need the Android emulator. It was built on a desktop PC with an RTX 4060 (8 GB).
+
+```bash
+git clone https://github.com/BiswasMosam/Locals
+cd Locals
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt   # macOS or Linux: .venv/bin/pip
+ollama pull qwen3:4b-instruct
+python -m town
+```
