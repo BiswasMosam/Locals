@@ -518,7 +518,8 @@ CHECKS = ("check-", "day10-")
 def trust(bench_dir=None):
     """The bench's answer to "do the locals stumble where people do?": per half, the newest run that ran it whole as
     themselves, every experiment with its verdict, the town's difference against the people's, and what is known about
-    it. None when no half has been run whole. Pilots and checks (a few locals, or a few experiments) never count."""
+    it. None when no half has been run whole. Pilots and checks (a few locals, or a few experiments) never count, and
+    neither does a run by another model than the town's."""
     plans = sorted(Path(bench_dir or BENCH).glob("*/themselves/plan.json"))
     if not plans:
         return None
@@ -529,6 +530,8 @@ def trust(bench_dir=None):
         if plan_file.parent.parent.name.startswith(CHECKS):
             continue
         meta = json.loads(plan_file.read_text(encoding="utf-8"))
+        if meta.get("model", mind.MODEL) != mind.MODEL:  # another model's run says nothing about this town
+            continue
         for h in whole(meta, halves, families):
             key = (meta.get("written", ""), plan_file.parent.parent.name)
             if h not in best or key > best[h][0]:

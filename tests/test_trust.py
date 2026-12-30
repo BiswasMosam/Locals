@@ -7,7 +7,7 @@ import time
 import unittest
 from pathlib import Path
 
-from town import appstate, bench, report
+from town import appstate, bench, mind, report
 
 HALF = {"build": ["hint-inside", "nav-phone", "rules-first", "tap-size"],
         "held out": ["date-calendar", "date-format", "error-place", "nav-laptop"]}
@@ -27,10 +27,11 @@ class Bench(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def kept(self, name, experiments, rows, locals_=None, written="2026-12-06", arm="themselves"):
+    def kept(self, name, experiments, rows, locals_=None, written="2026-12-06", arm="themselves",
+             model=mind.MODEL):
         folder = self.dir / name / arm
         folder.mkdir(parents=True)
-        (folder / "plan.json").write_text(json.dumps({"arm": arm, "experiments": experiments, "written": written,
+        (folder / "plan.json").write_text(json.dumps({"arm": arm, "model": model, "experiments": experiments, "written": written,
                                                       "locals": locals_ or self.everyone, "runs": []}), encoding="utf-8")
         (folder / "score.json").write_text(json.dumps(rows), encoding="utf-8")
         return folder
@@ -65,6 +66,13 @@ class Bench(unittest.TestCase):
         calendar = next(r for r in got["halves"]["held out"]["rows"] if r["exp"] == "date-calendar")
         self.assertIn("drop-down", calendar["known"])  # what is known about that run is said beside it
         self.assertIsNone(calendar["town"])
+
+    def test_a_newer_run_by_another_model_never_counts(self):
+        self.kept("full", HALF["build"], [row(e, "same way", "build") for e in HALF["build"]], written="2026-12-06")
+        self.kept("other", HALF["build"], [row(e, "wrong way", "build") for e in HALF["build"]], written="2026-12-23",
+                  model="another-model:4b")
+        got = bench.trust(self.dir)
+        self.assertEqual((got["halves"]["build"]["folder"], got["went"]), ("full", 4))
 
     def test_a_held_out_run_is_not_a_build_run(self):
         self.kept("heldout", HALF["held out"], [row(e, "same way", "held out") for e in HALF["held out"]])
