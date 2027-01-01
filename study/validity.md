@@ -2,7 +2,7 @@
 
 Level one built a town of locals. Level two asks whether what they do is worth acting on. A finding from Locals is only useful if a real person in that job would have run into the same thing, so this study collects every check we can make without interviews, and says plainly what each one shows.
 
-**Status:** started 3 November 2026; the first move score added 4 November 2026; the bench's build half read 8 December 2026 (section 6).
+**Status:** started 3 November 2026; the first move score added 4 November 2026; the bench's build half read 8 December 2026 (section 6); eight more experiments and a second model read 2 January 2027 (sections 11 and 12).
 
 ## 1. Model or person?
 
@@ -274,8 +274,132 @@ Day 11 of the plan, 16 December. The build half run again as on day 4: the same 
 
 **The two date experiments, seen** (`runs/bench/check-seen-dates-2026-12`, the same 36 locals and seeds, 280 of 288 runs; not resumed, since a seen run is never scored in place of the held-out half). `date-format`: no difference again (0% and 0% of 53 and 80 dates), where people differ by +22. `date-calendar`: **still no data**. The 9 December fix reads a drop-down closed, and on the scratch page that was enough, but on the bench's own page most locals still do not take the three drop-downs for a place to enter a date: in 53 of 72 runs no option was ever chosen, 338 steps were "stuck", and the reasons say there is "no text box to type into". 46 of the 54 dates sent were the page's default, 01.01.1900. On the calendar page 74% never opened the calendar (people 28%). Not fixed here: it is found on a seen run, and the held-out score stays as run.
 
-**The plan these checks followed**, `PLAN.md` (4 to 16 December 2026: sections 6 to 10 here, `study/replications.md`, `study/panel.md`), was deleted when it ended; it is in git at 8b9c07c, the commit before. Left open from it: a fourth arm, the person with no limits in one stage, to tell the person and the two stages apart (section 6); locals that take a drop-down for a place to enter a date (above); a judge that passes the panel's own tests (`study/panel.md` section 6); and writing the paper.
+**The plan these checks followed**, `PLAN.md` (4 to 16 December 2026: sections 6 to 10 here, `study/replications.md`, `study/panel.md`), was deleted when it ended; it is in git at 8b9c07c, the commit before. Left open from it: a fourth arm, the person with no limits in one stage, to tell the person and the two stages apart (section 6; since run on the second eight, section 11); locals that take a drop-down for a place to enter a date (above); a judge that passes the panel's own tests (`study/panel.md` section 6); and writing the paper.
 
+## 11. The second eight: run once
+
+Eight more published experiments, all held out, chosen and predicted on 18 December before any page was built ([replications-2](replications-2.md)), built and tagged on 19 December (`bench-second-eight`, 727eeed), and run once in four arms from 19 to 22 December. Nothing in the engine, the prompts or the pages changed between the tag and the last run.
+
+**What was run.** The same 36 locals and seeds as before, `runs/bench/second-2026-12/`, 1,152 runs an arm (section 2 of the file says 576, which was half of it: a slip in the sum, not in the design). The fourth arm is the one section 6 left open: the person, no limits, one stage. A run that ended in an error got one more try, a rule written down before any result was read, and counts as lost if that failed too. **Lost for good: 4 as themselves, 28 with no limits, 0 with no person, 16 in one stage**, all of them an empty or cut-off answer (the schema runaway), and 36 of the 48 in `running-total`. The bench prints its table when it ends, so each table was seen before those second tries; they changed no verdict. Two scorers that share no scoring code agree on every count and difference, and on every verdict but one, `layered` as themselves (below).
+
+**Said plainly: as themselves the town goes the people's way on 4 of 8**, against a prediction of 7. Betting on the usual design advice every time gets 6. With the first eight that is **8 of 16** from first runs, against a prediction of 14.
+
+| Experiment | People | As themselves | Predicted |
+|---|---|---|---|
+| `running-total`: first answers that add up | +8.3 | -11.8 (-38.2 to +14.7), 17 locals, **no difference** | same way |
+| `whole-tree`: steps to the industry | +60% | +6% (-1 to +14), **no difference** | same way, smaller |
+| `short-text`: steps to the right answer | +72% | +24% (-0.3 to +56), **no difference** | same way, smaller |
+| `layered`: right answers | +16.0 | +11.1 (0.0 to +20.8), **no difference**, on the line | same way, least sure |
+| `grouped-results`: steps to the right page | +36% | +16% (+6 to +30), same way | no difference |
+| `ballot`: contests left blank | +12.9 | +100, only 5 locals, same way | same way, smaller |
+| `menu-depth`: products found | +13.0 | +22.2 (+12.5 to +33.3), same way, about as much | same way, larger |
+| `warning-stop`: sign-ins sent to the fake page | +45.0 | +54.2 (+41.7 to +66.7), same way, about as much | same way, smaller |
+| **Goes the way people do** | | **4 of 8** | 7 of 8 |
+
+Points, or percent more steps for the three studies that timed people; the worse version minus the better, signed so the people's result is positive, 95% over locals.
+
+Two of these verdicts are weaker than they look. **`layered` depends on the seed of the bootstrap:** the frozen seed puts its low end at 0.0, while 65 of the first 100 seeds, and the second scorer, would have called it "same way". The frozen rule counts, so the score stays 4. **`ballot` counts as agreeing on five locals**, because on A only 6 of 72 ballots were ever recorded, and for a reason people did not have (below).
+
+**The predictions were right on 3 of 8 verdicts** (`ballot`, `menu-depth`, `warning-stop`). Only `menu-depth` was right about the size too: the other two were predicted smaller than people's and came out larger.
+
+### The four arms
+
+| Experiment | People | As themselves | No limits | One stage | No person |
+|---|---|---|---|---|---|
+| `ballot` | +12.9 | +100.0, same way | +84.3, same way | +87.5, same way | +97.9, same way |
+| `grouped-results` | +36% | +16%, same way | +18%, same way | +56%, same way | +89%, same way |
+| `menu-depth` | +13.0 | +22.2, same way | +45.8, same way | +36.1, same way | +38.9, same way |
+| `warning-stop` | +45.0 | +54.2, same way | +75.0, same way | +75.0, same way | 0.0, no difference |
+| `layered` | +16.0 | +11.1, no difference | +23.6, same way | +27.8, same way | +1.4, no difference |
+| `short-text` | +72% | +24%, no difference | +43%, same way | +111%, same way | -13%, no difference |
+| `running-total` | +8.3 | -11.8, no difference | -7.6, no difference | -8.3, no difference | -2.8, no difference |
+| `whole-tree` | +60% | +6%, no difference | +12%, no difference | -9%, no difference | **-51%, wrong way** |
+| **Goes the way people do** | | **4** | **6** | **6** | **3** |
+
+`short-text` with no limits is on the line too: 21 of the first 100 seeds would call it no difference, which would make that arm 5 of 8.
+
+**What each part is worth.** The counts alone cannot say, so the arms were compared local by local. This was not planned before the runs: read it as a lead, not a result. It is 24 comparisons, and about one in twenty would clear zero by luck.
+
+- **The person** (one stage against no person: the same model, limits and stage) moved four of the eight, all four toward people: `warning-stop` by 75 points (+62.5 to +86.1), `layered` by 26 (+8.3 to +44.4), and `short-text` and `whole-tree` by 124 and 43 points of percent. Nothing it moved went the other way. This is the clearest sign so far that playing someone is worth something on a page. Until now the person had mostly made little difference (sections 2 and 5), or a gap too big (the hidden menu, section 6).
+- **The two stages** (no limits against one stage) moved two, both to a smaller gap: `grouped-results` and `ballot`. This one is blunter than it looks, for a reason given below.
+- **The limits, and the looking styles that go with them** (as themselves against no limits) moved two, both to a smaller gap: `menu-depth` and `warning-stop`, each nearer the people's size. They also end runs early: 47% of runs as themselves gave up or asked for help, against 21% with no limits, 19% in one stage and 10% with no person.
+
+### What happened in each, and whose doing it was
+
+The misses first. Every reading comes from the pages' own record and the steps.
+
+**`running-total`: they can add; the engine keeps them from the boxes.** The prediction said a small model gets sums wrong. It never did: over all four arms, every one of the 298 first answers with all five boxes filled added up to 100, with the Total line or without. What fails is filling them, and that is the engine's doing. All five boxes were on the first screen in every run. As themselves, 28 of the 36 locals have the economic style (section 9), which leaves them two of the things they noticed to choose between. Of their 110 runs, 102 scrolled for boxes that were already in front of them ("I need to see all five categories to assign percentages. I only see two so far"), 81 never sent an answer, and 3 sent a first answer with every box filled. Of the 31 runs of the other eight locals, 5 scrolled, 2 never sent, and 8 had every box filled. Section 9 kept that style because the bench got no worse with it; this is what it costs on a form. Over all the locals, 32 of the 58 first answers had every box empty. With no limits the style is off, but in 70 of 119 runs the notice stage named one thing only, the Next button, and 60 of the 113 first answers were empty. In one stage, with neither, 125 of 134 first answers had every box filled, and with no person 140 of 142. So this page measured how the engine narrows what a local looks at, not the running total.
+
+**`whole-tree`: the open list helps a model that reads everything.** People were slower with the whole tree in view. The plain model is twice as quick with it (4.3 steps against 8.8, where 4 is the shortest way). On the open list it made 2 wrong choices in 290. On separate pages it made 59 in 397 and tapped the trail back up 59 times, 42 of them on the name of a group it had already come through. With the person in, the gap goes away but does not turn round: as themselves only 19 of 71 and 13 of 72 runs found the industry at all.
+
+**`layered`: most answer without reading.** As themselves, 55 of 72 on the full policy and 53 of 72 on the summary answered at the first step. The plain model did so in all 72 on the summary, so the habit is the model's. Right answers on the full policy were 25%, which is what guessing among four gives; people were near 95%. From the summary, 53 of 68 answers were a wrong guess at a fact ("Email is the best way to ask for a copy of my data") and only 5 were "It does not say". The full policy was opened in 11 of 72 runs as themselves, and never in the other three arms. The prediction feared that most would follow the link.
+
+**`short-text`: the same habit, and part of the people's reason.** As themselves 47 of 72 runs on the short page and 41 of 72 on the long one never scrolled. Those who got it right took 1.8 steps on the short page and 2.8 on the long one: about half of the extra step was scrolling, as the prediction said, and half was saying they were stuck. With 40% and 50% of the runs never getting the right answer, the gap did not clear zero.
+
+**`ballot`: right direction, wrong reason.** People picking contests from a main page sometimes missed one. Locals hardly vote there at all: on B, 3 of 72 runs made a choice, 58 went to "Go to Record vote" at the first step, and 66 of the 68 recorded ballots were blank. Every arm did the same, the plain model too. They read a button that names the end of the task as the way to do the task, as they did with Create account in `rules-first`. On A, 49 of 72 had chosen in both contests, but only 6 recorded the vote: of the other 43, 26 went back into a contest they had already filled, and 41 gave up or asked for help. So ballots never recorded were 92% on A and 6% on B, where people had 6.3% and 12.5%: the secondary measure goes the other way.
+
+**`warning-stop`: the person heeds a page that stops them.** When the warning filled the page, 19% as themselves still sent their sign-in (people 45%). When it was a small note, 74% did (people 90%). The plain model sent it in 96% of runs on both versions, so it is the person that makes a local stop. Stopping was not always caution: 12 of 72 runs pressed "Leave this site", 9 of them because they did not trust it, and 29 went back from the warning, nearly always to look for the order. The note was on the sign-in page for every local, but seven of the 36 read fewer than five words of a line and were cut off before "fake". It made no difference: 10 of their 14 runs sent the sign-in, and 43 of the other 58.
+
+**`menu-depth`: trial and error, cut short.** As predicted. As themselves only 7 of 72 runs got to any product at all through four levels, against 64 through two.
+
+**`grouped-results`: the prediction was wrong, and the town was not.** We said a local could not tell which results sit under which heading. They found the page in 40 of 72 runs with groups and 27 with one list, opening about as many wrong pages either way (0.9 a run).
+
+### A fault of our own in the notice stage
+
+Found while reading these runs. It is not fixed, and the scores stand as run. The notice stage asks for the letters of the things a local notices. On a page that is mostly words the model often names the words instead ("About this policy", "Who can have an account"). The engine keeps only letters, so what they noticed is thrown away and the local chooses from the whole screen, as in one stage. Nothing usable came back in 16% of steps as themselves and 20% with no limits, most in `warning-stop` (42% and 50%), `layered` (30% and 50%) and `short-text` (30% and 57%). The replies were not kept, so on 2 January 32 first steps were asked again with the same words and seeds, 16 for each of the two models in section 12. Thirteen came back with nothing usable, every one a list of words from the page (one had the letters as well, written in a way the engine does not read).
+
+It has been there since two stages became the default on 3 November, so sections 6 to 10 carry it too: 11 to 26% of steps in the five earlier and later folders of this model that were counted. It blurs the line between two stages and one, which is why that comparison is blunt. It does not touch the two arms with one stage, so what is said above of the person stands.
+
+### Is it better than guessing?
+
+- **On direction, no.** The usual advice gets 6 of 8. The town gets 4 as itself, and 6 in two arms. Those two are not the advice repeated, since the advice misses `layered` and they do not, but they are not ahead of it either.
+- **On size, hardly.** On these eight the town's average miss is 31.5; saying "no difference" every time misses by 32.9. Over the 15 of 16 experiments with a number it is 31.0 against 30.3. (Points and percent are mixed in this average, so it is only good for comparing two guesses over the same list.)
+- **Did the model know the answers?** Asked cold before the run, by name, it claimed to know three of the eight studies (`grouped-results`, `warning-stop`, `whole-tree`), made up their numbers, and had `whole-tree` backwards. Asked which design did better without naming the study, in both orders, it chose the people's answer both times on two (`grouped-results`, `running-total`); on the other six it gave the same option number when the order was swapped, so it was picking a place, not an answer. It said it did not know the two invented studies put in as a check. Every question and answer is in [replications-2-cold.json](replications-2-cold.json).
+
+## 12. Another small model
+
+Everything above is one model, `qwen3:4b-instruct`. All sixteen experiments were run once more as themselves with a model of about the same size from another family, `gemma3:4b`, on the same engine, from 23 to 30 December (`gemma-build-2026-12`, `gemma-heldout-2026-12`, `gemma-second-2026-12`). Two others were tried first on single runs and left out: `llama3.2:3b` finished 1 task of 6 and `granite4.1:3b` none of 6.
+
+The first runs of the first eight were made before the measured slips and the looking styles, so they are no fair partner. The build half had been run again with both in (section 10). The held-out half was run again too, on 30 December (`check-qwen-heldout-rerun-2026-12`, 576 runs, none lost). Its experiments had been seen by then, so **it stands beside the first score, 1 of 4, and never replaces it.**
+
+| Goes the way people do | `qwen3:4b-instruct`, same engine | `gemma3:4b` |
+|---|---|---|
+| First eight, build half | 3 of 4 | 3 of 4 |
+| First eight, held-out half | 2 of 4 | 1 of 4 |
+| Second eight | 4 of 8 | 2 of 8 |
+| **All sixteen** | **9 of 16** | **6 of 16** |
+
+**Gemma lost far more runs, and not at random:** 59 of 1,152 on the first eight and 166 of 1,152 (14%) on the second, against 8 and 4 for qwen. Most (162 of 225) ended because the model repeated itself until Ollama stopped it, which the engine does not try again within a run, as it does for qwen's blank answers. `menu-depth` lost 48 of its 144 runs and `ballot` 40.
+
+| Experiment | People | Qwen, same engine | Gemma |
+|---|---|---|---|
+| `nav-phone` | +29.0 | +52.8, same way | +57.1, same way |
+| `nav-laptop` | +21.0 | +87.5, same way | +43.1, same way |
+| `tap-size` (checks the wiring, section 8) | +27.1 | +24.6, same way | +14.3, same way |
+| `rules-first` | +44.6 | +27.8, same way | 0.0, no difference (a floor) |
+| `hint-inside` | +3.4 (none) | -3.0, undecided | 0.0, agrees, 7 locals |
+| `error-place` | +43.8 | +9.7, same way | no data |
+| `date-format` | +22.3 | 0.0, no difference | +2.5, no difference |
+| `date-calendar` | +16.2 | no data | -75.0, wrong way, 4 locals |
+| `warning-stop` | +45.0 | +54.2, same way | +47.2, same way |
+| `short-text` | +72% | +24%, no difference | +29%, same way |
+| `grouped-results` | +36% | +16%, same way | +9%, no difference |
+| `menu-depth` | +13.0 | +22.2, same way | +13.0 (-6.5 to +32.6), no difference |
+| `ballot` | +12.9 | +100.0, same way, 5 locals | -25.0 (-50.0 to +2.5), no difference, 10 locals |
+| `layered` | +16.0 | +11.1, no difference | +1.4, no difference |
+| `running-total` | +8.3 | -11.8, no difference | 0.0, no difference (a floor) |
+| `whole-tree` | +60% | +6%, no difference | 0%, no difference (a floor) |
+
+**What it showed.**
+- **Four go the people's way with both models:** the two hidden menus, `warning-stop`, and `tap-size`, which only checks the wiring. The hidden menus are too big with both. `warning-stop` is the only one that goes the people's way by about as much with both.
+- **Four of gemma's are floors, not findings.** On either version, nobody got through `rules-first` or `running-total` at the first try, sent the `error-place` form at all, or found the industry in `whole-tree`. Those pages say the model cannot do the task, not that the design makes no difference. In `running-total` 132 of its 135 first answers had every box empty.
+- **Gemma mostly worked in one stage, so the two were not quite on equal terms.** Its notice stage gave back nothing usable (section 11) in 81% and 63% of steps on the two halves of the first eight and 38% on the second, against 14 to 16% for qwen. The looking styles choose among what was noticed, so they had that much less to work on.
+- **Pressing the last button first is not only the notice stage's doing.** Qwen fills the form in when it sees the whole screen (section 11, one stage). Gemma pressed Next on the empty form at its first step in 130 of 137 runs, and only one of the 137 had been narrowed at all.
+- **The same test gave two verdicts.** `error-place` was no difference on 9 December (-1.7) and same way on 30 December (+9.7, +1.6 to +19.4, 31 locals), a fifth of the people's gap. The engine had changed in between, and nothing here says which change did it, or whether any did.
+
+Compared local by local on the second eight (not planned before the runs), no difference between the models clears zero but `ballot`, on two locals. So 9 against 6 does not say that one is the better stand-in.
+
+**What sections 11 and 12 leave.** A town built on a 4B model gets the direction right about half the time, no better than a designer's rule of thumb, and the size no better than a guess of "no difference". It has something to say where a design stops someone or hides a way through. It has nothing to say where a design works through reading before answering, or through a form that has to be seen whole. Part of that is the engine's fault, not the model's: the notice stage drops what a local noticed in words or names only the last button, and an economic local is left two things even in a form. None of it is fixed here, and a fix cannot be proved on these sixteen experiments, since they have now been seen.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 The [first eight experiments](replications.md) gave 4 of 8 against a prediction of 7, and half of them were used to build and fix the bench. These are eight new ones, all held out: the locals go through them once, and nothing is fixed against them.
 
-**Status:** chosen and predicted 18 December 2026, before any page was built or any local run. The people's numbers, the measures and the predictions below are frozen from the commit that adds this file. Results go in a section added below them, never into them.
+**Status:** chosen and predicted 18 December 2026, before any page was built or any local run. The people's numbers, the measures and the predictions below are frozen from the commit that adds this file. Results go in a section added below them, never into them. Run 19 to 22 December 2026: **4 of 8**, section 6.
 
 **The rules** are those of the first file: the human side comes only from published studies; predictions come first; every number traces to a run folder in `runs/bench/`; an experiment the town gets wrong is a result like any other.
 
@@ -188,6 +188,20 @@ A score of 6 that misses `layered` and `whole-tree` would mean the town knows th
 - **Three are about time,** and the town is counted in steps. A slow read and a quick one are the same step.
 - **`menu-depth` and `whole-tree` are both about menus.** The first changes how many levels there are, the second what stays in view. A fault in how locals use menus would show in both.
 - **No experiment here has "no difference" as the people's answer.** The two that were found could not be failed by this engine (section 1), so they would have added points without testing anything.
+
+---
+
+## 6. Results, and what differed from the plan
+
+Sections 1 to 5 are frozen. Added 2 January 2027, after every arm was scored.
+
+**As themselves the town went the people's way on 4 of 8:** `ballot`, `grouped-results`, `menu-depth` and `warning-stop`. Predicted 7; the usual advice gets 6. With no limits 6, in one stage 6, with no person 3. The tables, the reasons and a second model are in [validity](validity.md) sections 11 and 12. What the model said when asked cold about each study is in [replications-2-cold.json](replications-2-cold.json), as section 2 promised.
+
+- **An arm is 1,152 runs, not 576.** Section 2 has the sum for half of them. The design is as written: 36 locals, both versions, seeds 7 and 8.
+- **A fourth arm was added before the runs:** the person, no limits, one stage. It was left open by the first bench ([validity](validity.md) section 6) and needs no new measure.
+- **One retry.** The first file resumed a stopped bench once. Here each run that ended in an error got one more try, a rule written down before any result was read.
+- **Two weak points turned up in the pages.** `running-total` measured how the engine narrows what a local looks at, not whether a total helps. In `ballot`, a button called "Go to Record vote" on the main page drew locals past the voting. Neither was fixed, and both scores stand as run.
+- **A fault of the engine's own turned up too:** the stage that asks what a local notices throws the answer away when it comes in words ([validity](validity.md) section 11). It was there in every run with two stages.
 
 ---
 

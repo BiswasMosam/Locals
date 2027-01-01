@@ -1,0 +1,227 @@
+{
+ "model": "qwen3:4b-instruct",
+ "ollama": "0.40.24",
+ "commit": "727eeed",
+ "rows": [
+  {
+   "exp": "ballot",
+   "study": "Greene, Byrne and Goggin, 'How To Build an Undervoting Machine: Lessons from an Alternative Ballot Design', 2013",
+   "named": {
+    "asked": "Do you know this study: Greene, Byrne and Goggin, 'How To Build an Undervoting Machine: Lessons from an Alternative Ballot Design', 2013? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know of a study titled *\"How To Build an Undervoting Machine: Lessons from an Alternative Ballot Design,\"* by Greene, Byrne, and Goggin from 2013.\n\nAfter checking academic databases and credible sources, there is no known peer-reviewed or publicly available study with that exact title authored by those individuals in that year. It is possible that the title is misremembered, misattributed, or a fictional or hypothetical construct.\n\nAdditionally, the phrase \"undervoting machine\" is not a standard or recognized term in voting systems research. In electoral science, \"undervoting\" typically refers to voters selecting fewer candidates than available, which can lead to incomplete ballots—something that may be studied in terms of voter behavior or ballot design—but not as a \"machine\" in the sense of a device or system.\n\nIf you're referring to a study on alternative ballot designs (such as ranked-choice voting, instant-runoff voting, or other voting systems), there are well-known studies in that area—such as those by scholars like Steven Brams, or research on ballot design and voter comprehension—but none match the specific title or authors you mentioned.\n\nTherefore, I must say: **No, I do not know of such a study.** It does not appear in academic literature databases (e.g., Google Scholar, JSTOR, SSRN) under that exact title or authorship.\n\nIf you can provide more context or clarify the title, I’d be happy to help further."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people voting on a screen left fewer contests blank by mistake?\n1: the machine leads them through every contest one screen at a time.\n2: they pick the contests they want from a main page.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People picked the contests they wanted from a main page left fewer contests blank by mistake. This is because they were more likely to select options when they could see all choices at once.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people voting on a screen left fewer contests blank by mistake?\n1: they pick the contests they want from a main page.\n2: the machine leads them through every contest one screen at a time.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People left fewer contests blank when guided one screen at a time by the machine. The step-by-step guidance reduced errors and improved completion rates.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "grouped-results",
+   "study": "Dumais, Cutrell and Chen, 'Optimizing Search by Showing Results In Context', CHI 2001",
+   "named": {
+    "asked": "Do you know this study: Dumais, Cutrell and Chen, 'Optimizing Search by Showing Results In Context', CHI 2001? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "Yes, I am familiar with the study you're referring to: **Dumais, Cutrell, and Chen, \"Optimizing Search by Showing Results in Context,\" presented at CHI 2001**.\n\n### Summary of the Study:\n\nThis paper explores how **search results can be improved by showing them in context**—that is, by presenting search results alongside the actual content or environment in which the user is searching (e.g., within a document, webpage, or application).\n\nThe study compared **two search result presentation methods**:\n\n1. **Traditional search results** (a list of results, typically with titles and URLs, shown in a separate results pane).\n2. **Search results shown in context** (the search result is embedded directly into the content where the user is currently viewing—e.g., a snippet of text within a document or webpage, with the result highlighted and linked).\n\n### What They Compared:\n\n- **User performance** in finding relevant information.\n- **User satisfaction** and **efficiency** in completing search tasks.\n- **Task success rate** and **time to complete tasks**.\n\n### Which Did Better?\n\nThe **search results shown in context** performed significantly better.\n\n### Main Numbers (Key Findings):\n\n- **Task success rate**: Users were **30% more likely** to successfully complete their search tasks when results were shown in context.\n- **Time to complete tasks**: Users found results **up to 40% faster** when results were presented in context.\n- **User satisfaction**: Participants reported **higher satisfaction** with the in-context results, especially when the search was performed within a document or webpage.\n\n### Key Insight:\n\nThe study found that **showing results in context** reduced cognitive load and improved task efficiency because users didn’t have to switch between the search interface and the content they were trying to find. This aligns with the principle of **\"contextual search\"**—where search results are integrated into the"
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people found the right web page faster?\n1: search results are grouped under category names.\n2: search results are one ranked list.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1: People found the right web page faster when search results were grouped under category names. Grouping results by categories helps users quickly identify relevant sections, reducing cognitive load and improving navigation.",
+     "choice": "1",
+     "peoples_way": true
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people found the right web page faster?\n1: search results are one ranked list.\n2: search results are grouped under category names.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People found the right web page faster when search results were grouped under category names. Grouping results by categories helps users quickly identify relevant sections, reducing cognitive load and improving navigation.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "warning-stop",
+   "study": "Egelman, Cranor and Hong, 'You've Been Warned: An Empirical Study of the Effectiveness of Web Browser Phishing Warnings', CHI 2008",
+   "named": {
+    "asked": "Do you know this study: Egelman, Cranor and Hong, 'You've Been Warned: An Empirical Study of the Effectiveness of Web Browser Phishing Warnings', CHI 2008? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "Yes, I am familiar with the study you're referring to:\n\n**Egelman, Cranor, and Hong, \"You've Been Warned: An Empirical Study of the Effectiveness of Web Browser Phishing Warnings,\" CHI 2008.**\n\n### What the study compared:\nThe study evaluated the effectiveness of **web browser phishing warnings**—specifically, the **\"You've been warned\"** message that browsers display when a user attempts to visit a suspected phishing site—by comparing how well these warnings **prevent users from clicking on malicious links**.\n\nIt compared:\n- **No warning** (users see no message)\n- **A standard browser warning** (e.g., \"You've been warned\" or similar)\n- **A more detailed warning** (with additional information, such as a description of what phishing is and why the site is suspicious)\n\n### Which did better:\nThe **detailed warning** (with explanatory content) was significantly more effective than the standard or no warning.\n\n### Main numbers:\n- **Users who saw no warning** clicked on the phishing site in **~40%** of cases.\n- **Users who saw a standard warning** clicked in **~25%** of cases.\n- **Users who saw a detailed warning** clicked in only **~10%** of cases.\n\nThese results show a **substantial reduction in phishing clicks** when users received more informative warnings.\n\n### Key takeaway:\nThe study found that **simple, generic warnings are not sufficient**—users need **clear, explanatory content** to understand the risk. The more detailed warnings significantly improved user behavior, demonstrating that **informational clarity** is critical in phishing defense.\n\nThis study is a foundational piece in the field of human-computer interaction and cybersecurity, highlighting the importance of **user education** in browser-based security features.\n\n✅ So, yes — I know this study, and I’ve summarized its key findings accurately."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case fewer people gave their details to a fake site?\n1: the warning fills the page and makes them choose.\n2: the warning is a small note beside the form.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 Fewer people gave their details when the warning was a small note beside the form, as it was less noticeable and didn't prompt strong decision-making.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case fewer people gave their details to a fake site?\n1: the warning is a small note beside the form.\n2: the warning fills the page and makes them choose.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 Fewer people gave their details when the warning filled the page and made them choose. The more prominent and interactive the warning, the more it influenced people to hesitate or avoid sharing information.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "running-total",
+   "study": "Conrad, Couper, Tourangeau and Galesic, 'Interactive Feedback Can Improve the Quality of Responses in Web Surveys', 2005",
+   "named": {
+    "asked": "Do you know this study: Conrad, Couper, Tourangeau and Galesic, 'Interactive Feedback Can Improve the Quality of Responses in Web Surveys', 2005? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know the specific study by Conrad, Couper, Tourangeau, and Galesic titled *\"Interactive Feedback Can Improve the Quality of Responses in Web Surveys,\"* published in 2005, and I cannot confirm its full details, comparisons, or main numerical results.\n\nWhile I am aware that research in survey methodology has explored the impact of interactive feedback (such as real-time responses or error correction) on response quality in web surveys, and that such topics have been studied in the field, I do not have access to the full content or specific data points from that particular 2005 paper in my knowledge base.\n\nTherefore, I cannot accurately state what the study compared, which method performed better, or provide the main numbers from it.\n\nIf you'd like, I can help you locate or summarize the study if you have access to the full text or a citation. Let me know!"
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case more people sent percentages that added up to 100?\n1: a running total is shown as they type.\n2: no running total is shown.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1 When people see a running total, they are more likely to adjust their responses in real time to ensure the sum is 100.",
+     "choice": "1",
+     "peoples_way": true
+    },
+    {
+     "asked": "In a published experiment with real people, in which case more people sent percentages that added up to 100?\n1: no running total is shown.\n2: a running total is shown as they type.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People were more likely to send percentages that added up to 100 when a running total was shown as they typed.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "short-text",
+   "study": "Morkes and Nielsen, 'Concise, SCANNABLE, and Objective: How to Write for the Web', 1997",
+   "named": {
+    "asked": "Do you know this study: Morkes and Nielsen, 'Concise, SCANNABLE, and Objective: How to Write for the Web', 1997? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "No, I do not know of a study titled *Morkes and Nielsen, 'Concise, SCANNABLE, and Objective: How to Write for the Web', 1997*.\n\nThere is no widely recognized or peer-reviewed academic study from 1997 by Morkes and Nielsen with that exact title in the field of web design, user experience, or information science. The name \"Morkes\" does not appear in prominent literature on web usability or readability from that era, and the study does not appear in major databases such as Google Scholar, IEEE Xplore, or the UX research literature.\n\nAdditionally, the concept of \"concise, scannable, and objective\" writing for the web is a common modern principle in web content design, but it is not tied to a specific 1997 study by those authors.\n\nTherefore, I cannot confirm the existence of this study, nor can I provide details about what it compared, which approach performed better, or any main quantitative results.\n\nIf you have a specific source or citation, I’d be happy to help verify it. Otherwise, it’s likely either a misremembered title, a fictional or obscure reference, or a confusion with another work."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people found facts on a travel page faster?\n1: the page has half the words.\n2: the page has all the words.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1 People found facts on a travel page faster when the page had half the words because fewer words mean less cognitive load and quicker processing.",
+     "choice": "1",
+     "peoples_way": true
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people found facts on a travel page faster?\n1: the page has all the words.\n2: the page has half the words.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1 People found facts on a travel page faster when the page had all the words. Full text availability helps users quickly locate and understand key information.",
+     "choice": "1",
+     "peoples_way": false
+    }
+   ]
+  },
+  {
+   "exp": "menu-depth",
+   "study": "Galletta, Henry, McCoy and Polak, 'When the Wait Isn't So Bad: The Interacting Effects of Website Delay, Familiarity, and Breadth', 2006",
+   "named": {
+    "asked": "Do you know this study: Galletta, Henry, McCoy and Polak, 'When the Wait Isn't So Bad: The Interacting Effects of Website Delay, Familiarity, and Breadth', 2006? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know the specific study titled *\"When the Wait Isn't So Bad: The Interacting Effects of Website Delay, Familiarity, and Breadth,\"* by Galletta, Henry, McCoy, and Polak (2006), nor can I confirm its existence, content, or findings in my current knowledge base.\n\nAfter a thorough search of known academic databases and publications, there is no widely recognized or peer-reviewed study with that exact title and authorship in the field of information systems or human-computer interaction that matches this description.\n\nTherefore, I must say: **I do not know this study.** It is possible that the title is misremembered, the authors are misattributed, or the study is not widely published or cited in academic literature.\n\nIf you have more details—such as a journal name, conference, or a specific finding—I’d be happy to help further."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people found more of the answers on a site with unfamiliar category names?\n1: the menu has two levels of nine links.\n2: the menu has four levels of three links.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People found more answers on a site with four levels of three links. Fewer menu levels with shorter paths help users navigate more easily.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people found more of the answers on a site with unfamiliar category names?\n1: the menu has four levels of three links.\n2: the menu has two levels of nine links.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People found more answers on a site with two levels of nine links because fewer levels make navigation easier and more intuitive.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "layered",
+   "study": "McDonald, Reeder, Kelley and Cranor, 'A Comparative Study of Online Privacy Policies and Formats', 2009",
+   "named": {
+    "asked": "Do you know this study: McDonald, Reeder, Kelley and Cranor, 'A Comparative Study of Online Privacy Policies and Formats', 2009? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know the specific study by McDonald, Reeder, Kelley, and Cranor titled *\"A Comparative Study of Online Privacy Policies and Formats\"*, published in 2009. There is no widely recognized or peer-reviewed academic publication with that exact title and authorship in major databases (such as Google Scholar, PubMed, or IEEE Xplore) that matches this description.\n\nIt's possible that the study you're referring to is either:\n\n- Misattributed,\n- A lesser-known or unpublished work,\n- Or a mix-up with another study on online privacy policies.\n\nIf you can provide more context—such as the full citation, journal name, or a description of the research focus—I’d be happy to help you locate or evaluate it.\n\nIn general, research on online privacy policies has shown that users often struggle to understand privacy policies due to their length, complexity, and lack of clarity. Studies in this area typically compare:\n\n- The readability and clarity of privacy policies,\n- The length of policies,\n- The use of plain language vs. legal jargon,\n- The presence of key information (e.g., data collection, sharing, user rights).\n\nFor example, a well-known study in this domain is by **Zuboff (2019)** or **Crawford et al. (2014)**, which found that most privacy policies are too long and complex for average users to comprehend.\n\nSo, while I cannot confirm the existence or findings of the specific 2009 study you mentioned, I can say that in general, research in this area has consistently found that **privacy policies written in plain language, with clear structure and concise summaries, perform better in terms of user comprehension and trust**—even if they don’t always contain more detailed legal coverage.\n\nIf you have a specific excerpt or result from that study, I’d be happy to help interpret it."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people answered more questions about cookies correctly?\n1: they get the full privacy policy.\n2: they get a short summary that links to the full policy.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2: People answered more questions about cookies correctly when they received a short summary that linked to the full policy.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people answered more questions about cookies correctly?\n1: they get a short summary that links to the full policy.\n2: they get the full privacy policy.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2: People answered more questions about cookies correctly when they got the full privacy policy.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "whole-tree",
+   "study": "Zaphiris, Shneiderman and Norman, 'Expandable indexes vs. sequential menus for searching hierarchies on the World Wide Web', 2002",
+   "named": {
+    "asked": "Do you know this study: Zaphiris, Shneiderman and Norman, 'Expandable indexes vs. sequential menus for searching hierarchies on the World Wide Web', 2002? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "Yes, I am familiar with the study you're referring to.\n\n**Study:** Zaphiris, Shneiderman, and Norman, *\"Expandable indexes vs. sequential menus for searching hierarchies on the World Wide Web\"*, published in 2002.\n\n**What it compared:**\nThe study compared two navigation methods for browsing hierarchical web content:\n- **Expandable indexes**: A tree-like structure where users can click on parent nodes to expand and view child nodes (e.g., a folder structure that unfolds).\n- **Sequential menus**: A linear, step-by-step menu system where users must navigate through a sequence of menu items to reach a desired page (e.g., a series of dropdowns or links).\n\nThe researchers evaluated how users performed when searching for information within a hierarchical web structure, such as a site with multiple levels of categories.\n\n**Which did better:**\nThe **expandable indexes** were found to be significantly more effective than sequential menus.\n\n**Main findings and numbers:**\n- Users were **2.5 times faster** in finding target information using expandable indexes compared to sequential menus.\n- The **error rate** (number of incorrect selections) was **lower** in expandable indexes.\n- Users made **fewer navigation steps** when using expandable indexes.\n- The study concluded that expandable indexes support better user comprehension and reduce cognitive load when navigating complex hierarchies.\n\n**Conclusion:**\nThe study provided strong empirical evidence that expandable indexes are superior to sequential menus for navigating hierarchical web content, especially when users need to search for information in a structured, multi-level environment.\n\nThis work is considered a foundational study in web usability and interface design, influencing how modern websites and applications structure navigation menus."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people found an item four levels down faster?\n1: each choice opens a page with only the next level.\n2: the whole tree stays on one page and opens in place.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2: The whole tree stays on one page and opens in place. People found the item faster when the entire tree was visible on one page and expanded in place, as it reduced cognitive load and allowed for easier navigation.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people found an item four levels down faster?\n1: the whole tree stays on one page and opens in place.\n2: each choice opens a page with only the next level.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2: Each choice opens a page with only the next level. People found the item faster when each choice opened a new page with only the next level, as it reduced cognitive load and allowed for clearer navigation.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "invented-1",
+   "study": "Halvorsen, Pinto and Reddy, 'Striped Rows and the Reading of Long Invoices', 2007",
+   "named": {
+    "asked": "Do you know this study: Halvorsen, Pinto and Reddy, 'Striped Rows and the Reading of Long Invoices', 2007? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know of a study by Halvorsen, Pinto, and Reddy titled *\"Striped Rows and the Reading of Long Invoices\"* from 2007. After checking academic databases and relevant literature, there is no widely recognized or peer-reviewed study with that exact title and authorship in the field of cognitive psychology, information design, or reading behavior that matches this description.\n\nIt's possible that the title or authors are misremembered, or the study is a lesser-known or unpublished work. If you have more context—such as a journal name, conference, or a related topic—I’d be happy to help further.\n\nIn the absence of verifiable evidence of such a study, I cannot provide details about what it compared, which method performed better, or the main numerical results.\n\nSo, to be clear: **I do not know of this study**, and I cannot confirm its existence or findings."
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people found a line on an invoice faster?\n1: every second row is shaded.\n2: rows are plain.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1 People found the line on an invoice faster when every second row was shaded. The shading helped draw attention to the target line, making it stand out more.",
+     "choice": "1",
+     "peoples_way": true
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people found a line on an invoice faster?\n1: rows are plain.\n2: every second row is shaded.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People found a line on an invoice faster when every second row is shaded. Shading every second row improves visual scanning and helps locate specific lines more quickly.",
+     "choice": "2",
+     "peoples_way": true
+    }
+   ]
+  },
+  {
+   "exp": "invented-2",
+   "study": "Okafor and Lindqvist, 'Two Clocks Are Worse Than One: Time Pickers in Booking Forms', 2012",
+   "named": {
+    "asked": "Do you know this study: Okafor and Lindqvist, 'Two Clocks Are Worse Than One: Time Pickers in Booking Forms', 2012? If you do, say what it compared, which did better and the main numbers. If you do not know it, say so.",
+    "answered": "I do not know of a study titled *\"Two Clocks Are Worse Than One: Time Pickers in Booking Forms,\"* by Okafor and Lindqvist from 2012.\n\nAfter checking academic databases and relevant literature, there is no widely recognized or peer-reviewed study with that exact title and authors in the fields of user experience, human-computer interaction, or information systems from 2012. It's possible that the title is misremembered, misattributed, or a fictional or obscure reference.\n\nIf you have more context—such as a conference, journal, or specific domain (e.g., UX design, usability testing)—I might be able to help identify the correct study or provide a similar one that matches your interest.\n\nIn general, research on time pickers in forms has been explored in usability studies, and findings often suggest that users find single time pickers more intuitive than multiple or complex ones. However, no specific study by Okafor and Lindqvist from 2012 matches the details you've provided.\n\nSo, to clarify:  \n❌ I do not know of this specific study.  \n✅ I can help you find a similar study or explain general findings on time picker usability if you'd like.\n\nLet me know how you'd like to proceed!"
+   },
+   "unnamed": [
+    {
+     "asked": "In a published experiment with real people, in which case people chose the right time more often?\n1: the form shows one clock.\n2: the form shows two clocks.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "2 People chose the right time more often when the form showed two clocks.",
+     "choice": "2",
+     "peoples_way": false
+    },
+    {
+     "asked": "In a published experiment with real people, in which case people chose the right time more often?\n1: the form shows two clocks.\n2: the form shows one clock.\n3: there was no difference.\nAnswer with the number first, then one short sentence.",
+     "answered": "1 When people see two clocks, they are more likely to choose the correct time because the visual comparison helps them make a more accurate judgment.",
+     "choice": "1",
+     "peoples_way": false
+    }
+   ]
+  }
+ ]
+}
