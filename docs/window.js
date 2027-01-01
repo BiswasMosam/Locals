@@ -666,7 +666,7 @@
     if (!t || !t.any) return "";
     return `<p class="h" style="padding-bottom:6px">By experiment</p>${xline(null, true)}
       ${t.halves.map((h) => `<p class="faint" style="font-size:12px;margin:6px 0 2px">${esc(h.title)}</p>${h.rows.map((x) => xline(x)).join("")}`).join("")}
-      <p class="faint" style="font-size:12px;line-height:1.2;margin:12px 0 30px">Town and people: how much worse the harder version went, in points. Each experiment, its source and the prediction made before any run are in study/replications.md.</p>`;
+      <p class="faint" style="font-size:12px;line-height:1.2;margin:12px 0 30px">Town and people: how much worse the harder version went, in points, or in percent more steps where there is a % sign. First runs only. Each experiment, its source and the prediction made before any run are in study/replications.md and study/replications-2.md.</p>`;
   }
   function drawReport() {
     const r = D.report;

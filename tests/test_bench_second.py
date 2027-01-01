@@ -106,11 +106,12 @@ class Measures(unittest.TestCase):
         self.assertEqual(self.score("short-text", sides, arm="no-limits")["b"]["steps"], 30)
         self.assertEqual(self.score("short-text", sides)["b"]["second"], 0)
 
-    def test_the_reports_number_stays_with_the_first_eight(self):
-        self.assertNotIn(bench.SECOND, bench.HALVES)
+    def test_the_report_counts_the_second_eight_as_one_part(self):
         families = {l.id: bench.family(l) for l in people.everyone()}
         meta = {"arm": "themselves", "locals": list(families), "experiments": SECOND}
-        self.assertEqual(bench.whole(meta, bench.cards(), families), [])
+        self.assertEqual(bench.whole(meta, bench.cards(), families), [bench.SECOND])
+        self.assertEqual(bench.whole(dict(meta, experiments=SECOND[:7]), bench.cards(), families), [])  # all eight or none
+        self.assertEqual(bench.whole(dict(meta, arm="no-limits"), bench.cards(), families), [])
 
     def test_the_one_stage_arm_is_the_person_without_limits(self):
         rekha = people.load("rekha")

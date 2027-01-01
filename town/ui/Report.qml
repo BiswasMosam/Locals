@@ -146,7 +146,7 @@ Item {
                 }
             }
             T { visible: page.r.trust.any; width: lists.width; font.pixelSize: 12; color: Theme.faint; wrapMode: Text.Wrap; lineHeight: 1.2
-                text: "Town and people: how much worse the harder version went, in points. Each experiment, its source and the prediction made before any run are in study/replications.md." }
+                text: "Town and people: how much worse the harder version went, in points, or in percent more steps where there is a % sign. First runs only. Each experiment, its source and the prediction made before any run are in study/replications.md and study/replications-2.md." }
             Heading { visible: page.r.any; text: "By task"; topPadding: page.r.trust.any ? 30 : 0; bottomPadding: 8 }
             Repeater { model: page.r.by_task; Line { required property var modelData; width: lists.width; nameWidth: Math.min(280, lists.width * 0.42); row: modelData } }
             Heading { visible: page.r.any; text: "By family"; topPadding: 30; bottomPadding: 8 }

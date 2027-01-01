@@ -7,9 +7,8 @@ reads the results back:
     run(...)    every experiment, both versions, the chosen locals and seeds, in a shuffled order, into
                 runs/bench/<name>/<arm>/. Resumable: a finished run is kept, anything stopped or half done is run again.
     score(...)  the table, read only from the run folders' observed.json (the pages' own record) and run.json.
-    trust(...)  the newest full run of each half, for the Report page: "goes the way people do on N of 8".
-
-The second eight are all held out and have a score of their own: trust() never counts them.
+    trust(...)  the first full run of each part, for the Report page: "goes the way people do on N of 16". A part
+                once run has been seen, so a later run of it stands beside the first and never replaces it.
 
 Bench runs never enter the town's counts (runs/bench/, like runs/ablation/); the Report page shows trust() apart."""
 import json
@@ -464,12 +463,13 @@ def table(rows, arm):
     return "\n".join(lines)
 
 
-# ---- the trust score: the newest full run of each half, as the Report page shows it ---------------------------------
+# ---- the trust score: the first full run of each part, as the Report page shows it ----------------------------------
 
 GOES = ("same way", "agrees")
 HALVES = ("build", "held out")  # the first eight, as the cards in tasks/bench/ name them
-SECOND = "second eight"         # the eight of study/replications-2.md, scored apart and never on the Report page
-NAMES = {  # study/replications.md section 3, in a few words
+SECOND = "second eight"         # the eight of study/replications-2.md, all held out
+PARTS = HALVES + (SECOND,)     # what the Report page counts, in this order
+NAMES = {  # section 3 of study/replications.md and of study/replications-2.md, in a few words
     "nav-laptop": "Hidden menu, on a laptop",
     "nav-phone": "Hidden menu, on a phone",
     "tap-size": "Small tap targets",
@@ -478,6 +478,14 @@ NAMES = {  # study/replications.md section 3, in a few words
     "hint-inside": "The format hint inside the box",
     "rules-first": "Rules shown before typing",
     "error-place": "Errors at the top of the form",
+    "ballot": "Ballot filled in any order",
+    "grouped-results": "Results in one long list",
+    "warning-stop": "A warning as a small note",
+    "running-total": "No running total",
+    "short-text": "Twice the words",
+    "menu-depth": "Four narrow menu levels",
+    "layered": "A summary that links to the policy",
+    "whole-tree": "The whole menu kept in view",
 }
 # What is known about a kept run that its own numbers cannot show, said beside its score. The score stands as run.
 KNOWN = {
@@ -486,19 +494,23 @@ KNOWN = {
                                           "most locals do not take the drop-downs for a place to enter a date.",
     ("heldout-2026-12", "date-format"): "Its drop-down dates were read the same broken way. Rerun apart on 16 Dec, as "
                                         "seen: still no difference.",
-    ("rerun-2026-12", "tap-size"): "Since 9 Dec a small target slips by the measured curve from this experiment's own "
-                                   "study, so here it checks the wiring, not the model.",
     ("full-2026-12", "tap-size"): "Run before 9 Dec, when a small target slipped too little. Since then slips follow "
-                                  "the measured curve: on the same locals +21, about as much as people.",
+                                  "the measured curve: on the same locals +21, about as much as people. The curve "
+                                  "comes from this experiment's own study, so that checks the wiring only.",
+    ("second-2026-12", "ballot"): "On five locals only, and not for the people's reason: on the harder page most went "
+                                   "straight to the button that records the vote.",
+    ("second-2026-12", "layered"): "On the line: 65 of 100 other draws of the interval would have said same way.",
+    ("second-2026-12", "running-total"): "Measured the engine, not the total: most locals were left only two things "
+                                          "at a time on a form of five boxes.",
 }
 
 
 def whole(meta, halves, families):
-    """The halves a plan ran in full: every experiment of the half, as themselves, with locals from every family."""
+    """The parts a plan ran in full: every experiment of the part, as themselves, with locals from every family."""
     if meta.get("arm") != "themselves" or {families.get(l) for l in meta.get("locals", [])} != set(families.values()):
         return []
     ran = set(meta.get("experiments", []))
-    return [h for h in HALVES if (need := {e for e, x in halves.items() if x == h}) and need <= ran]
+    return [h for h in PARTS if (need := {e for e, x in halves.items() if x == h}) and need <= ran]
 
 
 def scored(folder):
@@ -516,10 +528,11 @@ CHECKS = ("check-", "day10-")
 
 
 def trust(bench_dir=None):
-    """The bench's answer to "do the locals stumble where people do?": per half, the newest run that ran it whole as
+    """The bench's answer to "do the locals stumble where people do?": per part, the first run that ran it whole as
     themselves, every experiment with its verdict, the town's difference against the people's, and what is known about
-    it. None when no half has been run whole. Pilots and checks (a few locals, or a few experiments) never count, and
-    neither does a run by another model than the town's."""
+    it. None when no part has been run whole. A later run never counts: its experiments had been seen by then. Pilots
+    and checks (a few locals, or a few experiments) never count, and neither does a run by another model than the
+    town's."""
     plans = sorted(Path(bench_dir or BENCH).glob("*/themselves/plan.json"))
     if not plans:
         return None
@@ -534,12 +547,12 @@ def trust(bench_dir=None):
             continue
         for h in whole(meta, halves, families):
             key = (meta.get("written", ""), plan_file.parent.parent.name)
-            if h not in best or key > best[h][0]:
+            if h not in best or key < best[h][0]:
                 best[h] = (key, plan_file.parent)
     if not best:
         return None
     out = {"halves": {}, "went": 0, "of": 0}
-    for h in HALVES:
+    for h in PARTS:
         if h not in best:
             continue
         (written, name), folder = best[h]
@@ -547,6 +560,7 @@ def trust(bench_dir=None):
         rows = [{"exp": r["exp"], "name": NAMES.get(r["exp"], r["exp"]), "verdict": r["verdict"],
                  "goes": r["verdict"] in GOES, "town": r["difference"], "low": r["low"], "high": r["high"],
                  "people": r["people"], "about_as_much": r["about_as_much"], "locals": r["locals"],
+                 "percent": r["exp"] in TIMED,  # more steps, in percent; the rest are points
                  "known": KNOWN.get((name, r["exp"]), "")} for r in rows]
         went = sum(r["goes"] for r in rows)
         out["halves"][h] = {"folder": name, "written": written, "went": went, "of": len(rows), "rows": rows}

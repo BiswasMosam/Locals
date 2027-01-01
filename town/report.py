@@ -77,5 +77,5 @@ def report(runs_dir):
     if t:
         lines += ["", f"  against published experiments (the bench): goes the way people do on {t['went']} of {t['of']}"]
         for half, h in t["halves"].items():
-            lines.append(f"    {half:<9} {h['went']} of {h['of']}   runs/bench/{h['folder']}")
+            lines.append(f"    {half:<12} {h['went']} of {h['of']}   runs/bench/{h['folder']}")
     return "\n".join(lines)

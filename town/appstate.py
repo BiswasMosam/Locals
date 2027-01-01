@@ -549,22 +549,26 @@ VERDICT_WORDS = {"same way": "Same way", "agrees": "Agrees", "no difference": "N
                  "undecided": "Undecided", "no data": "No data"}
 
 
+PART_TITLES = {"build": "Build half", "held out": "Held out, run once", "second eight": "Second eight, run once"}
+
+
 def trust_view(t):
-    """The bench's answer as the Report page shows it (bench.trust): a headline, then each half, experiment by experiment,
+    """The bench's answer as the Report page shows it (bench.trust): a headline, then each part, experiment by experiment,
     with the town's difference beside the people's and anything known about the run that its numbers cannot show."""
     if not t:
         return {"any": False, "head": "", "sub": "", "halves": []}
-    points = lambda x: "" if x is None else f"{x:+.0f}"
+    said = lambda x, percent: "" if x is None else f"{x:+.0f}" + ("%" if percent else "")
     halves = []
     for half, h in t["halves"].items():
         when = short_date(h["written"])
-        title = (f"Build half · {h['went']} of {h['of']} · run {when}" if half == "build"
-                 else f"Held out, run once · {h['went']} of {h['of']} · run {when}")
+        title = f"{PART_TITLES.get(half, half)} · {h['went']} of {h['of']} · run {when}"
         rows = [{"name": r["name"], "goes": bool(r["goes"]),
                  "verdict": VERDICT_WORDS.get(r["verdict"], r["verdict"]) + (", about as much" if r["about_as_much"] and r["verdict"] == "same way" else ""),
-                 "town": points(r["town"]), "people": points(r["people"]), "known": r["known"] or ""} for r in h["rows"]]
+                 "town": said(r["town"], r.get("percent")), "people": said(r["people"], r.get("percent")),
+                 "known": r["known"] or ""} for r in h["rows"]]
         halves.append({"title": title, "rows": rows})
-    split = " and ".join(f"{'build' if k == 'build' else 'held out'} {h['went']} of {h['of']}" for k, h in t["halves"].items())
+    each = [f"{k} {h['went']} of {h['of']}" for k, h in t["halves"].items()]
+    split = " and ".join([", ".join(each[:-1]), each[-1]] if each[1:] else each)
     return {"any": True, "head": f"Goes the way people do on {t['went']} of {t['of']}.",
             "sub": (f"Published usability experiments, rebuilt as page pairs: where a design was worse for people, is it "
                     f"worse for the locals too? {split[0].upper() + split[1:]}."),
