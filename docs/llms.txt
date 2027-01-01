@@ -16,6 +16,7 @@
 - [The study](https://github.com/BiswasMosam/Locals/blob/master/study/README.md): where each local's profile comes from
 - [The validity study](https://github.com/BiswasMosam/Locals/blob/master/study/validity.md): how close they get to real people, and where they fall short
 - [Published experiments, rebuilt](https://github.com/BiswasMosam/Locals/blob/master/study/replications.md): the experiments and the predictions, written before the runs
+- [The second eight](https://github.com/BiswasMosam/Locals/blob/master/study/replications-2.md): eight more, chosen and predicted before their pages were built
 
 ## Source
 

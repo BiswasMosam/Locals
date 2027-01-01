@@ -34,7 +34,7 @@ These are signals to check with real users, not verdicts.
 An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, when they give up.
 
 - Every local is drawn from a desk study of their job and stays a draft until someone in that job checks it.
-- Against eight published usability experiments, rebuilt as page pairs, the locals stumble where people did in 4 of 8.
+- Against sixteen published usability experiments, rebuilt as page pairs, the locals stumble where people did in 8 of 16.
 - The method and its limits: https://github.com/BiswasMosam/Locals/blob/master/study/validity.md
 
 ## Run it

@@ -93,7 +93,7 @@ When nine in ten get it done, the town celebrates your app by name.
 
 ## Why trust it
 
-An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, age, walking. Every local is drawn from a [study](study/README.md) of their job and stays a draft until someone in that job checks it. How close they get to real people, and where they fall short, is in the [validity study](study/validity.md). Against [eight published usability experiments](study/replications.md), rebuilt as page pairs, the locals stumble where people did in 4 of 8.
+An AI left alone is far too patient and too accurate to stand in for a person. So code, not the AI, makes each local human, with limits from studies of real people: typos, missed taps, how much they read, age, walking. Every local is drawn from a [study](study/README.md) of their job and stays a draft until someone in that job checks it. How close they get to real people, and where they fall short, is in the [validity study](study/validity.md). Against [sixteen published usability experiments](bench/README.md), rebuilt as page pairs, the locals stumble where people did in 8 of 16.
 
 ## Run it
 
