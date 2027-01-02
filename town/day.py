@@ -57,7 +57,7 @@ def misuse(act, text, target, screen, noticed=None):
 def typed_by_tap(act, text, target, screen):
     """A tap on a text box that carries words is the person tapping the box and writing them, one step as a type is.
     Since "text" became required (4 Dec), the model often puts the words it means to write on a tap, and a plain tap
-    dropped them: 944 taps in 571 of the 1,728 runs of the bench's first full run (day 6, 8 Dec). The box's own label
+    dropped them: 891 taps in 563 of the 1,719 runs kept from the bench's first full run (day 6, 8 Dec). The box's own label
     or what is already in it, given as the words, is still just a tap."""
     if act != "tap" or not text.strip():
         return False

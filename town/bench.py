@@ -497,8 +497,9 @@ KNOWN = {
     ("full-2026-12", "tap-size"): "Run before 9 Dec, when a small target slipped too little. Since then slips follow "
                                   "the measured curve: on the same locals +21, about as much as people. The curve "
                                   "comes from this experiment's own study, so that checks the wiring only.",
-    ("second-2026-12", "ballot"): "On five locals only, and not for the people's reason: on the harder page most went "
-                                   "straight to the button that records the vote.",
+    ("second-2026-12", "ballot"): "On five locals only: few recorded a ballot on the easier page. On the harder one most "
+                                  "recorded it too soon, with nothing chosen. People recorded theirs too soon as well, "
+                                  "but only 8 of 32.",
     ("second-2026-12", "layered"): "On the line: 65 of 100 other draws of the interval would have said same way.",
     ("second-2026-12", "running-total"): "Measured the engine, not the total: most locals were left only two things "
                                           "at a time on a form of five boxes.",
