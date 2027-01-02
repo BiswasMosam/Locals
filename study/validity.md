@@ -282,7 +282,7 @@ Eight more published experiments, all held out, chosen and predicted on 18 Decem
 
 **What was run.** The same 36 locals and seeds as before, `runs/bench/second-2026-12/`, 1,152 runs an arm (section 2 of the file says 576, which was half of it: a slip in the sum, not in the design). The fourth arm is the one section 6 left open: the person, no limits, one stage. A run that ended in an error got one more try, a rule written down before any result was read, and counts as lost if that failed too. **Lost for good: 4 as themselves, 28 with no limits, 0 with no person, 16 in one stage**, all of them an empty or cut-off answer (the schema runaway), and 36 of the 48 in `running-total`. The bench prints its table when it ends, so each table was seen before those second tries; they changed no verdict. Two scorers that share no scoring code agree on every count and difference, and on every verdict but one, `layered` as themselves (below).
 
-**Said plainly: as themselves the town goes the people's way on 4 of 8**, against a prediction of 7. Betting on the usual design advice every time gets 6. With the first eight that is **8 of 16** from first runs, against a prediction of 14.
+**Said plainly: as themselves the town goes the people's way on 4 of 8**, against a prediction of 7. Betting on the usual design advice every time gets 6. With the first eight that is **8 of 16** from first runs, against a prediction of 14. Three of the 8 come from the build half, so on the twelve experiments held out it is 5, against a prediction of 10.
 
 | Experiment | People | As themselves | Predicted |
 |---|---|---|---|
@@ -349,6 +349,10 @@ The misses first. Every reading comes from the pages' own record and the steps.
 Found while reading these runs. It is not fixed, and the scores stand as run. The notice stage asks for the letters of the things a local notices. On a page that is mostly words the model often names the words instead ("About this policy", "Who can have an account"). The engine keeps only letters, so what they noticed is thrown away and the local chooses from the whole screen, as in one stage. Nothing usable came back in 16% of steps as themselves and 20% with no limits, most in `warning-stop` (42% and 50%), `layered` (30% and 50%) and `short-text` (30% and 57%). The replies were not kept, so on 2 January 32 first steps were asked again with the same words and seeds, 16 for each of the two models in section 12. Thirteen came back with nothing usable, every one a list of words from the page (one had the letters as well, written in a way the engine does not read).
 
 It has been there since two stages became the default on 3 November, so sections 6 to 10 carry it too: 11 to 26% of steps in the five earlier and later folders of this model that were counted. It blurs the line between two stages and one, which is why that comparison is blunt. It does not touch the two arms with one stage, so what is said above of the person stands.
+
+### Five kept runs on a page with a piece missing
+
+Found on 2 January, by reading the browser's own list of failed files (`failed` in `observed.json`) in all 10,075 kept runs behind sections 6, 7, 10, 11 and 12. In five of them Windows had no network buffer left (`net::ERR_NO_BUFFER_SPACE`), and a script or a stylesheet of the page never arrived; three opened on a screen with nothing on it. As themselves: `rules-first` A priya s8, `grouped-results` A afreen s8 and pooja s8. With no person: `rules-first` B faizan s8. With gemma (section 12): `nav-laptop` B faizan s8. The bench calls a run lost only when it ends in an error, so it kept them, and they stay in the scores. Scored again without them, the four verdicts they touch are the same. The bench does not look for this yet.
 
 ### Is it better than guessing?
 
